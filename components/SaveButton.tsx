@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSession } from '@/lib/auth-client'
 import { useRouter } from 'next/navigation'
 import { toggleSaveItem } from '@/lib/actions/saved'
@@ -12,7 +12,7 @@ export function SaveButton({ itemType, itemId, initialSaved = false }: { itemTyp
   const [loading, setLoading] = useState(false)
 
   const handleToggle = async (e: React.MouseEvent) => {
-    e.preventDefault() // Prevent clicking the card link
+    e.preventDefault()
     if (!session) {
       router.push('/login')
       return
@@ -34,11 +34,11 @@ export function SaveButton({ itemType, itemId, initialSaved = false }: { itemTyp
       onClick={handleToggle}
       disabled={loading}
       aria-label={saved ? 'Remove from saved' : 'Save item'}
-      className={`absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition hover:bg-white dark:bg-black/50 dark:hover:bg-black ${
+      className={`absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/80 shadow-sm backdrop-blur-md transition-all hover:scale-105 hover:bg-white active:scale-95 dark:border-white/10 dark:bg-black/50 dark:hover:bg-black ${
         saved ? 'text-brand' : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'
       }`}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
       </svg>
     </button>

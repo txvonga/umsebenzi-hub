@@ -13,21 +13,27 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   const profiles = await sql`SELECT role FROM profiles WHERE id = ${session.user.id}`
   const role = profiles[0]?.role || 'freelancer'
 
+  const unreadCountRes = await sql`
+    SELECT COUNT(*)::int as count FROM messages 
+    WHERE receiver_id = ${session.user.id} AND read = false
+  `
+  const unreadCount = Number(unreadCountRes[0]?.count || 0)
+
   const links = [
-    { href: '/dashboard', label: 'Overview', icon: 'grid' },
-    { href: '/dashboard/messages', label: 'Messages', icon: 'message-square' },
-    { href: '/dashboard/saved', label: 'Saved Items', icon: 'star' },
+    { href: '/dashboard', label: 'Overview', icon: 'grid', badge: 0 },
+    { href: '/dashboard/messages', label: 'Messages', icon: 'message-square', badge: unreadCount },
+    { href: '/dashboard/saved', label: 'Saved Items', icon: 'star', badge: 0 },
     ...(role === 'client'
       ? [
-          { href: '/dashboard/jobs', label: 'My Jobs', icon: 'briefcase' },
-          { href: '/dashboard/jobs/new', label: 'Post a Job', icon: 'sparkles' },
+          { href: '/dashboard/jobs', label: 'My Jobs', icon: 'briefcase', badge: 0 },
+          { href: '/dashboard/jobs/new', label: 'Post a Job', icon: 'sparkles', badge: 0 },
         ]
       : [
-          { href: '/dashboard/proposals', label: 'Proposals', icon: 'book-open' },
-          { href: '/dashboard/portfolio', label: 'Portfolio', icon: 'palette' },
+          { href: '/dashboard/proposals', label: 'Proposals', icon: 'book-open', badge: 0 },
+          { href: '/dashboard/portfolio', label: 'Portfolio', icon: 'palette', badge: 0 },
         ]
     ),
-    { href: '/dashboard/profile', label: 'Profile Settings', icon: 'user-check' },
+    { href: '/dashboard/profile', label: 'Profile Settings', icon: 'user-check', badge: 0 },
   ]
 
   return (
@@ -42,10 +48,17 @@ export default async function DashboardLayout({ children }: { children: ReactNod
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100/50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
+                  className="flex shrink-0 items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100/50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
                 >
-                  <Icon name={link.icon as any} size={18} className="text-gray-400" />
-                  {link.label}
+                  <div className="flex items-center gap-3">
+                    <Icon name={link.icon as any} size={18} className="text-gray-400" />
+                    {link.label}
+                  </div>
+                  {link.badge > 0 && (
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white shadow-sm">
+                      {link.badge > 9 ? '9+' : link.badge}
+                    </span>
+                  )}
                 </Link>
               ))}
             </nav>
