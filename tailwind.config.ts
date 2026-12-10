@@ -1,28 +1,30 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  darkMode: 'class', // <--- ADD THIS LINE
   content: [
-    './app/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './lib/**/*.{ts,tsx}',
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#E53E3E', // Red accent (same for both modes)
-          dark: '#9B2C2C',
-          light: 'rgba(229, 62, 62, 0.1)',
+          DEFAULT: '#E53E3E',
+          light: '#FED7D7',
+          dark: '#C53030',
         },
-        // We remove the hardcoded ink/surface colors so we can use standard Tailwind gray/black/white
+        surface: '#F9FAFB',
+        ink: '#111827',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 4px 24px rgba(0,0,0,0.06)',
-        'card-dark': '0 4px 24px rgba(0,0,0,0.4)',
+        'glass': '0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px -12px rgba(15, 15, 20, 0.08)',
+        'glass-dark': '0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6)',
+        'card': '0 2px 8px -2px rgba(0, 0, 0, 0.05)',
       },
     },
   },
