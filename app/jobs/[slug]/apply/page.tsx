@@ -21,10 +21,10 @@ export default async function ApplyPage({ params }: { params: { slug: string } }
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-8">
+      <div className="mb-8 glass-strong rounded-3xl p-8 shadow-glass">
         <p className="text-sm font-medium text-brand mb-2">Applying for</p>
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{job.title}</h1>
-        <p className="mt-2 text-gray-500 dark:text-gray-400 flex items-center gap-2">
+        <p className="mt-3 text-gray-500 dark:text-gray-400 flex items-center gap-2">
           <Icon name="briefcase" size={16} /> {job.client_name}
         </p>
       </div>

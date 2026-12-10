@@ -11,14 +11,12 @@ export default async function ManageJobPage({ params }: { params: { id: string }
   const session = await auth.api.getSession({ headers: headers() })
   if (!session) redirect('/login')
 
-  // Verify the job belongs to this client
   const jobs = await sql`
     SELECT * FROM jobs WHERE id = ${params.id} AND client_id = ${session.user.id}
   `
   const job = jobs[0]
   if (!job) notFound()
 
-  // Fetch proposals for this job
   const proposals = await sql`
     SELECT p.*, pr.full_name, pr.city, f.headline, f.slug as freelancer_slug
     FROM proposals p
@@ -31,23 +29,25 @@ export default async function ManageJobPage({ params }: { params: { id: string }
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <Link href="/dashboard/jobs" className="text-sm font-medium text-brand hover:underline mb-4 inline-flex items-center gap-1">
+        <Link href="/dashboard/jobs" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
           <Icon name="arrow-right" size={14} className="rotate-180" /> Back to jobs
         </Link>
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{job.title}</h1>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Status: <span className="capitalize font-medium">{job.status}</span></p>
+        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Status: <span className="capitalize font-medium text-brand">{job.status}</span>
+        </p>
       </div>
 
       <div className="space-y-6">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Proposals received ({proposals.length})</h2>
         
         {proposals.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-12 text-center dark:border-white/20 dark:bg-white/5">
+          <div className="glass-strong rounded-3xl p-12 text-center shadow-glass">
             <p className="text-gray-500 dark:text-gray-400">No proposals yet. Check back soon.</p>
           </div>
         ) : (
           proposals.map((proposal) => (
-            <div key={proposal.id} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212]">
+            <div key={proposal.id} className="glass-strong rounded-2xl p-6 shadow-glass">
               <div className="flex items-start gap-4">
                 <Avatar name={proposal.full_name} src={null} size={48} />
                 <div className="flex-1">
@@ -59,7 +59,7 @@ export default async function ManageJobPage({ params }: { params: { id: string }
                   </div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">{proposal.headline || 'Freelancer'} • {proposal.city || 'Zimbabwe'}</p>
                   
-                  <div className="mt-4 rounded-xl bg-gray-50 p-4 text-sm text-gray-700 dark:bg-white/5 dark:text-gray-300">
+                  <div className="mt-4 rounded-xl bg-gray-50/80 p-4 text-sm text-gray-700 dark:bg-white/5 dark:text-gray-300">
                     <p className="whitespace-pre-wrap">{proposal.cover_letter}</p>
                   </div>
 

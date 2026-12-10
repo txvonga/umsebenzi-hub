@@ -23,17 +23,19 @@ export function ProposalActions({ proposalId, currentStatus }: { proposalId: str
 
   if (currentStatus === 'accepted' || currentStatus === 'declined') {
     return (
-      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/10">
-        <p className="text-sm font-medium text-gray-500 dark:text-gray-400 capitalize">Proposal {currentStatus}</p>
+      <div className="mt-4 border-t border-gray-100 pt-4 dark:border-white/10">
+        <p className={`text-sm font-medium capitalize ${
+          currentStatus === 'accepted' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+        }`}>Proposal {currentStatus}</p>
       </div>
     )
   }
 
   return (
-    <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/10 flex gap-2">
+    <div className="mt-4 flex gap-2 border-t border-gray-100 pt-4 dark:border-white/10">
       <Button size="sm" onClick={() => handleAction('accepted')} disabled={loading}>Accept</Button>
       <Button size="sm" variant="secondary" onClick={() => handleAction('shortlisted')} disabled={loading}>Shortlist</Button>
-      <Button size="sm" variant="secondary" onClick={() => handleAction('declined')} disabled={loading} className="text-red-600 dark:text-red-400">Decline</Button>
+      <Button size="sm" variant="secondary" onClick={() => handleAction('declined')} disabled={loading} className="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20">Decline</Button>
     </div>
   )
 }
