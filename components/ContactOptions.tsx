@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useSession } from '@/lib/auth-client'
 import { Icon } from './icons'
 import { Button } from './ui/Button'
 import { whatsappHref } from '@/lib/phone'
@@ -23,12 +24,25 @@ export function ContactOptions({
   contextUrl: string
 }) {
   const router = useRouter()
+  const { data: session } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [content, setContent] = useState('')
   const [success, setSuccess] = useState(false)
 
   const defaultMessage = `Hi ${targetName}, I found your listing "${contextTitle}" on Umsebenzi Hub (${contextUrl}). I'd like to discuss this with you.`
+
+  const handleOpenMessage = () => {
+    if (!session) {
+      router.push(`/login?redirect=/dashboard/messages/${targetId}`)
+      return
+    }
+    if (session.user.id === targetId) {
+      alert("You cannot message yourself.")
+      return
+    }
+    setIsOpen(true)
+  }
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -73,7 +87,7 @@ export function ContactOptions({
         )}
 
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={handleOpenMessage}
           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <Icon name="message-square" size={18} /> Message
@@ -109,7 +123,7 @@ export function ContactOptions({
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
                   <Button type="button" variant="secondary" onClick={() => setIsOpen(false)}>Cancel</Button>
-                  <Button type="submit" disabled={loading}>{loading ? 'Sending...' : 'Send Message'}</Button>
+                  <Button type="submit" disabled={loading || !content.trim()}>{loading ? 'Sending...' : 'Send Message'}</Button>
                 </div>
               </form>
             )}

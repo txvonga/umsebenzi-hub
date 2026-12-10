@@ -19,9 +19,9 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
   const messages = await getMessages(params.id)
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 h-[calc(100vh-4rem)] flex flex-col">
+    <div className="flex h-[calc(100vh-8rem)] flex-col">
       <div className="mb-4 flex items-center gap-4">
-        <Link href="/dashboard/messages" className="text-gray-500 hover:text-gray-900 dark:hover:text-white">
+        <Link href="/dashboard/messages" className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-gray-900 dark:bg-white/5 dark:hover:text-white">
           <Icon name="arrow-right" size={20} className="rotate-180" />
         </Link>
         <Avatar name={otherUser.full_name} src={null} size={40} />
@@ -49,7 +49,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
         )}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 shrink-0">
         <ChatInput receiverId={params.id} />
       </div>
     </div>
