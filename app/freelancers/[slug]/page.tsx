@@ -3,18 +3,19 @@ import { notFound } from 'next/navigation'
 import { Avatar } from '@/components/Avatar'
 import { Icon } from '@/components/icons'
 import { SkillTag } from '@/components/ui/SkillTag'
-import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { ContactOptions } from '@/components/ContactOptions'
 import { ReportButton } from '@/components/ReportButton'
 import { FeatureButton } from '@/components/FeatureButton'
 import { ViewTracker } from '@/components/ViewTracker'
 import { formatRate } from '@/lib/format'
-import { freelancerWhatsAppMessage } from '@/lib/phone'
+import { site } from '@/lib/site'
 
 export default async function FreelancerProfilePage({ params }: { params: { slug: string } }) {
   const freelancers = await sql`
-    SELECT f.*, p.full_name, p.city, p.avatar_url, p.whatsapp_number, c.name as category_name
+    SELECT f.*, p.id as user_id, p.full_name, p.city, p.avatar_url, p.whatsapp_number, u.email, c.name as category_name
     FROM freelancer_profiles f
     JOIN profiles p ON f.user_id = p.id
+    JOIN "user" u ON p.id = u.id
     LEFT JOIN categories c ON f.category_id = c.id
     WHERE f.slug = ${params.slug} AND f.status = 'approved'
   `
@@ -32,11 +33,13 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
     SELECT * FROM portfolio_items WHERE freelancer_id = ${freelancer.id} ORDER BY created_at DESC
   `
 
+  const contextUrl = `${site.url}/freelancers/${freelancer.slug}`
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <ViewTracker freelancerId={freelancer.id} />
 
-      <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#121212]">
+      <div className="glass-strong rounded-3xl p-8 shadow-glass">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-6">
             <Avatar name={freelancer.full_name} src={freelancer.avatar_url} size={96} />
@@ -60,7 +63,7 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-4 border-y border-gray-200 py-6 dark:border-white/10">
+        <div className="mt-8 flex flex-wrap gap-6 border-y border-gray-200/60 py-6 dark:border-white/10">
           <div className="flex-1 min-w-[150px]">
             <p className="text-sm text-gray-500 dark:text-gray-400">Hourly Rate</p>
             <p className="text-xl font-bold text-gray-900 dark:text-white">{formatRate(freelancer.hourly_rate, freelancer.currency)}</p>
@@ -69,13 +72,14 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
             <p className="text-sm text-gray-500 dark:text-gray-400">Availability</p>
             <p className="text-xl font-bold capitalize text-brand">{freelancer.availability}</p>
           </div>
-          <div className="flex-1 min-w-[150px] flex items-center sm:justify-end">
-            <WhatsAppButton 
-              phone={freelancer.whatsapp_number || '+263771234567'} 
-              message={freelancerWhatsAppMessage(freelancer.full_name, freelancer.slug)} 
-              className="w-full sm:w-auto" 
-              targetType="freelancer"
-              targetId={freelancer.id}
+          <div className="flex-1 min-w-[200px] flex items-center sm:justify-end">
+            <ContactOptions
+              targetId={freelancer.user_id}
+              targetName={freelancer.full_name}
+              phone={freelancer.whatsapp_number}
+              email={freelancer.email}
+              contextTitle={freelancer.headline}
+              contextUrl={contextUrl}
             />
           </div>
         </div>
@@ -103,7 +107,7 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               {portfolioItems.map((item: any) => (
-                <div key={item.id} className="group relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-white/5 aspect-video">
+                <div key={item.id} className="group relative overflow-hidden rounded-xl border border-gray-200/60 bg-gray-50/50 dark:border-white/10 dark:bg-white/5 aspect-video">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={item.image_url} alt={item.title} className="h-full w-full object-cover transition group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 transition group-hover:opacity-100 flex flex-col justify-end p-4">

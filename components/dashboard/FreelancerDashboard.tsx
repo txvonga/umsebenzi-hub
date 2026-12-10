@@ -2,20 +2,20 @@ import Link from 'next/link'
 import { LinkButton } from '../ui/Button'
 import { Icon } from '../icons'
 
-export function FreelancerDashboard({ 
-  profile, 
-  completeness, 
-  whatsappClicks, 
-  profileViews 
-}: { 
-  profile: any, 
-  completeness: number, 
-  whatsappClicks: number, 
-  profileViews: number 
+export function FreelancerDashboard({
+  profile,
+  completeness,
+  whatsappClicks,
+  profileViews
+}: {
+  profile: any,
+  completeness: number,
+  whatsappClicks: number,
+  profileViews: number
 }) {
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212]">
+      <div className="glass-strong rounded-2xl p-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Profile completeness</h2>
@@ -26,8 +26,8 @@ export function FreelancerDashboard({
           <span className="text-2xl font-bold text-brand">{completeness}%</span>
         </div>
         <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
-          <div 
-            className="h-full bg-brand rounded-full transition-all duration-500" 
+          <div
+            className="h-full bg-brand rounded-full transition-all duration-500"
             style={{ width: `${completeness}%` }}
           ></div>
         </div>
@@ -39,7 +39,7 @@ export function FreelancerDashboard({
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212]">
+        <div className="glass-strong rounded-2xl p-6">
           <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Your Activity</h3>
           <div className="space-y-4">
             <div className="flex justify-between items-center text-sm">
@@ -57,16 +57,19 @@ export function FreelancerDashboard({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212]">
+        <div className="glass-strong rounded-2xl p-6">
           <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Quick Links</h3>
           <div className="space-y-3">
+            <Link href="/dashboard/messages" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand flex items-center gap-2">
+              <Icon name="message-square" size={16} /> Messages
+            </Link>
             <Link href="/dashboard/proposals" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand">My Proposals</Link>
             <Link href="/dashboard/saved" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand">Saved Items</Link>
             <Link href="/dashboard/profile" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand">Edit Profile</Link>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212] flex flex-col items-center justify-center text-center">
+        <div className="glass-strong rounded-2xl p-6 flex flex-col items-center justify-center text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand mb-4">
             <Icon name="search" size={24} />
           </span>

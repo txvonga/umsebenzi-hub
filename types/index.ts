@@ -17,7 +17,7 @@ export type IconName =
   | 'code' | 'palette' | 'pen-tool' | 'megaphone' | 'video'
   | 'user-check' | 'calculator' | 'headphones' | 'database'
   | 'book-open' | 'grid' | 'shield' | 'alert' | 'lock'
-  | 'users' | 'sparkles'
+  | 'users' | 'sparkles' | 'mail' | 'message-square'
 
 export interface Category {
   slug: string

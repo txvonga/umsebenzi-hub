@@ -19,16 +19,19 @@ export function ClientDashboard({ profile, recentJobs = [] }: { profile: any, re
           </div>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212] flex flex-col justify-center">
+        <div className="glass-strong rounded-2xl p-6 flex flex-col justify-center">
           <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Quick Links</h3>
           <div className="space-y-3">
+            <Link href="/dashboard/messages" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand flex items-center gap-2">
+              <Icon name="message-square" size={16} /> Messages
+            </Link>
             <Link href="/dashboard/jobs" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand">My Posted Jobs</Link>
             <Link href="/dashboard/saved" className="block text-sm font-medium text-gray-600 hover:text-brand dark:text-gray-400 dark:hover:text-brand">Saved Freelancers</Link>
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#121212]">
+      <div className="glass-strong rounded-2xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold text-gray-900 dark:text-white">Your recent jobs</h3>
           <Link href="/dashboard/jobs" className="text-sm font-medium text-brand hover:underline">View all</Link>
