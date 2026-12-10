@@ -1,60 +1,110 @@
 'use client'
 
+// components/SearchBar.tsx
 import { useState, type FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Icon } from './icons'
 import { Button } from './ui/Button'
-import { CATEGORIES } from '@/lib/mock-data'
 
-export function SearchBar() {
+type SearchCategory = { slug: string; name: string }
+
+export function SearchBar({
+  categories,
+  basePath = '/freelancers',
+}: {
+  categories: SearchCategory[]
+  basePath?: string
+}) {
   const router = useRouter()
-  const [q, setQ] = useState('')
-  const [category, setCategory] = useState('')
-  const [mode, setMode] = useState('')
+  const sp = useSearchParams()
+  const isJobs = basePath === '/jobs'
+  const thirdKey = isJobs ? 'mode' : 'availability'
+
+  const [q, setQ] = useState(sp.get('q') ?? '')
+  const [category, setCategory] = useState(sp.get('category') ?? '')
+  const [third, setThird] = useState(sp.get(thirdKey) ?? '')
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
     const params = new URLSearchParams()
     if (q.trim()) params.set('q', q.trim())
     if (category) params.set('category', category)
-    if (mode) params.set('mode', mode)
-    router.push(`/freelancers?${params.toString()}`)
+    if (third) params.set(thirdKey, third)
+    router.push(`${basePath}${params.toString() ? `?${params}` : ''}`)
   }
 
   return (
-    <form onSubmit={onSubmit} role="search" className="rounded-2xl border border-gray-200 bg-white p-2 shadow-xl dark:border-white/10 dark:bg-[#121212] dark:shadow-2xl sm:p-3">
-      <div className="flex flex-col gap-2 sm:flex-row">
+    <form
+      onSubmit={onSubmit}
+      role="search"
+      className="glass-strong rounded-2xl p-2 shadow-glass sm:p-2.5"
+    >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <label className="relative flex-1">
           <span className="sr-only">Skill or keyword</span>
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"><Icon name="search" size={18} /></span>
+          <Icon
+            name="search"
+            size={17}
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+          />
           <input
-            type="search" value={q} onChange={(e) => setQ(e.target.value)}
-            placeholder="Try “web developer”, “logo”, “bookkeeping”…"
-            className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:border-white/10 dark:bg-black dark:text-white dark:placeholder:text-gray-500 transition-colors"
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={isJobs ? 'Try “developer”, “design”, “remote”…' : 'Try “web developer”, “logo”, “bookkeeping”…'}
+            className="h-11 w-full rounded-xl border border-transparent bg-transparent pl-11 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none dark:text-white dark:placeholder:text-gray-500"
           />
         </label>
 
-        <label className="sm:w-48 relative">
+        <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 sm:block" />
+
+        <label className="relative sm:w-44">
           <span className="sr-only">Category</span>
-          <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 pl-4 pr-10 text-sm text-gray-900 focus-visible:border-brand focus-visible:outline-none dark:border-white/10 dark:bg-black dark:text-white transition-colors">
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="h-11 w-full cursor-pointer appearance-none rounded-xl bg-transparent pl-4 pr-9 text-sm text-gray-900 outline-none dark:text-white"
+          >
             <option value="">All categories</option>
-            {CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+            {categories.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name}
+              </option>
+            ))}
           </select>
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">▼</span>
+          <Icon name="arrow-right" size={13} className="pointer-events-none absolute right-3 rotate-90 text-gray-400" />
         </label>
 
-        <label className="sm:w-40 relative">
-          <span className="sr-only">Work type</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value)} className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 pl-4 pr-10 text-sm text-gray-900 focus-visible:border-brand focus-visible:outline-none dark:border-white/10 dark:bg-black dark:text-white transition-colors">
-            <option value="">Any work type</option>
-            <option value="remote">Remote</option>
-            <option value="hybrid">Hybrid</option>
-            <option value="on_site">On-site</option>
+        <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 sm:block" />
+
+        <label className="relative sm:w-40">
+          <span className="sr-only">{isJobs ? 'Work mode' : 'Availability'}</span>
+          <select
+            value={third}
+            onChange={(e) => setThird(e.target.value)}
+            className="h-11 w-full cursor-pointer appearance-none rounded-xl bg-transparent pl-4 pr-9 text-sm text-gray-900 outline-none dark:text-white"
+          >
+            <option value="">{isJobs ? 'Any work mode' : 'Any availability'}</option>
+            {isJobs ? (
+              <>
+                <option value="remote">Remote</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="on_site">On-site</option>
+              </>
+            ) : (
+              <>
+                <option value="available">Available</option>
+                <option value="busy">Busy</option>
+                <option value="unavailable">Unavailable</option>
+              </>
+            )}
           </select>
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">▼</span>
+          <Icon name="arrow-right" size={13} className="pointer-events-none absolute right-3 rotate-90 text-gray-400" />
         </label>
 
-        <Button type="submit" size="lg" className="sm:min-w-[120px]">Search</Button>
+        <Button type="submit" size="md" className="sm:min-w-[110px]">
+          Search
+        </Button>
       </div>
     </form>
   )

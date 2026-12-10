@@ -1,53 +1,96 @@
+// lib/data/freelancers.ts
 import { sql } from '@/lib/db'
+import type { FreelancerFilters } from '@/lib/search-params'
+import type { FreelancerSummary } from '@/types'
 
-export async function getFreelancers({
-  q, category, mode,
-}: { q?: string; category?: string; mode?: string }) {
-  
-  let query = sql`
-    SELECT f.*, p.full_name, p.city, p.avatar_url, p.whatsapp_number, c.name as category_name
-    FROM freelancer_profiles f
-    JOIN profiles p ON f.user_id = p.id
-    LEFT JOIN categories c ON f.category_id = c.id
-    WHERE f.status = 'approved'
-  `;
+const PAGE_SIZE = 12
 
-  if (q) {
-    query = sql`${query} AND f.headline ILIKE ${'%' + q + '%'}`;
+export type FreelancerPage = {
+  items: FreelancerSummary[]
+  total: number
+  page: number
+  pageSize: number
+  hasMore: boolean
+}
+
+const ORDER_BY = {
+  recommended: sql`f.created_at DESC, f.id DESC`,
+  newest: sql`f.created_at DESC, f.id DESC`,
+  price_asc: sql`f.hourly_rate ASC NULLS LAST, f.id DESC`,
+  price_desc: sql`f.hourly_rate DESC NULLS LAST, f.id DESC`,
+} as const
+
+export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Promise<FreelancerPage> {
+  const f: FreelancerFilters = { skills: [], sort: 'recommended', page: 1, ...input }
+  const offset = (f.page - 1) * PAGE_SIZE
+
+  const conditions: any[] = [sql`f.status = 'approved'`]
+  if (f.q) conditions.push(sql`(p.full_name ILIKE ${'%' + f.q + '%'} OR f.headline ILIKE ${'%' + f.q + '%'})`)
+  if (f.category) conditions.push(sql`c.slug = ${f.category}`)
+  if (f.city) conditions.push(sql`p.city = ${f.city}`)
+  if (f.availability) conditions.push(sql`f.availability = ${f.availability}::availability`)
+  if (f.skills.length) {
+    conditions.push(sql`f.id IN (
+      SELECT fs2.freelancer_id FROM freelancer_skills fs2
+      JOIN skills s2 ON fs2.skill_id = s2.id
+      WHERE s2.name = ANY(${f.skills}::text[])
+    )`)
   }
-  if (category) {
-    query = sql`${query} AND c.slug = ${category}`;
-  }
-  
-  query = sql`${query} ORDER BY f.is_featured DESC, f.created_at DESC`;
+  const whereSql = conditions.reduce((acc, c, i) => (i === 0 ? c : sql`${acc} AND ${c}`))
 
-  const data = await query;
+  const [countRows, rows] = await Promise.all([
+    sql`
+      SELECT COUNT(*)::int AS count
+      FROM freelancer_profiles f
+      JOIN profiles p ON f.user_id = p.id
+      LEFT JOIN categories c ON f.category_id = c.id
+      WHERE ${whereSql}
+    `,
+    sql`
+      SELECT
+        f.id, f.slug, f.headline, f.hourly_rate, f.currency, f.availability,
+        p.full_name, p.city, p.avatar_url, p.is_verified, p.whatsapp_number,
+        c.name AS category_name,
+        COALESCE(ARRAY(
+          SELECT s.name
+          FROM freelancer_skills fs
+          JOIN skills s ON fs.skill_id = s.id
+          WHERE fs.freelancer_id = f.id
+          ORDER BY s.name
+        ), '{}'::text[]) AS skills
+      FROM freelancer_profiles f
+      JOIN profiles p ON f.user_id = p.id
+      LEFT JOIN categories c ON f.category_id = c.id
+      WHERE ${whereSql}
+      ORDER BY ${ORDER_BY[f.sort]}
+      LIMIT ${PAGE_SIZE} OFFSET ${offset}
+    `,
+  ])
 
-  // Fetch skills for each freelancer
-  const freelancersWithSkills = await Promise.all(data.map(async (item: any) => {
-    const skillsData = await sql`
-      SELECT s.name FROM freelancer_skills fs
-      JOIN skills s ON fs.skill_id = s.id
-      WHERE fs.freelancer_id = ${item.id}
-    `
-    return {
-      id: item.id,
-      slug: item.slug,
-      full_name: item.full_name,
-      headline: item.headline,
-      avatar_url: item.avatar_url,
-      city: item.city || 'Zimbabwe',
-      category: item.category_name || 'Other',
-      skills: skillsData.map((s: any) => s.name),
-      hourly_rate: Number(item.hourly_rate),
-      currency: item.currency,
-      availability: item.availability,
-      is_verified: true,
-      rating: 5.0,
-      reviews_count: 0,
-      whatsapp_number: item.whatsapp_number || '+263771234567',
-    }
+  const items: FreelancerSummary[] = rows.map((r: any) => ({
+    id: r.id,
+    slug: r.slug,
+    full_name: r.full_name,
+    headline: r.headline ?? '',
+    avatar_url: r.avatar_url,
+    city: r.city ?? 'Zimbabwe',
+    category: r.category_name ?? 'Other',
+    skills: r.skills ?? [],
+    hourly_rate: Number(r.hourly_rate),
+    currency: r.currency,
+    availability: r.availability,
+    is_verified: !!r.is_verified,
+    rating: null,
+    reviews_count: 0,
+    whatsapp_number: r.whatsapp_number ?? '',
   }))
 
-  return freelancersWithSkills
+  const total = Number(countRows[0]?.count ?? 0)
+  return {
+    items,
+    total,
+    page: f.page,
+    pageSize: PAGE_SIZE,
+    hasMore: offset + PAGE_SIZE < total,
+  }
 }
