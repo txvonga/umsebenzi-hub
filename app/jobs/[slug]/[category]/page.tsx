@@ -21,6 +21,7 @@ export default async function SeoJobPage({ params }: { params: { slug: string; c
   const jobsData = await sql`
     SELECT j.id, j.slug, j.title, j.description, j.work_mode, j.job_type,
            j.budget_type, j.budget_min, j.budget_max, j.currency, j.city, j.created_at,
+           j.client_id,
            p.full_name as client_name, p.is_verified as client_verified,
            c.name as category_name
     FROM jobs j
@@ -35,6 +36,7 @@ export default async function SeoJobPage({ params }: { params: { slug: string; c
     id: r.id,
     slug: r.slug,
     title: r.title,
+    client_id: r.client_id,
     client_name: r.client_name,
     client_verified: !!r.client_verified,
     category: r.category_name,
