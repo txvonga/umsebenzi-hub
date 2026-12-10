@@ -5,6 +5,7 @@ import { getMessages, markMessagesAsRead } from '@/lib/actions/messages'
 import { sql } from '@/lib/db'
 import { Avatar } from '@/components/Avatar'
 import { ChatInput } from './ChatInput'
+import { ChatMessages } from './ChatMessages'
 import Link from 'next/link'
 import { Icon } from '@/components/icons'
 
@@ -29,26 +30,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
         <h1 className="text-xl font-bold text-gray-900 dark:text-white">{otherUser.full_name}</h1>
       </div>
 
-      <div className="glass-strong flex-1 overflow-y-auto rounded-3xl p-6 shadow-glass flex flex-col gap-4">
-        {messages.length === 0 ? (
-          <p className="text-center text-gray-500 dark:text-gray-400 my-auto">Send a message to start the conversation.</p>
-        ) : (
-          messages.map((m: any) => {
-            const isMe = m.sender_id === session.user.id
-            return (
-              <div key={m.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[75%] rounded-2xl px-4 py-2 text-sm ${
-                  isMe 
-                    ? 'bg-brand text-white rounded-br-sm' 
-                    : 'bg-gray-100 text-gray-900 dark:bg-white/10 dark:text-white rounded-bl-sm'
-                }`}>
-                  {m.content}
-                </div>
-              </div>
-            )
-          })
-        )}
-      </div>
+      <ChatMessages messages={messages} currentUserId={session.user.id} />
 
       <div className="mt-4 shrink-0">
         <ChatInput receiverId={params.id} />

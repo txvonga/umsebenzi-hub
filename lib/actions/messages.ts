@@ -20,7 +20,9 @@ export async function sendMessage(receiverId: string, content: string) {
   revalidatePath(`/dashboard/messages/${receiverId}`)
 }
 
-export async function getConversations(userId: string) {
+export async function getConversations(userId: string, page: number = 1, limit: number = 15) {
+  const offset = (page - 1) * limit
+  
   const rows = await sql`
     SELECT DISTINCT ON (other_user.id)
       other_user.id as user_id,
@@ -33,8 +35,13 @@ export async function getConversations(userId: string) {
     JOIN profiles other_user ON other_user.id = p.id
     WHERE m.sender_id = ${userId} OR m.receiver_id = ${userId}
     ORDER BY other_user.id, m.created_at DESC
+    LIMIT ${limit + 1} OFFSET ${offset}
   `
-  return rows
+
+  const hasMore = rows.length > limit
+  const items = hasMore ? rows.slice(0, limit) : rows
+
+  return { items, hasMore }
 }
 
 export async function getMessages(otherUserId: string) {

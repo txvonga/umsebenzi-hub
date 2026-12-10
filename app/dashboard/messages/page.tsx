@@ -5,12 +5,19 @@ import { getConversations } from '@/lib/actions/messages'
 import { Avatar } from '@/components/Avatar'
 import Link from 'next/link'
 import { timeAgo } from '@/lib/format'
+import { Pagination } from '@/components/Pagination'
 
-export default async function MessagesPage() {
+export default async function MessagesPage({
+  searchParams,
+}: {
+  searchParams: { page?: string }
+}) {
   const session = await auth.api.getSession({ headers: headers() })
   if (!session) redirect('/login')
 
-  const conversations = await getConversations(session.user.id)
+  const page = Number(searchParams.page) || 1
+  const { items, hasMore } = await getConversations(session.user.id, page)
+  const buildHref = (p: number) => `/dashboard/messages?page=${p}`
 
   return (
     <div>
@@ -20,13 +27,13 @@ export default async function MessagesPage() {
       </div>
 
       <div className="glass-strong rounded-3xl p-6 shadow-glass">
-        {conversations.length === 0 ? (
+        {items.length === 0 ? (
           <div className="py-12 text-center">
             <p className="text-gray-500 dark:text-gray-400">No messages yet.</p>
           </div>
         ) : (
           <div className="space-y-2">
-            {conversations.map((c: any) => (
+            {items.map((c: any) => (
               <Link
                 key={c.user_id}
                 href={`/dashboard/messages/${c.user_id}`}
@@ -45,6 +52,7 @@ export default async function MessagesPage() {
           </div>
         )}
       </div>
+      <Pagination page={page} hasMore={hasMore} buildHref={buildHref} />
     </div>
   )
 }
