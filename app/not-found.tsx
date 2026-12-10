@@ -4,25 +4,29 @@ import { LogoMark } from '@/components/Logo'
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center">
-      <LogoMark size={56} />
-      <h1 className="mt-6 text-3xl font-bold text-ink">Page not found</h1>
-      <p className="mt-3 text-muted">
-        The page you were looking for isn&apos;t here. It may have moved, or the link might be broken.
-      </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <LinkButton href="/">Back to home</LinkButton>
-        <LinkButton href="/freelancers" variant="secondary">
-          Browse talent
-        </LinkButton>
+    <div className="flex min-h-[80vh] items-center justify-center px-4 py-24">
+      <div className="glass-strong w-full max-w-xl rounded-3xl p-10 text-center shadow-glass">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-brand/10">
+          <LogoMark size={56} />
+        </div>
+        <h1 className="mt-8 text-3xl font-bold text-gray-900 dark:text-white">Page not found</h1>
+        <p className="mt-3 text-gray-500 dark:text-gray-400">
+          The page you were looking for isn&apos;t here. It may have moved, or the link might be broken.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <LinkButton href="/">Back to home</LinkButton>
+          <LinkButton href="/freelancers" variant="secondary">
+            Browse talent
+          </LinkButton>
+        </div>
+        <p className="mt-8 text-xs text-gray-500 dark:text-gray-400">
+          Need help?{' '}
+          <Link href="/contact" className="font-medium text-brand hover:underline">
+            Contact us
+          </Link>
+          .
+        </p>
       </div>
-      <p className="mt-8 text-xs text-muted">
-        Need help?{' '}
-        <Link href="/contact" className="text-brand underline">
-          Contact us
-        </Link>
-        .
-      </p>
     </div>
   )
 }
