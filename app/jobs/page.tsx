@@ -1,4 +1,4 @@
-// app/jobs/page.tsx
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { getJobs } from '@/lib/data/jobs'
 import { getCategories } from '@/lib/data/categories'
@@ -22,7 +22,15 @@ const SORT_OPTIONS = [
 export default async function JobsPage({
   searchParams,
 }: {
-  searchParams: { q?: string; category?: string; mode?: string; sort?: string; page?: string; city?: string; job_type?: string }
+  searchParams: {
+    q?: string
+    category?: string
+    mode?: string
+    sort?: string
+    page?: string
+    city?: string
+    job_type?: string
+  }
 }) {
   const filters = parseJobFilters(searchParams)
   const [{ items, total, page, hasMore }, categories] = await Promise.all([
@@ -41,13 +49,19 @@ export default async function JobsPage({
             Find work
           </h1>
           <p className="mt-2 text-gray-500 dark:text-gray-400">
-            {total === 0 ? 'Fresh opportunities from clients across the country.' : `${total} open ${total === 1 ? 'role' : 'roles'} right now`}
+            {total === 0
+              ? 'Fresh opportunities from clients across the country.'
+              : `${total} open ${total === 1 ? 'role' : 'roles'} right now`}
           </p>
         </div>
         <SortSelect options={SORT_OPTIONS as unknown as { value: string; label: string }[]} />
       </div>
 
-      <SearchBar categories={searchCategories} basePath="/jobs" />
+      <Suspense
+        fallback={<div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />}
+      >
+        <SearchBar categories={searchCategories} basePath="/jobs" />
+      </Suspense>
 
       <div className="mt-6">
         <ActiveFilters />
@@ -59,8 +73,12 @@ export default async function JobsPage({
         <div>
           {items.length === 0 ? (
             <div className="glass-strong rounded-3xl p-16 text-center shadow-glass">
-              <p className="text-lg font-medium text-gray-900 dark:text-white">No jobs match these filters</p>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Try widening your search or clearing filters.</p>
+              <p className="text-lg font-medium text-gray-900 dark:text-white">
+                No jobs match these filters
+              </p>
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                Try widening your search or clearing filters.
+              </p>
               <Link href="/jobs" className="mt-6 inline-block text-sm font-medium text-brand hover:underline">
                 Clear all filters
               </Link>

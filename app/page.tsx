@@ -1,4 +1,4 @@
-// app/page.tsx
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { SearchBar } from '@/components/SearchBar'
 import { CategoryCard } from '@/components/CategoryCard'
@@ -43,7 +43,11 @@ export default async function HomePage() {
           </div>
 
           <div className="mx-auto mt-10 max-w-4xl">
-            <SearchBar categories={searchCategories} />
+            <Suspense
+              fallback={<div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />}
+            >
+              <SearchBar categories={searchCategories} />
+            </Suspense>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400">
               <span>Popular:</span>
               {['Web developer', 'Logo design', 'Virtual assistant', 'Copywriting'].map((k) => (
@@ -228,10 +232,7 @@ export default async function HomePage() {
               ['alert', 'Report a scam', 'Any job or profile can be reported in one tap.'],
               ['lock', 'WhatsApp-first', 'No payments or card details are ever collected by us.'],
             ].map(([icon, title, desc]) => (
-              <div
-                key={title}
-                className="glass rounded-2xl p-5 transition-colors"
-              >
+              <div key={title} className="glass rounded-2xl p-5 transition-colors">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
                   <Icon name={icon as any} size={20} />
                 </span>

@@ -1,8 +1,8 @@
-// app/freelancers/page.tsx
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { getFreelancers } from '@/lib/data/freelancers'
 import { getCategories } from '@/lib/data/categories'
-import { parseFreelancerFilters, toSearchParams, FREELANCER_SORTS } from '@/lib/search-params'
+import { parseFreelancerFilters, toSearchParams } from '@/lib/search-params'
 import { FreelancerCard } from '@/components/FreelancerCard'
 import { SearchBar } from '@/components/SearchBar'
 import { SortSelect } from '@/components/SortSelect'
@@ -22,7 +22,16 @@ const SORT_OPTIONS = [
 export default async function FreelancersPage({
   searchParams,
 }: {
-  searchParams: { q?: string; category?: string; mode?: string; sort?: string; page?: string; city?: string; availability?: string; skills?: string }
+  searchParams: {
+    q?: string
+    category?: string
+    mode?: string
+    sort?: string
+    page?: string
+    city?: string
+    availability?: string
+    skills?: string
+  }
 }) {
   const filters = parseFreelancerFilters(searchParams)
   const [{ items, total, page, hasMore }, categories] = await Promise.all([
@@ -41,13 +50,19 @@ export default async function FreelancersPage({
             Find talent
           </h1>
           <p className="mt-2 text-gray-500 dark:text-gray-400">
-            {total === 0 ? 'Browse vetted freelancers across Zimbabwe.' : `${total} ${total === 1 ? 'freelancer' : 'freelancers'} ready to work`}
+            {total === 0
+              ? 'Browse vetted freelancers across Zimbabwe.'
+              : `${total} ${total === 1 ? 'freelancer' : 'freelancers'} ready to work`}
           </p>
         </div>
         <SortSelect options={SORT_OPTIONS as unknown as { value: string; label: string }[]} />
       </div>
 
-      <SearchBar categories={searchCategories} basePath="/freelancers" />
+      <Suspense
+        fallback={<div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />}
+      >
+        <SearchBar categories={searchCategories} basePath="/freelancers" />
+      </Suspense>
 
       <div className="mt-6">
         <ActiveFilters />
@@ -59,8 +74,12 @@ export default async function FreelancersPage({
         <div>
           {items.length === 0 ? (
             <div className="glass-strong rounded-3xl p-16 text-center shadow-glass">
-              <p className="text-lg font-medium text-gray-900 dark:text-white">No freelancers match these filters</p>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Try widening your search or clearing filters.</p>
+              <p className="text-lg font-medium text-gray-900 dark:text-white">
+                No freelancers match these filters
+              </p>
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                Try widening your search or clearing filters.
+              </p>
               <Link href="/freelancers" className="mt-6 inline-block text-sm font-medium text-brand hover:underline">
                 Clear all filters
               </Link>
