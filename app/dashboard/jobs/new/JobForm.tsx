@@ -4,32 +4,31 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createJob } from '@/lib/actions/jobs'
 import { Button } from '@/components/ui/Button'
+import { useToast } from '@/components/ui/Toaster'
 
 export function JobForm({ categories }: { categories: any[] }) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const { toast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
-    setError('')
 
     const formData = new FormData(e.currentTarget)
     
     try {
       await createJob(formData)
+      toast('Job posted successfully! It will be reviewed shortly.', 'success')
       router.push('/dashboard/jobs')
     } catch (err: any) {
-      setError(err.message || 'Something went wrong')
+      toast(err.message || 'Something went wrong', 'error')
       setLoading(false)
     }
   }
 
   return (
     <form onSubmit={handleSubmit} className="glass-strong space-y-6 rounded-3xl p-8 shadow-glass">
-      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">{error}</div>}
-
       <div>
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Job Title</label>
         <input name="title" type="text" required placeholder="e.g. Build a WordPress site for a restaurant" className="glass-input mt-2 h-11 w-full rounded-xl px-4 text-sm text-gray-900 focus:outline-none dark:text-white" />

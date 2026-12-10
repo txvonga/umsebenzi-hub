@@ -3,16 +3,22 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { updateReportStatus } from '@/lib/actions/admin'
+import { useToast } from '@/components/ui/Toaster'
+import { useRouter } from 'next/navigation'
 
 export function ReportActions({ id }: { id: string }) {
   const [loading, setLoading] = useState(false)
+  const { toast } = useToast()
+  const router = useRouter()
 
   const handleAction = async (status: 'resolved' | 'dismissed') => {
     setLoading(true)
     try {
       await updateReportStatus(id, status)
+      toast(`Report ${status}`, 'success')
+      router.refresh()
     } catch (error) {
-      alert('Something went wrong')
+      toast('Failed to update report', 'error')
     } finally {
       setLoading(false)
     }

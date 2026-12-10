@@ -4,11 +4,13 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { sendMessage } from '@/lib/actions/messages'
 import { useRouter } from 'next/navigation'
+import { useToast } from '@/components/ui/Toaster'
 
 export function ChatInput({ receiverId }: { receiverId: string }) {
   const [content, setContent] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
+  const { toast } = useToast()
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -19,7 +21,7 @@ export function ChatInput({ receiverId }: { receiverId: string }) {
       setContent('')
       router.refresh()
     } catch (err) {
-      alert('Failed to send message')
+      toast('Failed to send message', 'error')
     } finally {
       setLoading(false)
     }

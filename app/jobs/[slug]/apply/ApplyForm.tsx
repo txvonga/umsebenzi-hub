@@ -4,24 +4,25 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { submitProposal } from '@/lib/actions/proposals'
 import { Button } from '@/components/ui/Button'
+import { useToast } from '@/components/ui/Toaster'
 
 export function ApplyForm({ jobId }: { jobId: string }) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const { toast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
-    setError('')
 
     const formData = new FormData(e.currentTarget)
     
     try {
       await submitProposal(formData)
+      toast('Proposal submitted successfully!', 'success')
       router.push('/dashboard/proposals')
     } catch (err: any) {
-      setError(err.message || 'Something went wrong')
+      toast(err.message || 'Something went wrong', 'error')
       setLoading(false)
     }
   }
@@ -30,8 +31,6 @@ export function ApplyForm({ jobId }: { jobId: string }) {
     <form onSubmit={handleSubmit} className="glass-strong space-y-6 rounded-3xl p-8 shadow-glass">
       <input type="hidden" name="job_id" value={jobId} />
       
-      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">{error}</div>}
-
       <div>
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Cover Letter</label>
         <textarea

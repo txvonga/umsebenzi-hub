@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { updateFreelancerProfile } from '@/lib/actions/freelancer'
 import { Button } from '@/components/ui/Button'
 import { ImageUpload } from '@/components/ImageUpload'
+import { useToast } from '@/components/ui/Toaster'
 
 export function ProfileForm({
   profile,
@@ -21,25 +22,22 @@ export function ProfileForm({
 }) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
   const [newAvatarUrl, setNewAvatarUrl] = useState(avatar_url || '')
+  const { toast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
-    setError('')
-    setSuccess('')
 
     const formData = new FormData(e.currentTarget)
     formData.set('avatar_url', newAvatarUrl)
     
     try {
       await updateFreelancerProfile(formData)
-      setSuccess('Profile saved! It will be reviewed by an admin shortly.')
+      toast('Profile saved! It will be reviewed by an admin shortly.', 'success')
       router.refresh()
     } catch (err: any) {
-      setError(err.message || 'Something went wrong')
+      toast(err.message || 'Something went wrong', 'error')
     } finally {
       setLoading(false)
     }
@@ -47,9 +45,6 @@ export function ProfileForm({
 
   return (
     <form onSubmit={handleSubmit} className="glass-strong space-y-6 rounded-3xl p-8 shadow-glass">
-      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">{error}</div>}
-      {success && <div className="rounded-xl bg-green-50 p-4 text-sm text-green-700 dark:bg-green-900/20 dark:text-green-400">{success}</div>}
-
       <div>
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Profile Photo</label>
         <ImageUpload initialImage={newAvatarUrl} onUpload={setNewAvatarUrl} />

@@ -5,32 +5,33 @@ import { useRouter } from 'next/navigation'
 import { addPortfolioItem } from '@/lib/actions/portfolio'
 import { Button } from '@/components/ui/Button'
 import { ImageUpload } from '@/components/ImageUpload'
+import { useToast } from '@/components/ui/Toaster'
 
 export function PortfolioForm() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [imageUrl, setImageUrl] = useState('')
-  const [error, setError] = useState('')
+  const { toast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!imageUrl) {
-      setError('Please upload an image first.')
+      toast('Please upload an image first.', 'error')
       return
     }
     setLoading(true)
-    setError('')
 
     const formData = new FormData(e.currentTarget)
     formData.set('image_url', imageUrl)
 
     try {
       await addPortfolioItem(formData)
+      toast('Portfolio item added successfully!', 'success')
       router.refresh()
       ;(e.target as HTMLFormElement).reset()
       setImageUrl('')
     } catch (err: any) {
-      setError(err.message)
+      toast(err.message || 'Failed to add item', 'error')
     } finally {
       setLoading(false)
     }
@@ -38,8 +39,6 @@ export function PortfolioForm() {
 
   return (
     <form onSubmit={handleSubmit} className="glass-strong space-y-4 rounded-2xl p-6 shadow-glass">
-      {error && <div className="text-sm text-red-500">{error}</div>}
-      
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Image</label>
         <ImageUpload initialImage={null} onUpload={setImageUrl} />

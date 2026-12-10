@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { updateJobStatus, updateFreelancerStatus, toggleUserVerification } from '@/lib/actions/admin'
+import { useToast } from '@/components/ui/Toaster'
+import { useRouter } from 'next/navigation'
 
 export function AdminActions({
   id,
@@ -16,14 +18,18 @@ export function AdminActions({
   isVerified?: boolean
 }) {
   const [loading, setLoading] = useState(false)
+  const { toast } = useToast()
+  const router = useRouter()
 
   const handleAction = async (status: 'approved' | 'rejected') => {
     setLoading(true)
     try {
       if (type === 'job') await updateJobStatus(id, status)
       else await updateFreelancerStatus(id, status)
+      toast(`Successfully ${status} ${type}`, 'success')
+      router.refresh()
     } catch (error) {
-      alert('Something went wrong')
+      toast(`Failed to update ${type}`, 'error')
     } finally {
       setLoading(false)
     }
@@ -34,8 +40,10 @@ export function AdminActions({
     setLoading(true)
     try {
       await toggleUserVerification(userId, isVerified || false)
+      toast(`Successfully ${isVerified ? 'removed verification' : 'verified'} user`, 'success')
+      router.refresh()
     } catch (error) {
-      alert('Failed to verify')
+      toast('Failed to update verification', 'error')
     } finally {
       setLoading(false)
     }
