@@ -19,15 +19,30 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { data: session, isPending } = useSession()
   const [isAdmin, setIsAdmin] = useState(false)
+  const [unreadCount, setUnreadCount] = useState(0)
 
   useEffect(() => {
     if (session?.user?.id) {
+      // Check admin status
       fetch('/api/check-admin')
         .then(res => res.json())
         .then(data => setIsAdmin(data.isAdmin))
         .catch(() => setIsAdmin(false))
+
+      // Fetch unread count & poll every 30s
+      const fetchUnread = () => {
+        fetch('/api/messages/unread')
+          .then(res => res.json())
+          .then(data => setUnreadCount(data.count))
+          .catch(console.error)
+      }
+      
+      fetchUnread()
+      const interval = setInterval(fetchUnread, 30000)
+      return () => clearInterval(interval)
     } else {
       setIsAdmin(false)
+      setUnreadCount(0)
     }
   }, [session])
 
@@ -55,6 +70,14 @@ export function Navbar() {
                   Admin
                 </LinkButton>
               )}
+              <LinkButton href="/dashboard/messages" variant="ghost" size="sm" className="relative">
+                <Icon name="message-square" size={18} />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[9px] font-bold text-white shadow-sm ring-2 ring-white dark:ring-[#08080A]">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </LinkButton>
               <LinkButton href="/dashboard" variant="ghost" size="sm">Dashboard</LinkButton>
               <Button variant="secondary" size="sm" onClick={async () => {
                 await signOut()
@@ -93,6 +116,14 @@ export function Navbar() {
                       Admin Dashboard
                     </LinkButton>
                   )}
+                  <LinkButton href="/dashboard/messages" variant="ghost" onClick={() => setOpen(false)} className="justify-between">
+                    <span>Messages</span>
+                    {unreadCount > 0 && (
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white">
+                        {unreadCount}
+                      </span>
+                    )}
+                  </LinkButton>
                   <LinkButton href="/dashboard" onClick={() => setOpen(false)}>Dashboard</LinkButton>
                   <Button variant="secondary" onClick={async () => {
                     await signOut();
