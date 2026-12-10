@@ -205,39 +205,37 @@ export default async function HomePage() {
       </section>
 
       <section aria-labelledby="trust-heading" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="glass-strong relative overflow-hidden rounded-3xl border-brand/20 p-6 shadow-glass sm:p-10">
+        <div className="glass-strong relative overflow-hidden rounded-3xl border-brand/20 p-8 shadow-glass sm:p-12">
           <div
             aria-hidden
-            className="absolute -mr-32 -mt-32 right-0 top-0 h-64 w-64 rounded-full bg-brand/10 blur-3xl transition-colors duration-300 dark:bg-brand/20"
+            className="absolute -mr-32 -mt-32 right-0 top-0 h-72 w-72 rounded-full bg-brand/10 blur-3xl transition-colors duration-300 dark:bg-brand/20"
           />
 
-          <div className="relative flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-              <Icon name="shield" size={24} />
+          <div className="relative flex flex-col items-center text-center max-w-3xl mx-auto">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand/20 to-brand/5 text-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]">
+              <Icon name="shield" size={28} />
             </span>
-            <div>
-              <h2 id="trust-heading" className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
-                Never pay a fee to get a job
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-400">
-                And never accept payment you cannot confirm. Beware of fake cheques, training or
-                registration fees, and any request for crypto or gift cards.
-              </p>
-            </div>
+            <h2 id="trust-heading" className="mt-6 text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+              Never pay a fee to get a job
+            </h2>
+            <p className="mt-3 text-base text-gray-600 dark:text-gray-400">
+              And never accept payment you cannot confirm. Beware of fake cheques, training or
+              registration fees, and any request for crypto or gift cards.
+            </p>
           </div>
 
-          <div className="relative mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="relative mt-12 grid gap-6 sm:grid-cols-3">
             {[
-              ['check-badge', 'Verified profiles', 'Our team checks IDs before a Verified badge is shown.'],
-              ['alert', 'Report a scam', 'Any job or profile can be reported in one tap.'],
-              ['lock', 'WhatsApp-first', 'No payments or card details are ever collected by us.'],
+              ['check-badge', 'Verified profiles', 'Our team manually checks IDs and portfolio links before a Verified badge is shown.'],
+              ['alert', 'Report a scam', 'Any job or profile can be reported in one tap. Our safety team reviews every report.'],
+              ['lock', 'WhatsApp-first', 'No payments or card details are ever collected by us. All work is agreed directly.'],
             ].map(([icon, title, desc]) => (
-              <div key={title} className="glass rounded-2xl p-5 transition-colors">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                  <Icon name={icon as any} size={20} />
+              <div key={title} className="glass relative rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_12px_40px_-12px_rgba(229,62,62,0.1)]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-700 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_4px_rgba(0,0,0,0.02)] dark:bg-[#1A1A1A] dark:text-gray-300 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                  <Icon name={icon as any} size={22} strokeWidth={1.5} />
                 </span>
-                <p className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">{title}</p>
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{desc}</p>
+                <h3 className="mt-5 text-base font-semibold text-gray-900 dark:text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">{desc}</p>
               </div>
             ))}
           </div>
@@ -246,25 +244,27 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="relative overflow-hidden rounded-3xl bg-brand p-8 text-white">
-            <h3 className="relative z-10 text-2xl font-bold">Ready to find work?</h3>
-            <p className="relative z-10 mt-2 text-sm text-white/90">
+          <div className="relative overflow-hidden rounded-3xl bg-brand p-8 text-white sm:p-10 shadow-[0_20px_40px_-20px_rgba(229,62,62,0.4)]">
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+            <h3 className="relative z-10 text-2xl font-bold sm:text-3xl">Ready to find work?</h3>
+            <p className="relative z-10 mt-3 max-w-sm text-sm text-white/90">
               Create your freelancer profile in minutes. It&apos;s free to get hired.
             </p>
             <LinkButton
               href="/signup?role=freelancer"
               variant="dark"
-              className="relative z-10 mt-8 border-transparent bg-black hover:bg-black/80"
+              className="relative z-10 mt-8 border-transparent bg-black hover:bg-black/80 shadow-lg"
             >
               Create your profile <Icon name="arrow-right" size={16} />
             </LinkButton>
           </div>
-          <div className="glass-strong relative overflow-hidden rounded-3xl p-8 text-gray-900 shadow-glass dark:text-white">
-            <h3 className="relative z-10 text-2xl font-bold">Need to hire?</h3>
-            <p className="relative z-10 mt-2 text-sm text-gray-600 dark:text-gray-400">
+          <div className="glass-strong relative overflow-hidden rounded-3xl p-8 text-gray-900 shadow-glass dark:text-white sm:p-10">
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/5 blur-2xl dark:bg-brand/10" />
+            <h3 className="relative z-10 text-2xl font-bold sm:text-3xl">Need to hire?</h3>
+            <p className="relative z-10 mt-3 max-w-sm text-sm text-gray-600 dark:text-gray-400">
               Post a job or browse vetted freelancers and contact them directly on WhatsApp.
             </p>
-            <LinkButton href="/signup?role=client" variant="primary" className="relative z-10 mt-8">
+            <LinkButton href="/signup?role=client" variant="primary" className="relative z-10 mt-8 shadow-[0_0_20px_rgba(229,62,62,0.2)]">
               Post a job <Icon name="arrow-right" size={16} />
             </LinkButton>
           </div>
