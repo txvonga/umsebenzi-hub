@@ -1,4 +1,3 @@
-// components/FreelancerCard.tsx
 import Link from 'next/link'
 import { Avatar } from './Avatar'
 import { Icon } from './icons'
@@ -62,9 +61,10 @@ export function FreelancerCard({ f, isSaved = false }: { f: FreelancerSummary; i
 
         <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4 text-xs dark:border-white/5">
           <span className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
-            {f.rating != null ? (
+            {f.rating != null && f.reviews_count > 0 ? (
               <>
-                <Icon name="star" size={13} className="text-brand" /> {f.rating.toFixed(1)} ({f.reviews_count})
+                <Icon name="star" size={13} className="text-brand" />
+                {Number(f.rating).toFixed(1)} ({f.reviews_count})
               </>
             ) : (
               <span className="text-gray-400 dark:text-gray-500">New</span>

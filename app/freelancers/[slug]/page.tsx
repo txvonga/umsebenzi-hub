@@ -34,12 +34,15 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
 export default async function FreelancerProfilePage({ params }: { params: { slug: string } }) {
   const freelancers = await sql`
-    SELECT f.*, p.id as user_id, p.full_name, p.city, p.avatar_url, p.whatsapp_number, u.email, c.name as category_name
+    SELECT f.*, p.id as user_id, p.full_name, p.city, p.avatar_url, p.whatsapp_number, u.email, c.name as category_name,
+           COALESCE(AVG(r.rating), 0)::float as rating, COUNT(r.id)::int as reviews_count
     FROM freelancer_profiles f
     JOIN profiles p ON f.user_id = p.id
     JOIN "user" u ON p.id = u.id
     LEFT JOIN categories c ON f.category_id = c.id
+    LEFT JOIN reviews r ON r.freelancer_id = p.id
     WHERE f.slug = ${params.slug} AND f.status = 'approved'
+    GROUP BY f.id, p.id, u.id, c.id
   `
 
   const freelancer = freelancers[0]
@@ -53,6 +56,14 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
 
   const portfolioItems = await sql`
     SELECT * FROM portfolio_items WHERE freelancer_id = ${freelancer.id} ORDER BY created_at DESC
+  `
+
+  const reviews = await sql`
+    SELECT r.*, p.full_name as client_name
+    FROM reviews r
+    JOIN profiles p ON r.client_id = p.id
+    WHERE r.freelancer_id = ${freelancer.user_id}
+    ORDER BY r.created_at DESC
   `
 
   const contextUrl = `${site.url}/freelancers/${freelancer.slug}`
@@ -93,7 +104,6 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
                   <span className="flex items-center gap-1"><Icon name="map-pin" size={14} /> {freelancer.city || 'Zimbabwe'}</span>
                   <span className="flex items-center gap-1"><Icon name="briefcase" size={14} /> {freelancer.category_name}</span>
                   <span className="flex items-center gap-1"><Icon name="globe" size={14} /> {freelancer.languages || 'English'}</span>
-                  <span className="flex items-center gap-1 capitalize"><Icon name="star" size={14} /> {freelancer.experience_level || 'Intermediate'}</span>
                 </div>
               </div>
             </div>
@@ -104,11 +114,19 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
           </div>
 
           <div className="mt-8 flex flex-wrap gap-6 border-y border-gray-200/60 py-6 dark:border-white/10">
-            <div className="flex-1 min-w-[150px]">
+            <div className="flex-1 min-w-[120px]">
               <p className="text-sm text-gray-500 dark:text-gray-400">Hourly Rate</p>
               <p className="text-xl font-bold text-gray-900 dark:text-white">{formatRate(freelancer.hourly_rate, freelancer.currency)}</p>
             </div>
-            <div className="flex-1 min-w-[150px]">
+            <div className="flex-1 min-w-[120px]">
+              <p className="text-sm text-gray-500 dark:text-gray-400">Rating</p>
+              <p className="flex items-center gap-1 text-xl font-bold text-gray-900 dark:text-white">
+                <Icon name="star" size={18} className="text-brand" />
+                {freelancer.reviews_count > 0 ? Number(freelancer.rating).toFixed(1) : 'New'}
+                <span className="text-sm font-normal text-gray-400">({freelancer.reviews_count})</span>
+              </p>
+            </div>
+            <div className="flex-1 min-w-[120px]">
               <p className="text-sm text-gray-500 dark:text-gray-400">Availability</p>
               <p className="text-xl font-bold capitalize text-brand">{freelancer.availability}</p>
             </div>
@@ -159,6 +177,30 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
               </div>
             )}
           </div>
+
+          <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Reviews ({freelancer.reviews_count})</h2>
+            {reviews.length === 0 ? (
+              <p className="text-sm text-gray-500">No reviews yet.</p>
+            ) : (
+              <div className="space-y-4">
+                {reviews.map((r: any) => (
+                  <div key={r.id} className="rounded-2xl bg-gray-50/50 p-5 dark:bg-white/5">
+                    <div className="flex items-center justify-between">
+                      <p className="font-medium text-gray-900 dark:text-white">{r.client_name}</p>
+                      <div className="flex text-brand">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <span key={star} className={star <= r.rating ? 'text-brand' : 'text-gray-300 dark:text-gray-600'}>★</span>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{r.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
         </div>
       </div>
     </>

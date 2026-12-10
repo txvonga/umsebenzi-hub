@@ -1,4 +1,3 @@
-// lib/data/freelancers.ts
 import { sql } from '@/lib/db'
 import type { FreelancerFilters } from '@/lib/search-params'
 import type { FreelancerSummary } from '@/types'
@@ -14,10 +13,10 @@ export type FreelancerPage = {
 }
 
 const ORDER_BY = {
-  recommended: sql`f.created_at DESC, f.id DESC`,
-  newest: sql`f.created_at DESC, f.id DESC`,
-  price_asc: sql`f.hourly_rate ASC NULLS LAST, f.id DESC`,
-  price_desc: sql`f.hourly_rate DESC NULLS LAST, f.id DESC`,
+  recommended: sql`COALESCE(AVG(r.rating), 0) DESC, f.created_at DESC`,
+  newest: sql`f.created_at DESC`,
+  price_asc: sql`f.hourly_rate ASC NULLS LAST`,
+  price_desc: sql`f.hourly_rate DESC NULLS LAST`,
 } as const
 
 export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Promise<FreelancerPage> {
@@ -51,9 +50,10 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
         f.id, f.slug, f.headline, f.hourly_rate, f.currency, f.availability,
         p.full_name, p.city, p.avatar_url, p.is_verified, p.whatsapp_number,
         c.name AS category_name,
+        COALESCE(AVG(r.rating), 0)::float AS rating,
+        COUNT(r.id)::int AS reviews_count,
         COALESCE(ARRAY(
-          SELECT s.name
-          FROM freelancer_skills fs
+          SELECT s.name FROM freelancer_skills fs
           JOIN skills s ON fs.skill_id = s.id
           WHERE fs.freelancer_id = f.id
           ORDER BY s.name
@@ -61,7 +61,9 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
       FROM freelancer_profiles f
       JOIN profiles p ON f.user_id = p.id
       LEFT JOIN categories c ON f.category_id = c.id
+      LEFT JOIN reviews r ON r.freelancer_id = p.id
       WHERE ${whereSql}
+      GROUP BY f.id, p.id, c.id
       ORDER BY ${ORDER_BY[f.sort]}
       LIMIT ${PAGE_SIZE} OFFSET ${offset}
     `,
@@ -80,8 +82,8 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
     currency: r.currency,
     availability: r.availability,
     is_verified: !!r.is_verified,
-    rating: null,
-    reviews_count: 0,
+    rating: r.reviews_count > 0 ? Number(r.rating) : null,
+    reviews_count: Number(r.reviews_count),
     whatsapp_number: r.whatsapp_number ?? '',
   }))
 
