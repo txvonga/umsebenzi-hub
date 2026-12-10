@@ -9,6 +9,7 @@ import { FeatureButton } from '@/components/FeatureButton'
 import { LinkButton } from '@/components/ui/Button'
 import { formatBudget, timeAgo } from '@/lib/format'
 import { site } from '@/lib/site'
+import Link from 'next/link'
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const jobs = await sql`
@@ -89,7 +90,12 @@ export default async function JobDetailPage({ params }: { params: { slug: string
               </div>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{job.title}</h1>
               <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-                <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white"><Icon name="briefcase" size={16} /> {job.client_name}</span>
+                <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white">
+                  <Icon name="briefcase" size={16} />
+                  <Link href={`/clients/${job.client_id}`} className="hover:text-brand hover:underline">
+                    {job.client_name}
+                  </Link>
+                </span>
                 <span className="flex items-center gap-1.5"><Icon name="globe" size={16} /> {job.work_mode.replace('_', '-')}</span>
                 <span className="flex items-center gap-1.5"><Icon name="map-pin" size={16} /> {job.city || 'Remote / Anywhere'}</span>
               </div>

@@ -48,6 +48,7 @@ export interface JobSummary {
   id: string
   slug: string
   title: string
+  client_id: string
   client_name: string
   client_verified: boolean
   category: string

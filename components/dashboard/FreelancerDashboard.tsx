@@ -1,20 +1,24 @@
 import Link from 'next/link'
 import { LinkButton } from '../ui/Button'
 import { Icon } from '../icons'
+import { JobCard } from '../JobCard'
+import type { JobSummary } from '@/types'
 
 export function FreelancerDashboard({
   profile,
   completeness,
   whatsappClicks,
-  profileViews
+  profileViews,
+  recommendedJobs = []
 }: {
   profile: any,
   completeness: number,
   whatsappClicks: number,
-  profileViews: number
+  profileViews: number,
+  recommendedJobs?: JobSummary[]
 }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="glass-strong rounded-3xl p-6 shadow-glass">
         <div className="flex items-center justify-between">
           <div>
@@ -84,6 +88,23 @@ export function FreelancerDashboard({
           <LinkButton href="/jobs" variant="secondary" size="sm">Browse Jobs</LinkButton>
         </div>
       </div>
+
+      {recommendedJobs.length > 0 && (
+        <div className="pt-4">
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">Recommended for you</h3>
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Recent jobs matching your category.</p>
+            </div>
+            <LinkButton href="/jobs" variant="ghost" size="sm" className="text-brand hover:bg-brand/10">View all <Icon name="arrow-right" size={16} /></LinkButton>
+          </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {recommendedJobs.map((j) => (
+              <JobCard key={j.id} j={j} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

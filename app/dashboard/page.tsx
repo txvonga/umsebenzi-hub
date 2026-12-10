@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { sql } from '@/lib/db'
 import { FreelancerDashboard } from '@/components/dashboard/FreelancerDashboard'
 import { ClientDashboard } from '@/components/dashboard/ClientDashboard'
+import { getRecommendedJobs } from '@/lib/data/jobs'
 
 export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: headers() })
@@ -20,6 +21,7 @@ export default async function DashboardPage() {
   }
 
   let clientJobs: any[] = []
+  let recommendedJobs: any[] = []
   let completeness = 0
   let whatsappClicks = 0
   let profileViews = 0
@@ -49,6 +51,10 @@ export default async function DashboardPage() {
         WHERE target_type = 'freelancer' AND target_id = ${fProfile.id}
       `
       whatsappClicks = Number(clicks[0].count)
+
+      if (fProfile.category_id) {
+        recommendedJobs = await getRecommendedJobs(fProfile.category_id)
+      }
     }
 
     let filled = 0
@@ -85,6 +91,7 @@ export default async function DashboardPage() {
           completeness={completeness}
           whatsappClicks={whatsappClicks}
           profileViews={profileViews}
+          recommendedJobs={recommendedJobs}
         />
       )}
     </div>

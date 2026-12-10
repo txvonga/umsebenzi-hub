@@ -1,4 +1,3 @@
-// components/JobCard.tsx
 import Link from 'next/link'
 import { Icon } from './icons'
 import { SkillTag } from './ui/SkillTag'
@@ -42,7 +41,9 @@ export function JobCard({ j, isSaved = false }: { j: JobSummary; isSaved?: boole
               </Link>
             </h3>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              {j.client_name}
+              <Link href={`/clients/${j.client_id}`} className="hover:text-brand hover:underline">
+                {j.client_name}
+              </Link>
               {j.client_verified && (
                 <span className="ml-2 inline-flex items-center gap-1 text-brand">
                   <Icon name="check-badge" size={13} /> Verified
