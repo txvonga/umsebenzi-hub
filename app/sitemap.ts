@@ -3,20 +3,19 @@ import { site } from '@/lib/site'
 import { MetadataRoute } from 'next'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Fetch approved freelancers and jobs
-  const freelancers = await sql`SELECT slug FROM freelancer_profiles WHERE status = 'approved'`
-  const jobs = await sql`SELECT slug FROM jobs WHERE status = 'approved'`
+  const freelancers = await sql`SELECT slug, created_at FROM freelancer_profiles WHERE status = 'approved'`
+  const jobs = await sql`SELECT slug, created_at FROM jobs WHERE status = 'approved'`
 
-  const freelancerUrls = freelancers.map((f) => ({
+  const freelancerUrls = freelancers.map((f: any) => ({
     url: `${site.url}/freelancers/${f.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(f.created_at),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }))
 
-  const jobUrls = jobs.map((j) => ({
+  const jobUrls = jobs.map((j: any) => ({
     url: `${site.url}/jobs/${j.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(j.created_at),
     changeFrequency: 'daily' as const,
     priority: 0.9,
   }))

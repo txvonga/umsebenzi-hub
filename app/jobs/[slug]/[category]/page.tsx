@@ -1,22 +1,53 @@
 import { sql } from '@/lib/db'
 import { JobCard } from '@/components/JobCard'
+import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { site } from '@/lib/site'
+import type { JobSummary } from '@/types'
 
-export default async function SeoJobPage({ params }: { params: { slug: string, category: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string; category: string } }): Promise<Metadata> {
+  const mode = params.slug.replace('_', '-')
+  const category = params.category.replace('-', ' ')
+  return {
+    title: `${mode} ${category} Jobs in Zimbabwe | Umsebenzi Hub`,
+    description: `Browse the latest ${mode} ${category} opportunities in Zimbabwe.`,
+    alternates: {
+      canonical: `${site.url}/jobs/${params.slug}/${params.category}`,
+    },
+  }
+}
+
+export default async function SeoJobPage({ params }: { params: { slug: string; category: string } }) {
   const jobsData = await sql`
-    SELECT j.*, p.full_name as client_name, c.name as category_name
+    SELECT j.id, j.slug, j.title, j.description, j.work_mode, j.job_type,
+           j.budget_type, j.budget_min, j.budget_max, j.currency, j.city, j.created_at,
+           p.full_name as client_name, p.is_verified as client_verified,
+           c.name as category_name
     FROM jobs j
     JOIN profiles p ON j.client_id = p.id
     JOIN categories c ON j.category_id = c.id
     WHERE j.status = 'approved' AND j.work_mode = ${params.slug}::work_mode AND c.slug = ${params.category}
     ORDER BY j.created_at DESC
+    LIMIT 24
   `
 
-  const jobs = jobsData.map((item: any) => ({
-    id: item.id, slug: item.slug, title: item.title, client_name: item.client_name, client_verified: true,
-    category: item.category_name, work_mode: item.work_mode, job_type: item.job_type,
-    budget_type: item.budget_type, budget_min: Number(item.budget_min), budget_max: Number(item.budget_max),
-    currency: item.currency, city: item.city, posted_at: item.created_at.toISOString(),
-    skills: [], description_short: item.description.substring(0, 100) + '...',
+  const jobs: JobSummary[] = jobsData.map((r: any) => ({
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    client_name: r.client_name,
+    client_verified: !!r.client_verified,
+    category: r.category_name,
+    work_mode: r.work_mode,
+    job_type: r.job_type,
+    budget_type: r.budget_type,
+    budget_min: Number(r.budget_min),
+    budget_max: Number(r.budget_max),
+    currency: r.currency,
+    city: r.city,
+    posted_at: new Date(r.created_at).toISOString(),
+    skills: [],
+    description_short: (r.description ?? '').slice(0, 160),
   }))
 
   return (

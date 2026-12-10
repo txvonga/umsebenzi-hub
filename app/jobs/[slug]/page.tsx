@@ -1,5 +1,6 @@
 import { sql } from '@/lib/db'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
 import { Icon } from '@/components/icons'
 import { Badge } from '@/components/ui/Badge'
 import { ContactOptions } from '@/components/ContactOptions'
@@ -8,6 +9,25 @@ import { FeatureButton } from '@/components/FeatureButton'
 import { LinkButton } from '@/components/ui/Button'
 import { formatBudget, timeAgo } from '@/lib/format'
 import { site } from '@/lib/site'
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const jobs = await sql`
+    SELECT title, description_short FROM jobs WHERE slug = ${params.slug} AND status = 'approved'
+  `
+  const job = jobs[0]
+  if (!job) return { title: 'Job Not Found' }
+
+  return {
+    title: `${job.title} | Umsebenzi Hub`,
+    description: job.description_short,
+    openGraph: {
+      title: job.title,
+      description: job.description_short,
+      type: 'article',
+      url: `${site.url}/jobs/${params.slug}`,
+    },
+  }
+}
 
 export default async function JobDetailPage({ params }: { params: { slug: string } }) {
   const jobs = await sql`
@@ -24,68 +44,102 @@ export default async function JobDetailPage({ params }: { params: { slug: string
 
   const contextUrl = `${site.url}/jobs/${job.slug}`
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    description: job.description,
+    datePosted: new Date(job.created_at).toISOString(),
+    employmentType: job.job_type === 'full_time' ? 'FULL_TIME' : job.job_type === 'part_time' ? 'PART_TIME' : 'CONTRACTOR',
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: job.client_name,
+    },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: job.city || 'Harare',
+        addressCountry: 'ZW',
+      },
+    },
+    baseSalary: {
+      '@type': 'MonetaryAmount',
+      currency: job.currency,
+      value: {
+        '@type': 'QuantitativeValue',
+        minValue: job.budget_min,
+        maxValue: job.budget_max,
+        unitText: job.budget_type === 'hourly' ? 'HOUR' : 'MONTH',
+      },
+    },
+  }
+
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="glass-strong rounded-3xl p-8 shadow-glass">
-        
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <Badge tone="neutral" className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300">{job.category_name}</Badge>
-              <span className="text-sm text-gray-500 dark:text-gray-400">Posted {timeAgo(job.created_at)}</span>
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{job.title}</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-              <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white"><Icon name="briefcase" size={16} /> {job.client_name}</span>
-              <span className="flex items-center gap-1.5"><Icon name="globe" size={16} /> {job.work_mode.replace('_', '-')}</span>
-              <span className="flex items-center gap-1.5"><Icon name="map-pin" size={16} /> {job.city || 'Remote / Anywhere'}</span>
-            </div>
-          </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="glass-strong rounded-3xl p-8 shadow-glass">
           
-          <div className="flex flex-col items-end gap-3">
-            <FeatureButton type="job" />
-            <ReportButton targetType="job" targetId={job.id} />
-            <div className="rounded-2xl bg-gray-50/80 p-4 border border-gray-100/50 dark:bg-white/5 dark:border-white/10 shrink-0">
-              <p className="text-sm text-gray-500 dark:text-gray-400">Budget</p>
-              <p className="text-2xl font-bold text-brand">{formatBudget(job.budget_min, job.budget_max, job.currency, job.budget_type)}</p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <Badge tone="neutral" className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300">{job.category_name}</Badge>
+                <span className="text-sm text-gray-500 dark:text-gray-400">Posted {timeAgo(job.created_at)}</span>
+              </div>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{job.title}</h1>
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+                <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white"><Icon name="briefcase" size={16} /> {job.client_name}</span>
+                <span className="flex items-center gap-1.5"><Icon name="globe" size={16} /> {job.work_mode.replace('_', '-')}</span>
+                <span className="flex items-center gap-1.5"><Icon name="map-pin" size={16} /> {job.city || 'Remote / Anywhere'}</span>
+              </div>
+            </div>
+            
+            <div className="flex flex-col items-end gap-3">
+              <FeatureButton type="job" />
+              <ReportButton targetType="job" targetId={job.id} />
+              <div className="rounded-2xl bg-gray-50/80 p-4 border border-gray-100/50 dark:bg-white/5 dark:border-white/10 shrink-0">
+                <p className="text-sm text-gray-500 dark:text-gray-400">Budget</p>
+                <p className="text-2xl font-bold text-brand">{formatBudget(job.budget_min, job.budget_max, job.currency, job.budget_type)}</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Job Description</h2>
-          <p className="whitespace-pre-wrap text-gray-600 dark:text-gray-300">{job.description}</p>
-        </div>
-
-        <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Required Skills</h2>
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-lg bg-gray-100/80 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">Communication</span>
-            <span className="rounded-lg bg-gray-100/80 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">{job.category_name}</span>
+          <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Job Description</h2>
+            <p className="whitespace-pre-wrap text-gray-600 dark:text-gray-300">{job.description}</p>
           </div>
-        </div>
 
-        <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between bg-brand/5 p-6 rounded-2xl border border-brand/20">
-          <div>
-            <h3 className="font-bold text-gray-900 dark:text-white">Interested in this job?</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Contact the client directly.</p>
+          <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Required Skills</h2>
+            <div className="flex flex-wrap gap-2">
+              <span className="rounded-lg bg-gray-100/80 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">Communication</span>
+              <span className="rounded-lg bg-gray-100/80 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">{job.category_name}</span>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary">
-              Apply Now
-            </LinkButton>
-            <ContactOptions
-              targetId={job.client_id}
-              targetName={job.client_name}
-              phone={job.whatsapp_number}
-              email={job.client_email}
-              contextTitle={job.title}
-              contextUrl={contextUrl}
-            />
-          </div>
-        </div>
 
+          <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between bg-brand/5 p-6 rounded-2xl border border-brand/20">
+            <div>
+              <h3 className="font-bold text-gray-900 dark:text-white">Interested in this job?</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Contact the client directly.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary">
+                Apply Now
+              </LinkButton>
+              <ContactOptions
+                targetId={job.client_id}
+                targetName={job.client_name}
+                phone={job.whatsapp_number}
+                email={job.client_email}
+                contextTitle={job.title}
+                contextUrl={contextUrl}
+              />
+            </div>
+          </div>
+
+        </div>
       </div>
-    </div>
+    </>
   )
 }

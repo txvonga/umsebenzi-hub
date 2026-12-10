@@ -1,26 +1,59 @@
 import { sql } from '@/lib/db'
 import { FreelancerCard } from '@/components/FreelancerCard'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { site } from '@/lib/site'
+import type { FreelancerSummary } from '@/types'
 
-export default async function SeoFreelancerPage({ params }: { params: { slug: string, city: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string; city: string } }): Promise<Metadata> {
+  const decodedCity = decodeURIComponent(params.city).replace('-', ' ')
+  const categoryName = params.slug.replace('-', ' ')
+  return {
+    title: `Hire a ${categoryName} in ${decodedCity} | Umsebenzi Hub`,
+    description: `Find the best freelance ${categoryName} in ${decodedCity}. Hired directly on WhatsApp.`,
+    alternates: {
+      canonical: `${site.url}/freelancers/${params.slug}/${params.city}`,
+    },
+  }
+}
+
+export default async function SeoFreelancerPage({ params }: { params: { slug: string; city: string } }) {
   const decodedCity = decodeURIComponent(params.city).replace('-', ' ')
 
   const freelancersData = await sql`
-    SELECT f.*, p.full_name, p.city, p.avatar_url, c.name as category_name
+    SELECT f.id, f.slug, f.headline, f.hourly_rate, f.currency, f.availability,
+           p.full_name, p.city, p.avatar_url, p.is_verified, p.whatsapp_number,
+           c.name as category_name,
+           COALESCE(ARRAY(
+             SELECT s.name FROM freelancer_skills fs
+             JOIN skills s ON fs.skill_id = s.id
+             WHERE fs.freelancer_id = f.id
+           ), '{}'::text[]) AS skills
     FROM freelancer_profiles f
     JOIN profiles p ON f.user_id = p.id
     JOIN categories c ON f.category_id = c.id
     WHERE f.status = 'approved' AND c.slug = ${params.slug} AND LOWER(p.city) = LOWER(${decodedCity})
+    LIMIT 24
   `
 
   if (freelancersData.length === 0 && params.slug === 'invalid') notFound()
 
-  const freelancers = freelancersData.map((item: any) => ({
-    id: item.id, slug: item.slug, full_name: item.full_name, headline: item.headline,
-    avatar_url: item.avatar_url, city: item.city || 'Zimbabwe', category: item.category_name,
-    skills: [], hourly_rate: Number(item.hourly_rate), currency: item.currency,
-    availability: item.availability, is_verified: true, rating: 5.0, reviews_count: 0,
-    whatsapp_number: '+263771234567',
+  const freelancers: FreelancerSummary[] = freelancersData.map((r: any) => ({
+    id: r.id,
+    slug: r.slug,
+    full_name: r.full_name,
+    headline: r.headline ?? '',
+    avatar_url: r.avatar_url,
+    city: r.city || 'Zimbabwe',
+    category: r.category_name,
+    skills: r.skills ?? [],
+    hourly_rate: Number(r.hourly_rate),
+    currency: r.currency,
+    availability: r.availability,
+    is_verified: !!r.is_verified,
+    rating: null,
+    reviews_count: 0,
+    whatsapp_number: r.whatsapp_number ?? '',
   }))
 
   return (
