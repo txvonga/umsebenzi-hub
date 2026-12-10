@@ -4,18 +4,21 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { updateProposalStatus } from '@/lib/actions/proposals'
 import { useRouter } from 'next/navigation'
+import { useToast } from '@/components/ui/Toaster'
 
 export function ProposalActions({ proposalId, currentStatus }: { proposalId: string, currentStatus: string }) {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
+  const { toast } = useToast()
 
   const handleAction = async (status: 'shortlisted' | 'accepted' | 'declined') => {
     setLoading(true)
     try {
       await updateProposalStatus(proposalId, status)
+      toast(`Proposal marked as ${status}`, 'success')
       router.refresh()
     } catch (error) {
-      alert('Failed to update status')
+      toast('Failed to update status', 'error')
     } finally {
       setLoading(false)
     }

@@ -62,8 +62,8 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-8 flex items-center justify-between">
+    <div>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
             Welcome back, {profile.full_name.split(' ')[0]}
@@ -72,7 +72,7 @@ export default async function DashboardPage() {
             {profile.role === 'client' ? 'Manage your job posts and hires.' : 'Manage your profile and proposals.'}
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-1.5 text-sm font-medium text-brand capitalize">
+        <div className="inline-flex items-center gap-2 self-start rounded-full border border-brand/20 bg-brand/5 px-4 py-1.5 text-sm font-medium text-brand capitalize backdrop-blur-sm dark:border-brand/30 dark:bg-brand/10">
           {profile.role}
         </div>
       </div>
@@ -80,11 +80,11 @@ export default async function DashboardPage() {
       {profile.role === 'client' ? (
         <ClientDashboard profile={profile} recentJobs={clientJobs} />
       ) : (
-        <FreelancerDashboard 
-          profile={profile} 
-          completeness={completeness} 
-          whatsappClicks={whatsappClicks} 
-          profileViews={profileViews} 
+        <FreelancerDashboard
+          profile={profile}
+          completeness={completeness}
+          whatsappClicks={whatsappClicks}
+          profileViews={profileViews}
         />
       )}
     </div>

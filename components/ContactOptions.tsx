@@ -7,6 +7,7 @@ import { Icon } from './icons'
 import { Button } from './ui/Button'
 import { whatsappHref } from '@/lib/phone'
 import { sendMessage } from '@/lib/actions/messages'
+import { useToast } from './ui/Toaster'
 
 export function ContactOptions({
   targetId,
@@ -25,6 +26,7 @@ export function ContactOptions({
 }) {
   const router = useRouter()
   const { data: session } = useSession()
+  const { toast } = useToast()
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [content, setContent] = useState('')
@@ -38,7 +40,7 @@ export function ContactOptions({
       return
     }
     if (session.user.id === targetId) {
-      alert("You cannot message yourself.")
+      toast("You cannot message yourself.", "error")
       return
     }
     setIsOpen(true)
@@ -57,7 +59,7 @@ export function ContactOptions({
         router.push(`/dashboard/messages/${targetId}`)
       }, 1500)
     } catch (err) {
-      alert('Failed to send message.')
+      toast('Failed to send message.', 'error')
     } finally {
       setLoading(false)
     }
