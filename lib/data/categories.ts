@@ -25,6 +25,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
     GROUP BY c.id, c.slug, c.name
     ORDER BY c.name ASC
   `
+  
   return rows.map((r: any) => ({
     slug: r.slug,
     name: r.name,

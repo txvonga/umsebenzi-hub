@@ -1,4 +1,3 @@
-// components/CategoryCard.tsx
 import Link from 'next/link'
 import { Icon } from './icons'
 import type { Category } from '@/types'
