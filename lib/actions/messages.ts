@@ -25,6 +25,7 @@ export async function getConversations(userId: string) {
     SELECT DISTINCT ON (other_user.id)
       other_user.id as user_id,
       p.full_name,
+      p.avatar_url,
       m.content as last_message,
       m.created_at as last_message_at
     FROM messages m

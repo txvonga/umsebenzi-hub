@@ -3,8 +3,7 @@ import { auth } from '@/lib/auth'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { sql } from '@/lib/db'
-import Link from 'next/link'
-import { Icon } from '@/components/icons'
+import { DashboardNav } from '@/components/dashboard/DashboardNav'
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const session = await auth.api.getSession({ headers: headers() })
@@ -43,25 +42,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         {/* Sidebar */}
         <aside className="w-full shrink-0 md:w-64">
           <div className="glass-strong sticky top-24 rounded-3xl p-4 shadow-glass">
-            <nav className="flex flex-row overflow-x-auto gap-1 md:flex-col md:overflow-visible">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="flex shrink-0 items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100/50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon name={link.icon as any} size={18} className="text-gray-400" />
-                    {link.label}
-                  </div>
-                  {link.badge > 0 && (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white shadow-sm">
-                      {link.badge > 9 ? '9+' : link.badge}
-                    </span>
-                  )}
-                </Link>
-              ))}
-            </nav>
+            <DashboardNav links={links} />
           </div>
         </aside>
 
