@@ -8,7 +8,6 @@ export default async function NewJobPage() {
   const session = await auth.api.getSession({ headers: headers() })
   if (!session) redirect('/login')
 
-  // Ensure only clients can post jobs
   const profiles = await sql`SELECT role FROM profiles WHERE id = ${session.user.id}`
   if (profiles[0]?.role === 'freelancer') {
     redirect('/dashboard')

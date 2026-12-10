@@ -15,7 +15,6 @@ export default async function EditProfilePage() {
   `
   const profile = profiles[0] || null
 
-  // Fetch the user's WhatsApp number and Avatar URL
   const userProfiles = await sql`SELECT whatsapp_number, avatar_url FROM profiles WHERE id = ${session.user.id}`
   const whatsapp_number = userProfiles[0]?.whatsapp_number || ''
   const avatar_url = userProfiles[0]?.avatar_url || null
@@ -39,11 +38,11 @@ export default async function EditProfilePage() {
         </p>
       </div>
       
-      <ProfileForm 
-        profile={profile} 
-        categories={categories} 
-        whatsapp_number={whatsapp_number} 
-        existingSkills={skills} 
+      <ProfileForm
+        profile={profile}
+        categories={categories}
+        whatsapp_number={whatsapp_number}
+        existingSkills={skills}
         avatar_url={avatar_url}
       />
     </div>
