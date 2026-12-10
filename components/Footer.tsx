@@ -35,7 +35,7 @@ const groups = [
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-gray-200 bg-white text-gray-900 dark:border-white/5 dark:bg-[#0A0A0A] dark:text-white transition-colors duration-300">
+    <footer className="mt-20 border-t border-gray-200/60 bg-white/40 backdrop-blur-md transition-colors duration-300 dark:border-white/5 dark:bg-[#08080A]/40">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -58,7 +58,7 @@ export function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-gray-500 hover:text-brand dark:text-gray-400 dark:hover:text-brand transition-colors focus-visible:outline-none focus-visible:underline"
+                      className="text-gray-500 transition-colors hover:text-brand dark:text-gray-400 dark:hover:text-brand focus-visible:outline-none focus-visible:underline"
                     >
                       {l.label}
                     </Link>
@@ -69,7 +69,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-gray-200 dark:border-white/10 pt-8 text-xs text-gray-500 dark:text-gray-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-gray-200/60 pt-8 text-xs text-gray-500 dark:border-white/10 dark:text-gray-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. Made in Zimbabwe 🇿🇼
           </p>
