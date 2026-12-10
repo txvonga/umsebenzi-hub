@@ -2,19 +2,20 @@
 
 import { useState } from 'react'
 import { useSession } from '@/lib/auth-client'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { toggleSaveItem } from '@/lib/actions/saved'
 
 export function SaveButton({ itemType, itemId, initialSaved = false }: { itemType: 'job' | 'freelancer', itemId: string, initialSaved?: boolean }) {
   const { data: session } = useSession()
   const router = useRouter()
+  const pathname = usePathname()
   const [saved, setSaved] = useState(initialSaved)
   const [loading, setLoading] = useState(false)
 
   const handleToggle = async (e: React.MouseEvent) => {
     e.preventDefault()
     if (!session) {
-      router.push('/login')
+      router.push(`/login?redirect=${pathname}`)
       return
     }
 
