@@ -1,7 +1,7 @@
 import { auth } from '@/lib/auth'
 import { headers } from 'next/headers'
 import { redirect, notFound } from 'next/navigation'
-import { getMessages } from '@/lib/actions/messages'
+import { getMessages, markMessagesAsRead } from '@/lib/actions/messages'
 import { sql } from '@/lib/db'
 import { Avatar } from '@/components/Avatar'
 import { ChatInput } from './ChatInput'
@@ -16,6 +16,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
   const otherUser = otherUsers[0]
   if (!otherUser) notFound()
 
+  await markMessagesAsRead(params.id)
   const messages = await getMessages(params.id)
 
   return (

@@ -50,3 +50,18 @@ export async function getMessages(otherUserId: string) {
   `
   return rows
 }
+
+export async function markMessagesAsRead(senderId: string) {
+  const session = await auth.api.getSession({ headers: headers() })
+  if (!session) throw new Error('Unauthorized')
+
+  await sql`
+    UPDATE messages
+    SET read = true
+    WHERE receiver_id = ${session.user.id} 
+      AND sender_id = ${senderId} 
+      AND read = false
+  `
+  
+  revalidatePath('/dashboard/messages')
+}
