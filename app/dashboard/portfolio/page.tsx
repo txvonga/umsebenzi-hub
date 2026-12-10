@@ -29,30 +29,32 @@ export default async function PortfolioPage() {
 
       <div className="grid gap-8 md:grid-cols-2">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Add New Item</h2>
+          <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">Add New Item</h2>
           <PortfolioForm />
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Your Work ({items.length}/12)</h2>
+          <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">Your Work ({items.length}/12)</h2>
           <div className="space-y-4">
             {items.length === 0 ? (
-              <p className="text-sm text-gray-500">No portfolio items yet.</p>
+              <div className="glass-strong rounded-2xl p-6 text-center shadow-glass">
+                <p className="text-sm text-gray-500 dark:text-gray-400">No portfolio items yet.</p>
+              </div>
             ) : (
               items.map((item) => (
-                <div key={item.id} className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#121212]">
-                  <div className="h-20 w-20 shrink-0 relative rounded-lg overflow-hidden bg-gray-100">
+                <div key={item.id} className="glass-strong flex gap-4 rounded-2xl p-4 shadow-glass">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-white/5">
                     <Image src={item.image_url} alt={item.title} fill className="object-cover" />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-gray-900 dark:text-white truncate">{item.title}</h3>
-                    <p className="text-sm text-gray-500 truncate">{item.description}</p>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+                    <p className="truncate text-sm text-gray-500 dark:text-gray-400">{item.description}</p>
                   </div>
                   <form action={async () => {
                     'use server'
                     await deletePortfolioItem(item.id)
                   }}>
-                    <button type="submit" className="text-red-500 hover:text-red-700 text-sm font-medium">Remove</button>
+                    <button type="submit" className="text-sm font-medium text-red-500 hover:text-red-700">Remove</button>
                   </form>
                 </div>
               ))
