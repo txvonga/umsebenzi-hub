@@ -69,23 +69,6 @@ export default async function HomePage() {
                   meet in person. No fees to get hired.
                 </p>
               </FadeIn>
-
-              <FadeIn delay={0.18}>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-typewriter text-xs text-gray-500 dark:text-gray-400 lg:justify-start">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    Projects & consulting
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-brand" />
-                    Remote assistance
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-blue-500" />
-                    Remote or meet in person
-                  </span>
-                </div>
-              </FadeIn>
             </div>
 
             {/* Right: real photo */}
