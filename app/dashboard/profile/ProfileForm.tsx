@@ -204,7 +204,7 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Availability + work mode ── */}
+      {/* ── Availability + work mode + experience ── */}
       <div className="grid grid-cols-1 gap-5 border-t border-black/10 pt-6 sm:grid-cols-3 dark:border-white/10">
         <div>
           <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -348,7 +348,7 @@ export function ProfileForm({
             onClick={addCert}
             className="shrink-0"
           >
-            <Icon name="plus" size={14} /> Add
+            + Add
           </Button>
         </div>
 
