@@ -10,7 +10,7 @@ export function WhatsAppButton({
   label = 'Chat on WhatsApp',
   className,
   targetType,
-  targetId
+  targetId,
 }: {
   phone: string
   message: string
@@ -20,12 +20,11 @@ export function WhatsAppButton({
   targetId?: string
 }) {
   const handleClick = () => {
-    // Fire and forget tracking
     if (targetType && targetId) {
       fetch('/api/track', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targetType, targetId, eventType: 'whatsapp' })
+        body: JSON.stringify({ targetType, targetId, eventType: 'whatsapp' }),
       }).catch(console.error)
     }
   }
@@ -37,8 +36,12 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       onClick={handleClick}
       className={clsx(
-        'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
-        className,
+        'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5',
+        'font-typewriter text-sm font-bold uppercase tracking-[0.08em] text-white',
+        'transition hover:bg-[#20BD5A]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2',
+        'focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-950',
+        className
       )}
     >
       <Icon name="whatsapp" size={18} />
