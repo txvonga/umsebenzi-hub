@@ -10,6 +10,10 @@ export default async function SavedItemsPage() {
   const session = await auth.api.getSession({ headers: headers() })
   if (!session) redirect('/login')
 
+  const roleRows = await sql`SELECT role FROM profiles WHERE id = ${session.user.id}`
+  const role = roleRows[0]?.role || 'freelancer'
+  const isClient = role === 'client' || role === 'admin'
+
   const savedJobsData = await sql`
     SELECT j.id, j.slug, j.title, j.description, j.work_mode, j.job_type,
            j.budget_type, j.budget_min, j.budget_max, j.currency, j.city, j.created_at,
@@ -24,22 +28,27 @@ export default async function SavedItemsPage() {
     ORDER BY s.created_at DESC
   `
 
-  const savedFreelancersData = await sql`
-    SELECT f.id, f.slug, f.headline, f.hourly_rate, f.currency, f.availability,
-           p.full_name, p.city, p.avatar_url, p.is_verified, p.whatsapp_number,
-           c.name as category_name,
-           COALESCE(ARRAY(
-             SELECT s.name FROM freelancer_skills fs
-             JOIN skills s ON fs.skill_id = s.id
-             WHERE fs.freelancer_id = f.id
-           ), '{}'::text[]) AS skills
-    FROM saved_items s
-    JOIN freelancer_profiles f ON s.item_id = f.id
-    JOIN profiles p ON f.user_id = p.id
-    LEFT JOIN categories c ON f.category_id = c.id
-    WHERE s.user_id = ${session.user.id} AND s.item_type = 'freelancer'
-    ORDER BY s.created_at DESC
-  `
+  let savedFreelancersData: any[] = []
+  if (isClient) {
+    savedFreelancersData = await sql`
+      SELECT f.id, f.slug, f.headline, f.hourly_rate, f.monthly_rate, f.project_from,
+             f.work_mode, f.currency, f.availability,
+             p.full_name, COALESCE(f.city, p.city) AS city, p.avatar_url, p.is_verified,
+             p.whatsapp_number,
+             c.name as category_name,
+             COALESCE(ARRAY(
+               SELECT s.name FROM freelancer_skills fs
+               JOIN skills s ON fs.skill_id = s.id
+               WHERE fs.freelancer_id = f.id
+             ), '{}'::text[]) AS skills
+      FROM saved_items s
+      JOIN freelancer_profiles f ON s.item_id = f.id
+      JOIN profiles p ON f.user_id = p.id
+      LEFT JOIN categories c ON f.category_id = c.id
+      WHERE s.user_id = ${session.user.id} AND s.item_type = 'freelancer'
+      ORDER BY s.created_at DESC
+    `
+  }
 
   const jobs: JobSummary[] = savedJobsData.map((r: any) => ({
     id: r.id,
@@ -52,8 +61,8 @@ export default async function SavedItemsPage() {
     work_mode: r.work_mode,
     job_type: r.job_type,
     budget_type: r.budget_type,
-    budget_min: Number(r.budget_min),
-    budget_max: Number(r.budget_max),
+    budget_min: r.budget_min != null ? Number(r.budget_min) : 0,
+    budget_max: r.budget_max != null ? Number(r.budget_max) : 0,
     currency: r.currency,
     city: r.city,
     posted_at: new Date(r.created_at).toISOString(),
@@ -70,7 +79,10 @@ export default async function SavedItemsPage() {
     city: r.city || 'Zimbabwe',
     category: r.category_name ?? 'Other',
     skills: r.skills ?? [],
-    hourly_rate: Number(r.hourly_rate),
+    hourly_rate: r.hourly_rate != null ? Number(r.hourly_rate) : null,
+    monthly_rate: r.monthly_rate != null ? Number(r.monthly_rate) : null,
+    project_from: r.project_from != null ? Number(r.project_from) : null,
+    work_mode: r.work_mode ?? null,
     currency: r.currency,
     availability: r.availability,
     is_verified: !!r.is_verified,
@@ -82,36 +94,52 @@ export default async function SavedItemsPage() {
   return (
     <div>
       <div className="mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Saved Items</h1>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Jobs and freelancers you have bookmarked.</p>
+        <h1 className="font-display text-3xl text-gray-900 dark:text-white">Saved items</h1>
+        <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+          Jobs and freelancers you have bookmarked.
+        </p>
       </div>
 
       <div className="space-y-12">
         <section>
-          <h2 className="mb-6 text-xl font-bold text-gray-900 dark:text-white">Saved Jobs</h2>
+          <h2 className="mb-6 font-display text-xl text-gray-900 dark:text-white">
+            Saved jobs
+          </h2>
           {jobs.length === 0 ? (
             <div className="glass-strong rounded-2xl p-12 text-center shadow-glass">
-              <p className="text-gray-500 dark:text-gray-400">No saved jobs yet.</p>
+              <p className="font-typewriter text-gray-500 dark:text-gray-400">
+                No saved jobs yet.
+              </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {jobs.map((j) => <JobCard key={j.id} j={j} isSaved={true} />)}
+              {jobs.map((j) => (
+                <JobCard key={j.id} j={j} isSaved={true} />
+              ))}
             </div>
           )}
         </section>
 
-        <section>
-          <h2 className="mb-6 text-xl font-bold text-gray-900 dark:text-white">Saved Freelancers</h2>
-          {freelancers.length === 0 ? (
-            <div className="glass-strong rounded-2xl p-12 text-center shadow-glass">
-              <p className="text-gray-500 dark:text-gray-400">No saved freelancers yet.</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {freelancers.map((f) => <FreelancerCard key={f.id} f={f} isSaved={true} />)}
-            </div>
-          )}
-        </section>
+        {isClient && (
+          <section>
+            <h2 className="mb-6 font-display text-xl text-gray-900 dark:text-white">
+              Saved freelancers
+            </h2>
+            {freelancers.length === 0 ? (
+              <div className="glass-strong rounded-2xl p-12 text-center shadow-glass">
+                <p className="font-typewriter text-gray-500 dark:text-gray-400">
+                  No saved freelancers yet.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {freelancers.map((f) => (
+                  <FreelancerCard key={f.id} f={f} isSaved={true} />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </div>
   )

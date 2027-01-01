@@ -40,7 +40,7 @@ export function ContactOptions({
       return
     }
     if (session.user.id === targetId) {
-      toast("You cannot message yourself.", "error")
+      toast('You cannot message yourself.', 'error')
       return
     }
     setIsOpen(true)
@@ -78,7 +78,7 @@ export function ContactOptions({
             <Icon name="whatsapp" size={18} /> WhatsApp
           </a>
         )}
-        
+
         {email && (
           <a
             href={`mailto:${email}?subject=Regarding: ${contextTitle}&body=${encodeURIComponent(defaultMessage)}`}
@@ -89,8 +89,9 @@ export function ContactOptions({
         )}
 
         <button
+          type="button"
           onClick={handleOpenMessage}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#C53030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <Icon name="message-square" size={18} /> Message
         </button>
@@ -100,32 +101,45 @@ export function ContactOptions({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
           <div className="glass-strong w-full max-w-lg rounded-3xl p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white">Message {targetName}</h3>
-              <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <h3 className="font-display text-lg text-gray-900 dark:text-white">
+                Message {targetName}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close message dialog"
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              >
                 <Icon name="x" size={20} />
               </button>
             </div>
 
             {success ? (
-              <div className="rounded-xl bg-green-50 p-6 text-center text-sm font-medium text-green-700 dark:bg-green-900/20 dark:text-green-400">
-                Message sent! Redirecting to chat...
+              <div className="rounded-xl bg-green-50 p-6 text-center font-typewriter text-sm font-medium text-green-700 dark:bg-green-900/20 dark:text-green-400">
+                Message sent. Redirecting to chat...
               </div>
             ) : (
               <form onSubmit={handleSendMessage} className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Your Message</label>
+                  <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Your message
+                  </label>
                   <textarea
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     rows={5}
                     required
                     placeholder="Write your message here..."
-                    className="glass-input mt-1 w-full rounded-xl p-4 text-sm text-gray-900 focus:outline-none dark:text-white"
+                    className="glass-input mt-1 w-full rounded-xl p-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
-                  <Button type="button" variant="secondary" onClick={() => setIsOpen(false)}>Cancel</Button>
-                  <Button type="submit" disabled={loading || !content.trim()}>{loading ? 'Sending...' : 'Send Message'}</Button>
+                  <Button type="button" variant="secondary" onClick={() => setIsOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={loading || !content.trim()}>
+                    {loading ? 'Sending...' : 'Send message'}
+                  </Button>
                 </div>
               </form>
             )}

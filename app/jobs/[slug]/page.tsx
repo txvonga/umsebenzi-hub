@@ -18,7 +18,9 @@ export async function generateMetadata({
   params: { slug: string }
 }): Promise<Metadata> {
   const jobs = await sql`
-    SELECT title, description_short FROM jobs WHERE slug = ${params.slug} AND status = 'approved'
+    SELECT title, LEFT(description, 160) AS description_short
+    FROM jobs
+    WHERE slug = ${params.slug} AND status = 'approved'
   `
   const job = jobs[0]
   if (!job) return { title: 'Job Not Found' }
@@ -120,13 +122,19 @@ export default async function JobDetailPage({ params }: { params: { slug: string
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="glass-strong rounded-3xl p-8 shadow-glass">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <div className="mb-2 flex items-center gap-3">
-                <Badge tone="neutral" className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300">
+                <Badge
+                  tone="neutral"
+                  className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300"
+                >
                   {job.category_name}
                 </Badge>
                 <span className="font-typewriter text-sm text-gray-500 dark:text-gray-400">
@@ -139,7 +147,10 @@ export default async function JobDetailPage({ params }: { params: { slug: string
               <div className="mt-3 flex flex-wrap items-center gap-4 font-typewriter text-sm text-gray-600 dark:text-gray-400">
                 <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white">
                   <Icon name="briefcase" size={16} />
-                  <Link href={`/clients/${job.client_id}`} className="hover:text-brand hover:underline">
+                  <Link
+                    href={`/clients/${job.client_id}`}
+                    className="hover:text-brand hover:underline"
+                  >
                     {job.client_name}
                   </Link>
                 </span>
@@ -182,7 +193,7 @@ export default async function JobDetailPage({ params }: { params: { slug: string
           {hasTermsBlock && (
             <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
               <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
-                Payment terms & requirements
+                Payment terms and requirements
               </h2>
               <dl className="grid gap-4 sm:grid-cols-2">
                 {job.payment_terms && (
@@ -280,7 +291,7 @@ export default async function JobDetailPage({ params }: { params: { slug: string
               )}
               {!viewer && (
                 <LinkButton
-                  href={`/login?next=${encodeURIComponent(`/jobs/${job.slug}/apply`)}`}
+                  href={`/login?redirect=${encodeURIComponent(`/jobs/${job.slug}/apply`)}`}
                   variant="secondary"
                 >
                   Log in to apply
