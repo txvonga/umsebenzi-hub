@@ -14,11 +14,11 @@ export function ComingSoon({
 }) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-      <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-light text-brand-dark">
+      <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
         <Icon name="sparkles" size={26} />
       </span>
-      <h1 className="mt-6 text-3xl font-bold text-ink">{title}</h1>
-      <p className="mt-3 text-muted">{description}</p>
+      <h1 className="mt-6 font-display text-3xl text-gray-900 dark:text-white">{title}</h1>
+      <p className="mt-3 font-typewriter text-gray-500 dark:text-gray-400">{description}</p>
       <div className="mt-8">
         <LinkButton href={backHref} variant="secondary">
           {backLabel}
