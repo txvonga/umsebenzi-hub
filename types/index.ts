@@ -8,7 +8,7 @@ export type JobType =
   | 'internship'
 export type WorkMode = 'remote' | 'hybrid' | 'on_site'
 export type ExperienceLevel = 'entry' | 'intermediate' | 'expert'
-export type BudgetType = 'fixed' | 'hourly'
+export type BudgetType = 'fixed' | 'hourly' | 'daily' | 'monthly'
 
 export type IconName =
   | 'search' | 'map-pin' | 'check' | 'check-badge' | 'star'
@@ -35,7 +35,10 @@ export interface FreelancerSummary {
   city: string
   category: string
   skills: string[]
-  hourly_rate: number
+  hourly_rate: number | null
+  monthly_rate?: number | null
+  project_from?: number | null
+  work_mode?: WorkMode | null
   currency: Currency
   availability: Availability
   is_verified: boolean

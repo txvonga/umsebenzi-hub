@@ -1,6 +1,6 @@
 import { site } from './site'
 
-// Normalise any Zimbabwean phone number to E.164 (+263…).
+// Normalise any Zimbabwean phone number to E.164 (+263...).
 export function normaliseZimPhone(input: string): string {
   const digits = input.replace(/\D/g, '')
   if (digits.startsWith('263')) return `+${digits}`
@@ -14,7 +14,7 @@ export function whatsappHref(phone: string, message: string): string {
   return `https://wa.me/${normalised}?text=${encodeURIComponent(message)}`
 }
 
-// Default message used on freelancer profiles — includes name + profile URL.
+// Default message used on freelancer profiles. Includes name and profile URL.
 export function freelancerWhatsAppMessage(name: string, slug: string): string {
   return `Hi ${name}, I found your profile on ${site.name} (${site.url}/freelancers/${slug}). I'd like to talk about a project.`
 }

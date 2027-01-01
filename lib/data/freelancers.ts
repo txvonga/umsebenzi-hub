@@ -47,7 +47,8 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
     `,
     sql`
       SELECT
-        f.id, f.slug, f.headline, f.hourly_rate, f.currency, f.availability,
+        f.id, f.slug, f.headline, f.hourly_rate, f.monthly_rate, f.project_from,
+        f.work_mode, f.currency, f.availability,
         p.full_name, COALESCE(f.city, p.city) AS city, p.avatar_url, p.is_verified,
         p.whatsapp_number,
         c.name AS category_name,
@@ -79,7 +80,10 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
     city: r.city ?? 'Zimbabwe',
     category: r.category_name ?? 'Other',
     skills: r.skills ?? [],
-    hourly_rate: Number(r.hourly_rate),
+    hourly_rate: r.hourly_rate != null ? Number(r.hourly_rate) : null,
+    monthly_rate: r.monthly_rate != null ? Number(r.monthly_rate) : null,
+    project_from: r.project_from != null ? Number(r.project_from) : null,
+    work_mode: r.work_mode ?? null,
     currency: r.currency,
     availability: r.availability,
     is_verified: !!r.is_verified,

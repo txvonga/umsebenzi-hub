@@ -6,6 +6,19 @@ import { SaveButton } from './SaveButton'
 import { formatRate } from '@/lib/format'
 import type { FreelancerSummary } from '@/types'
 
+function rateLabel(f: FreelancerSummary): string {
+  if (f.hourly_rate != null && f.hourly_rate > 0) {
+    return formatRate(f.hourly_rate, f.currency)
+  }
+  if (f.monthly_rate != null && f.monthly_rate > 0) {
+    return f.currency === 'USD' ? `$${f.monthly_rate}/mo` : `ZiG ${f.monthly_rate}/mo`
+  }
+  if (f.project_from != null && f.project_from > 0) {
+    return f.currency === 'USD' ? `From $${f.project_from}` : `From ZiG ${f.project_from}`
+  }
+  return 'Rates on request'
+}
+
 export function FreelancerCard({ f, isSaved = false }: { f: FreelancerSummary; isSaved?: boolean }) {
   return (
     <article className="group glass-strong relative overflow-hidden rounded-2xl p-5 shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_40px_-16px_rgba(229,62,62,0.20)] dark:hover:border-brand/40">
@@ -55,7 +68,7 @@ export function FreelancerCard({ f, isSaved = false }: { f: FreelancerSummary; i
             <Icon name="map-pin" size={14} /> {f.city}
           </span>
           <span className="font-semibold text-gray-900 dark:text-white">
-            {formatRate(f.hourly_rate, f.currency)}
+            {rateLabel(f)}
           </span>
         </div>
 
