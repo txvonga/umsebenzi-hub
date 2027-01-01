@@ -32,12 +32,13 @@ export default async function EditProfilePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Edit your profile</h1>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          This is how clients will see you in the directory. Fill it out to stand out.
+        <h1 className="font-display text-3xl text-gray-900 dark:text-white">Edit your profile</h1>
+        <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+          This is how clients will see you in the directory. Add your skills, certifications,
+          offerings and rates so the right clients can find you — nationwide.
         </p>
       </div>
-      
+
       <ProfileForm
         profile={profile}
         categories={categories}
