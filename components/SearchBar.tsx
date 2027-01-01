@@ -51,8 +51,12 @@ export function SearchBar({
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={isJobs ? 'Try “developer”, “design”, “remote”…' : 'Try “web developer”, “logo”, “bookkeeping”…'}
-            className="h-11 w-full rounded-xl border border-transparent bg-transparent pl-11 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none dark:text-white dark:placeholder:text-gray-500"
+            placeholder={
+              isJobs
+                ? 'Try “developer”, “design”, “remote”…'
+                : 'Try “web developer”, “logo”, “bookkeeping”…'
+            }
+            className="h-11 w-full rounded-xl border border-transparent bg-transparent pl-11 pr-4 font-typewriter text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none dark:text-white dark:placeholder:text-gray-500"
           />
         </label>
 
@@ -63,7 +67,7 @@ export function SearchBar({
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="h-11 w-full cursor-pointer appearance-none rounded-xl bg-transparent pl-4 pr-9 text-sm text-gray-900 outline-none dark:text-white"
+            className="h-11 w-full cursor-pointer appearance-none rounded-xl bg-transparent pl-4 pr-9 font-typewriter text-sm text-gray-900 outline-none transition-colors hover:bg-black/[0.03] dark:text-white dark:hover:bg-white/[0.04]"
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -72,7 +76,11 @@ export function SearchBar({
               </option>
             ))}
           </select>
-          <Icon name="arrow-right" size={13} className="pointer-events-none absolute right-3 rotate-90 text-gray-400" />
+          <Icon
+            name="arrow-right"
+            size={13}
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rotate-90 text-gray-400"
+          />
         </label>
 
         <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 sm:block" />
@@ -82,7 +90,7 @@ export function SearchBar({
           <select
             value={third}
             onChange={(e) => setThird(e.target.value)}
-            className="h-11 w-full cursor-pointer appearance-none rounded-xl bg-transparent pl-4 pr-9 text-sm text-gray-900 outline-none dark:text-white"
+            className="h-11 w-full cursor-pointer appearance-none rounded-xl bg-transparent pl-4 pr-9 font-typewriter text-sm text-gray-900 outline-none transition-colors hover:bg-black/[0.03] dark:text-white dark:hover:bg-white/[0.04]"
           >
             <option value="">{isJobs ? 'Any work mode' : 'Any availability'}</option>
             {isJobs ? (
@@ -99,10 +107,19 @@ export function SearchBar({
               </>
             )}
           </select>
-          <Icon name="arrow-right" size={13} className="pointer-events-none absolute right-3 rotate-90 text-gray-400" />
+          <Icon
+            name="arrow-right"
+            size={13}
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rotate-90 text-gray-400"
+          />
         </label>
 
-        <Button type="submit" size="md" className="sm:min-w-[110px]">
+        <Button
+          type="submit"
+          variant="primary"
+          size="md"
+          className="h-11 w-full px-6 text-xs shrink-0 sm:w-auto sm:min-w-[118px]"
+        >
           Search
         </Button>
       </div>

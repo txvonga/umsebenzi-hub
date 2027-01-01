@@ -6,57 +6,57 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'dark'
 type Size = 'sm' | 'md' | 'lg'
 
 const base = clsx(
-  'inline-flex min-h-[44px] items-center justify-center gap-2',
+  'inline-flex items-center justify-center gap-2 select-none whitespace-nowrap',
   'font-typewriter uppercase tracking-[0.08em] font-bold',
-  'border-2 rounded-none select-none',
+  'rounded-lg border',
   'transition-all duration-150 ease-out',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
   'focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-950',
   'disabled:cursor-not-allowed disabled:opacity-50'
 )
 
 const variants: Record<Variant, string> = {
   primary: clsx(
-    'bg-brand text-white border-black',
-    'shadow-[4px_4px_0_0_#000]',
-    'hover:shadow-[6px_6px_0_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5',
-    'active:shadow-[2px_2px_0_0_#000] active:translate-x-0.5 active:translate-y-0.5',
-    'dark:border-white dark:shadow-[4px_4px_0_0_#fff] dark:hover:shadow-[6px_6px_0_0_#fff] dark:active:shadow-[2px_2px_0_0_#fff]'
+    'bg-[#E53E3E] text-white border-[#9B2C2C]/70',
+    'shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#9B2C2C,0_6px_14px_-4px_rgba(229,62,62,0.4)]',
+    'hover:bg-[#DC3535] hover:-translate-y-[1px]',
+    'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_3px_0_#9B2C2C,0_8px_18px_-4px_rgba(229,62,62,0.48)]',
+    'active:translate-y-[2px] active:bg-[#C53030]',
+    'active:shadow-[inset_0_1px_0_rgba(0,0,0,0.15),0_0px_0_#9B2C2C]',
+    'dark:bg-[#E53E3E] dark:text-white dark:border-[#7F1D1D]',
+    'dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_0_#7F1D1D,0_8px_16px_-6px_rgba(229,62,62,0.45)]'
   ),
   secondary: clsx(
-    'bg-white text-black border-black',
-    'shadow-[4px_4px_0_0_#000]',
-    'hover:shadow-[6px_6px_0_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5',
-    'active:shadow-[2px_2px_0_0_#000] active:translate-x-0.5 active:translate-y-0.5',
-    'dark:bg-neutral-900 dark:text-white dark:border-white',
-    'dark:shadow-[4px_4px_0_0_#fff] dark:hover:shadow-[6px_6px_0_0_#fff] dark:active:shadow-[2px_2px_0_0_#fff]'
+    'bg-white/90 text-neutral-900 border-black/15',
+    'shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_0_rgba(0,0,0,0.14),0_4px_10px_-4px_rgba(0,0,0,0.08)]',
+    'hover:bg-white hover:border-brand/40 hover:text-brand hover:-translate-y-[1px]',
+    'hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_3px_0_rgba(229,62,62,0.35),0_6px_14px_-4px_rgba(229,62,62,0.15)]',
+    'active:translate-y-[1px] active:shadow-none',
+    'dark:bg-white/[0.06] dark:text-white dark:border-white/15',
+    'dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_2px_0_rgba(255,255,255,0.12)]',
+    'dark:hover:bg-white/[0.1] dark:hover:border-white/30 dark:hover:text-white'
   ),
   ghost: clsx(
-    'bg-transparent text-black border-transparent shadow-none',
-    'hover:border-black hover:shadow-[4px_4px_0_0_#000]',
-    'hover:-translate-x-0.5 hover:-translate-y-0.5',
-    'active:shadow-[2px_2px_0_0_#000] active:translate-x-0.5 active:translate-y-0.5',
-    'dark:text-white dark:hover:border-white dark:hover:shadow-[4px_4px_0_0_#fff]',
-    'dark:active:shadow-[2px_2px_0_0_#fff]'
+    'bg-transparent text-neutral-700 dark:text-neutral-200 border-transparent shadow-none',
+    'hover:bg-black/[0.05] hover:border-black/10 hover:text-neutral-900',
+    'dark:hover:bg-white/[0.07] dark:hover:border-white/15 dark:hover:text-white',
+    'active:translate-y-[1px]'
   ),
   dark: clsx(
-    'bg-black text-white border-black',
-    'shadow-[4px_4px_0_0_#E53E3E]',
-    'hover:shadow-[6px_6px_0_0_#E53E3E] hover:-translate-x-0.5 hover:-translate-y-0.5',
-    'active:shadow-[2px_2px_0_0_#E53E3E] active:translate-x-0.5 active:translate-y-0.5',
-    'dark:border-white dark:shadow-[4px_4px_0_0_#E53E3E] dark:hover:shadow-[6px_6px_0_0_#E53E3E]'
+    'bg-neutral-900 text-white border-black',
+    'shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_0_#000,0_6px_14px_-4px_rgba(0,0,0,0.35)]',
+    'hover:bg-neutral-800 hover:-translate-y-[1px]',
+    'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_3px_0_#000,0_8px_18px_-4px_rgba(0,0,0,0.4)]',
+    'active:translate-y-[2px] active:shadow-none',
+    'dark:bg-black dark:text-white dark:border-white/20',
+    'dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_2px_0_rgba(255,255,255,0.25)]'
   ),
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3 py-2 text-xs',
-  md: 'px-4 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-base',
-}
-
-type ButtonProps = ComponentPropsWithoutRef<'button'> & {
-  variant?: Variant
-  size?: Size
+  sm: 'h-9 px-3.5 text-[11px]',
+  md: 'h-10 px-4 text-xs',
+  lg: 'h-12 px-6 text-sm',
 }
 
 export function Button({
@@ -64,7 +64,7 @@ export function Button({
   size = 'md',
   className,
   ...props
-}: ButtonProps) {
+}: ComponentPropsWithoutRef<'button'> & { variant?: Variant; size?: Size }) {
   return (
     <button
       className={clsx(base, variants[variant], sizes[size], className)}
@@ -73,17 +73,12 @@ export function Button({
   )
 }
 
-type LinkButtonProps = ComponentPropsWithoutRef<typeof Link> & {
-  variant?: Variant
-  size?: Size
-}
-
 export function LinkButton({
   variant = 'primary',
   size = 'md',
   className,
   ...props
-}: LinkButtonProps) {
+}: ComponentPropsWithoutRef<typeof Link> & { variant?: Variant; size?: Size }) {
   return (
     <Link
       className={clsx(base, variants[variant], sizes[size], className)}

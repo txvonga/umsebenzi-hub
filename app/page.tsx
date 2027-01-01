@@ -56,7 +56,7 @@ export default async function HomePage() {
           <FadeIn delay={0.18} className="mx-auto mt-10 max-w-4xl">
             <Suspense
               fallback={
-                <div className="glass-strong h-[68px] rounded-none shadow-glass" aria-hidden />
+                <div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />
               }
             >
               <SearchBar categories={searchCategories} />
@@ -68,7 +68,7 @@ export default async function HomePage() {
                 <Link
                   key={k}
                   href={`/freelancers?q=${encodeURIComponent(k)}`}
-                  className="glass rounded-none border-2 border-black/10 px-3 py-1.5 transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-black hover:text-brand hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)] dark:border-white/10 dark:hover:border-white dark:hover:text-white dark:hover:shadow-[3px_3px_0_0_rgba(255,255,255,0.15)]"
+                  className="rounded-md border border-black/10 bg-white/60 px-3 py-1.5 font-typewriter text-xs text-neutral-600 transition-all duration-150 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:text-brand hover:shadow-[0_2px_8px_-2px_rgba(229,62,62,0.2)] dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300 dark:hover:border-brand/50 dark:hover:text-white"
                 >
                   {k}
                 </Link>
@@ -142,7 +142,7 @@ export default async function HomePage() {
 
           {featuredFreelancers.length === 0 ? (
             <FadeIn>
-              <div className="glass-strong mt-8 rounded-none p-12 text-center">
+              <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
                 <p className="font-typewriter text-gray-500 dark:text-gray-400">
                   No freelancers available yet. Check back soon!
                 </p>
@@ -188,7 +188,7 @@ export default async function HomePage() {
 
         {latestJobs.length === 0 ? (
           <FadeIn>
-            <div className="glass-strong mt-8 rounded-none p-12 text-center">
+            <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
               <p className="font-typewriter text-gray-500 dark:text-gray-400">
                 No jobs available yet. Check back soon!
               </p>
@@ -248,14 +248,14 @@ export default async function HomePage() {
             ].map(({ title, items }, idx) => (
               <FadeIn key={title} delay={idx * 0.08} className="h-full">
                 <HoverCard className="h-full">
-                  <div className="glass-strong h-full rounded-none p-8 shadow-glass">
+                  <div className="glass-strong h-full rounded-2xl p-8 shadow-glass">
                     <h3 className="font-display text-lg text-gray-900 dark:text-white">
                       {title}
                     </h3>
                     <ol className="mt-6 space-y-6">
                       {items.map(([t, d], i) => (
                         <li key={t} className="flex gap-4">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-black bg-brand font-display text-white shadow-[3px_3px_0_0_rgba(0,0,0,0.9)] dark:border-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.9)]">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand font-display text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#9B2C2C]">
                             {i + 1}
                           </span>
                           <div>
@@ -283,14 +283,14 @@ export default async function HomePage() {
         className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
       >
         <FadeIn>
-          <div className="glass-strong relative overflow-hidden rounded-none border-2 border-brand/30 p-8 shadow-glass sm:p-12">
+          <div className="glass-strong relative overflow-hidden rounded-3xl border-2 border-brand/30 p-8 shadow-glass sm:p-12">
             <div
               aria-hidden
               className="absolute -mr-32 -mt-32 right-0 top-0 h-72 w-72 rounded-full bg-brand/10 blur-3xl transition-colors duration-300 dark:bg-brand/20"
             />
 
             <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center border-2 border-black bg-brand text-white shadow-[4px_4px_0_0_rgba(0,0,0,0.9)] dark:border-white dark:shadow-[4px_4px_0_0_rgba(255,255,255,0.9)]">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_3px_0_#9B2C2C,0_8px_16px_-6px_rgba(229,62,62,0.45)]">
                 <Icon name="shield" size={28} />
               </span>
               <h2
@@ -324,8 +324,8 @@ export default async function HomePage() {
                 ],
               ].map(([icon, title, desc], i) => (
                 <FadeIn key={title} delay={i * 0.06} className="h-full">
-                  <div className="glass relative h-full rounded-none p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-[4px_4px_0_0_rgba(229,62,62,0.25)]">
-                    <span className="inline-flex h-12 w-12 items-center justify-center border-2 border-black/10 bg-white text-gray-700 dark:border-white/10 dark:bg-[#1A1A1A] dark:text-gray-300">
+                  <div className="glass relative h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_10px_30px_-10px_rgba(229,62,62,0.25)]">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border-2 border-black/10 bg-white text-gray-700 dark:border-white/10 dark:bg-[#1A1A1A] dark:text-gray-300">
                       <Icon name={icon as any} size={22} strokeWidth={1.5} />
                     </span>
                     <h3 className="mt-5 font-display text-base text-gray-900 dark:text-white">
@@ -347,7 +347,7 @@ export default async function HomePage() {
         <div className="grid gap-6 md:grid-cols-2">
           <FadeIn delay={0.05} className="h-full">
             <HoverCard className="h-full">
-              <div className="relative h-full overflow-hidden rounded-none border-2 border-black bg-brand p-8 text-white shadow-[8px_8px_0_0_#000] dark:border-white dark:shadow-[8px_8px_0_0_#fff] sm:p-10">
+              <div className="relative h-full overflow-hidden rounded-3xl border-2 border-[#9B2C2C]/70 bg-brand p-8 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_0_#9B2C2C,0_20px_40px_-20px_rgba(229,62,62,0.5)] sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
                 <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
                   Ready to find work?
@@ -368,7 +368,7 @@ export default async function HomePage() {
 
           <FadeIn delay={0.1} className="h-full">
             <HoverCard className="h-full">
-              <div className="glass-strong relative h-full overflow-hidden rounded-none border-2 border-black/10 p-8 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
+              <div className="glass-strong relative h-full overflow-hidden rounded-3xl border-2 border-black/10 p-8 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/5 blur-2xl dark:bg-brand/10" />
                 <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
                   Need to hire?

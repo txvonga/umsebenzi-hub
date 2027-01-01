@@ -25,18 +25,18 @@ export function Navbar() {
     if (session?.user?.id) {
       // Check admin status
       fetch('/api/check-admin')
-        .then(res => res.json())
-        .then(data => setIsAdmin(data.isAdmin))
+        .then((res) => res.json())
+        .then((data) => setIsAdmin(data.isAdmin))
         .catch(() => setIsAdmin(false))
 
       // Fetch unread count & poll every 30s
       const fetchUnread = () => {
         fetch('/api/messages/unread')
-          .then(res => res.json())
-          .then(data => setUnreadCount(data.count))
+          .then((res) => res.json())
+          .then((data) => setUnreadCount(data.count))
           .catch(console.error)
       }
-      
+
       fetchUnread()
       const interval = setInterval(fetchUnread, 30000)
       return () => clearInterval(interval)
@@ -53,7 +53,11 @@ export function Navbar() {
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100/50 hover:text-gray-900 dark:text-white/70 dark:hover:bg-white/5 dark:hover:text-white">
+            <Link
+              key={l.href}
+              href={l.href}
+              className="rounded-lg px-3 py-2 font-typewriter text-sm text-gray-600 transition-all duration-150 hover:bg-black/[0.04] hover:text-gray-900 dark:text-white/70 dark:hover:bg-white/[0.06] dark:hover:text-white"
+            >
               {l.label}
             </Link>
           ))}
@@ -62,11 +66,16 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
           {isPending ? (
-            <div className="h-10 w-24 animate-pulse rounded-xl bg-gray-200/50 dark:bg-white/10"></div>
+            <div className="h-9 w-24 animate-pulse rounded-lg bg-gray-200/50 dark:bg-white/10" />
           ) : session ? (
             <>
               {isAdmin && (
-                <LinkButton href="/admin" variant="secondary" size="sm" className="text-brand border-brand/20 bg-brand/5">
+                <LinkButton
+                  href="/admin"
+                  variant="secondary"
+                  size="sm"
+                  className="border-brand/25 bg-brand/5 text-brand hover:border-brand/40 hover:text-brand"
+                >
                   Admin
                 </LinkButton>
               )}
@@ -78,33 +87,57 @@ export function Navbar() {
                   </span>
                 )}
               </LinkButton>
-              <LinkButton href="/dashboard" variant="ghost" size="sm">Dashboard</LinkButton>
-              <Button variant="secondary" size="sm" onClick={async () => {
-                await signOut()
-                window.location.href = '/'
-              }}>Log out</Button>
+              <LinkButton href="/dashboard" variant="ghost" size="sm">
+                Dashboard
+              </LinkButton>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={async () => {
+                  await signOut()
+                  window.location.href = '/'
+                }}
+              >
+                Log out
+              </Button>
             </>
           ) : (
             <>
-              <LinkButton href="/login" variant="ghost" size="sm">Log in</LinkButton>
-              <LinkButton href="/signup" size="sm">Sign up</LinkButton>
+              <LinkButton href="/login" variant="ghost" size="sm">
+                Log in
+              </LinkButton>
+              <LinkButton href="/signup" variant="primary" size="sm">
+                Sign up
+              </LinkButton>
             </>
           )}
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
-          <button type="button" onClick={() => setOpen((v) => !v)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100/50 dark:text-white dark:hover:bg-white/10">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100/50 dark:text-white dark:hover:bg-white/10"
+          >
             <Icon name={open ? 'x' : 'menu'} size={22} />
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-gray-200/60 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#08080A]/95 md:hidden">
+        <div
+          id="mobile-nav"
+          className="border-t border-gray-200/60 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#08080A]/95 md:hidden"
+        >
           <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
             {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-gray-100/50 dark:text-white/70 dark:hover:bg-white/5">
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 font-typewriter text-base text-gray-700 transition-colors hover:bg-gray-100/50 dark:text-white/70 dark:hover:bg-white/5"
+              >
                 {l.label}
               </Link>
             ))}
@@ -112,11 +145,20 @@ export function Navbar() {
               {session ? (
                 <>
                   {isAdmin && (
-                    <LinkButton href="/admin" variant="secondary" onClick={() => setOpen(false)}>
+                    <LinkButton
+                      href="/admin"
+                      variant="secondary"
+                      onClick={() => setOpen(false)}
+                    >
                       Admin Dashboard
                     </LinkButton>
                   )}
-                  <LinkButton href="/dashboard/messages" variant="ghost" onClick={() => setOpen(false)} className="justify-between">
+                  <LinkButton
+                    href="/dashboard/messages"
+                    variant="ghost"
+                    onClick={() => setOpen(false)}
+                    className="justify-between"
+                  >
                     <span>Messages</span>
                     {unreadCount > 0 && (
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white">
@@ -124,17 +166,28 @@ export function Navbar() {
                       </span>
                     )}
                   </LinkButton>
-                  <LinkButton href="/dashboard" onClick={() => setOpen(false)}>Dashboard</LinkButton>
-                  <Button variant="secondary" onClick={async () => {
-                    await signOut();
-                    setOpen(false);
-                    window.location.href = '/';
-                  }}>Log out</Button>
+                  <LinkButton href="/dashboard" onClick={() => setOpen(false)}>
+                    Dashboard
+                  </LinkButton>
+                  <Button
+                    variant="secondary"
+                    onClick={async () => {
+                      await signOut()
+                      setOpen(false)
+                      window.location.href = '/'
+                    }}
+                  >
+                    Log out
+                  </Button>
                 </>
               ) : (
                 <>
-                  <LinkButton href="/login" variant="ghost" onClick={() => setOpen(false)}>Log in</LinkButton>
-                  <LinkButton href="/signup" onClick={() => setOpen(false)}>Sign up</LinkButton>
+                  <LinkButton href="/login" variant="ghost" onClick={() => setOpen(false)}>
+                    Log in
+                  </LinkButton>
+                  <LinkButton href="/signup" variant="primary" onClick={() => setOpen(false)}>
+                    Sign up
+                  </LinkButton>
                 </>
               )}
             </div>
