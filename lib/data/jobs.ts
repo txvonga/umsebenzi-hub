@@ -23,7 +23,7 @@ type JobRow = {
   id: string
   slug: string
   title: string
-  description_short: string | null
+  description: string | null
   work_mode: 'remote' | 'hybrid' | 'on_site'
   job_type:
     | 'freelance_project'
@@ -61,7 +61,7 @@ function mapRow(r: JobRow): JobSummary {
     city: r.city,
     posted_at: new Date(r.created_at).toISOString(),
     skills: [],
-    description_short: r.description_short ?? '',
+    description_short: (r.description ?? '').slice(0, 160),
   }
 }
 
@@ -78,7 +78,6 @@ export async function getJobs(input: Partial<JobFilters> = {}): Promise<JobPage>
   if (f.city) conditions.push(sql`LOWER(j.city) = LOWER(${f.city})`)
   if (f.jobType) conditions.push(sql`j.job_type = ${f.jobType}::job_type`)
   if (f.mode) conditions.push(sql`j.work_mode = ${f.mode}::work_mode`)
-  // NEW: budget_type filter (fixed / hourly / daily / monthly)
   if (f.budget_type) conditions.push(sql`j.budget_type = ${f.budget_type}::budget_type`)
 
   const whereSql = conditions.reduce((acc, c, i) => (i === 0 ? c : sql`${acc} AND ${c}`))
@@ -92,7 +91,7 @@ export async function getJobs(input: Partial<JobFilters> = {}): Promise<JobPage>
     `,
     sql`
       SELECT
-        j.id, j.slug, j.title, j.description_short,
+        j.id, j.slug, j.title, j.description,
         j.work_mode, j.job_type, j.budget_type, j.budget_min, j.budget_max,
         j.currency, j.city, j.created_at, j.client_id,
         p.full_name AS client_name, p.is_verified AS client_verified,
@@ -126,7 +125,7 @@ export async function getRecommendedJobs(
 
   const rows = await sql`
     SELECT
-      j.id, j.slug, j.title, j.description_short,
+      j.id, j.slug, j.title, j.description,
       j.work_mode, j.job_type, j.budget_type, j.budget_min, j.budget_max,
       j.currency, j.city, j.created_at, j.client_id,
       p.full_name AS client_name, p.is_verified AS client_verified,
