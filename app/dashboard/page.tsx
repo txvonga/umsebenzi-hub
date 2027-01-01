@@ -28,7 +28,7 @@ export default async function DashboardPage() {
 
   if (profile.role === 'client') {
     clientJobs = await sql`
-      SELECT j.*, c.name as category_name 
+      SELECT j.*, c.name as category_name
       FROM jobs j
       LEFT JOIN categories c ON j.category_id = c.id
       WHERE j.client_id = ${session.user.id}
@@ -38,16 +38,16 @@ export default async function DashboardPage() {
   } else {
     const fProfiles = await sql`SELECT * FROM freelancer_profiles WHERE user_id = ${session.user.id}`
     const fProfile = fProfiles[0]
-    
+
     let skillsCount = 0
     if (fProfile) {
       profileViews = fProfile.view_count || 0
-      
+
       const skills = await sql`SELECT id FROM freelancer_skills WHERE freelancer_id = ${fProfile.id}`
       skillsCount = skills.length
-      
+
       const clicks = await sql`
-        SELECT COUNT(*) as count FROM contact_events 
+        SELECT COUNT(*) as count FROM contact_events
         WHERE target_type = 'freelancer' AND target_id = ${fProfile.id}
       `
       whatsappClicks = Number(clicks[0].count)
@@ -57,28 +57,34 @@ export default async function DashboardPage() {
       }
     }
 
+    // Completeness: six checkpoints. Rate counts if any of hourly / monthly /
+    // project-from is set (hourly alone is no longer required).
     let filled = 0
     if (fProfile?.headline) filled++
     if (fProfile?.bio) filled++
     if (fProfile?.category_id) filled++
-    if (fProfile?.hourly_rate) filled++
+    if (fProfile?.hourly_rate || fProfile?.monthly_rate || fProfile?.project_from) filled++
     if (profile.whatsapp_number) filled++
     if (skillsCount > 0) filled++
     completeness = Math.round((filled / 6) * 100)
   }
 
+  const firstName = (profile.full_name || '').trim().split(/\s+/)[0] || 'there'
+
   return (
     <div>
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Welcome back, {profile.full_name.split(' ')[0]}
+          <h1 className="font-display text-3xl text-gray-900 dark:text-white">
+            Welcome back, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            {profile.role === 'client' ? 'Manage your job posts and hires.' : 'Manage your profile and proposals.'}
+          <p className="mt-1 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+            {profile.role === 'client'
+              ? 'Manage your job posts and hires.'
+              : 'Manage your profile and proposals.'}
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 self-start rounded-full border border-brand/20 bg-brand/5 px-4 py-1.5 text-sm font-medium text-brand capitalize backdrop-blur-sm dark:border-brand/30 dark:bg-brand/10">
+        <div className="inline-flex items-center gap-2 self-start rounded-full border border-brand/20 bg-brand/5 px-4 py-1.5 font-typewriter text-xs font-bold uppercase tracking-[0.08em] text-brand backdrop-blur-sm dark:border-brand/30 dark:bg-brand/10">
           {profile.role}
         </div>
       </div>

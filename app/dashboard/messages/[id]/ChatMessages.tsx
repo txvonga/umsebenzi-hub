@@ -127,7 +127,7 @@ export function ChatMessages({
         <button
           type="button"
           onClick={jumpToLatest}
-          className="absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 font-typewriter text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-lg transition-colors hover:bg-brand-600"
+          className="absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 font-typewriter text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-lg transition-colors hover:bg-[#C53030]"
         >
           New message
           <Icon name="arrow-right" size={14} className="rotate-90" />

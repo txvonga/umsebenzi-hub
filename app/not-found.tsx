@@ -9,17 +9,20 @@ export default function NotFound() {
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-brand/10">
           <LogoMark size={56} />
         </div>
-        <h1 className="mt-8 text-3xl font-bold text-gray-900 dark:text-white">Page not found</h1>
-        <p className="mt-3 text-gray-500 dark:text-gray-400">
-          The page you were looking for isn&apos;t here. It may have moved, or the link might be broken.
+        <h1 className="mt-8 font-display text-3xl text-gray-900 dark:text-white">
+          Page not found
+        </h1>
+        <p className="mt-3 font-typewriter text-gray-500 dark:text-gray-400">
+          The page you were looking for isn&apos;t here. It may have moved, or the link might be
+          broken.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <LinkButton href="/">Back to home</LinkButton>
-          <LinkButton href="/freelancers" variant="secondary">
-            Browse talent
+          <LinkButton href="/jobs" variant="secondary">
+            Browse jobs
           </LinkButton>
         </div>
-        <p className="mt-8 text-xs text-gray-500 dark:text-gray-400">
+        <p className="mt-8 font-typewriter text-xs text-gray-500 dark:text-gray-400">
           Need help?{' '}
           <Link href="/contact" className="font-medium text-brand hover:underline">
             Contact us

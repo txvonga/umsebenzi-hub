@@ -22,30 +22,38 @@ export default async function MessagesPage({
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Messages</h1>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Chat with clients and freelancers.</p>
+        <h1 className="font-display text-3xl text-gray-900 dark:text-white">Messages</h1>
+        <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+          Chat with clients and freelancers.
+        </p>
       </div>
 
-      <div className="glass-strong rounded-3xl p-6 shadow-glass">
+      <div className="glass-strong rounded-3xl p-4 shadow-glass sm:p-6">
         {items.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-gray-500 dark:text-gray-400">No messages yet.</p>
+            <p className="font-typewriter text-gray-500 dark:text-gray-400">No messages yet.</p>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-1 sm:space-y-2">
             {items.map((c: any) => (
               <Link
                 key={c.user_id}
                 href={`/dashboard/messages/${c.user_id}`}
-                className="flex items-center gap-4 rounded-xl p-4 transition hover:bg-gray-50/80 dark:hover:bg-white/5"
+                className="flex min-h-[64px] items-center gap-4 rounded-xl p-3 transition hover:bg-gray-50/80 sm:p-4 dark:hover:bg-white/5"
               >
                 <Avatar name={c.full_name} src={c.avatar_url} size={48} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="truncate font-semibold text-gray-900 dark:text-white">{c.full_name}</h3>
-                    <span className="shrink-0 text-xs text-gray-400">{timeAgo(c.last_message_at)}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="truncate font-display font-semibold text-gray-900 dark:text-white">
+                      {c.full_name}
+                    </h3>
+                    <span className="shrink-0 font-typewriter text-xs text-gray-400">
+                      {timeAgo(c.last_message_at)}
+                    </span>
                   </div>
-                  <p className="mt-1 truncate text-sm text-gray-500 dark:text-gray-400">{c.last_message}</p>
+                  <p className="mt-1 truncate font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                    {c.last_message}
+                  </p>
                 </div>
               </Link>
             ))}

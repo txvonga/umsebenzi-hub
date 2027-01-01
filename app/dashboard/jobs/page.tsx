@@ -1,74 +1,102 @@
-import { auth } from '@/lib/auth'
-import { headers } from 'next/headers'
-import { redirect } from 'next/navigation'
-import { sql } from '@/lib/db'
-import { LinkButton } from '@/components/ui/Button'
-import { formatBudget, timeAgo } from '@/lib/format'
-import { Icon } from '@/components/icons'
+import { Suspense } from 'react'
+import Link from 'next/link'
+import { getJobs } from '@/lib/data/jobs'
+import { getCategories } from '@/lib/data/categories'
+import { parseJobFilters, toSearchParams } from '@/lib/search-params'
+import { JobCard } from '@/components/JobCard'
+import { SearchBar } from '@/components/SearchBar'
+import { SortSelect } from '@/components/SortSelect'
+import { ActiveFilters } from '@/components/ActiveFilters'
+import { JobFilters } from '@/components/JobFilters'
+import { Pagination } from '@/components/Pagination'
 
-export default async function MyJobsPage() {
-  const session = await auth.api.getSession({ headers: headers() })
-  if (!session) redirect('/login')
+export const metadata = { title: 'Find Work | Umsebenzi Hub' }
 
-  const jobs = await sql`
-    SELECT j.*, c.name as category_name 
-    FROM jobs j
-    LEFT JOIN categories c ON j.category_id = c.id
-    WHERE j.client_id = ${session.user.id}
-    ORDER BY j.created_at DESC
-  `
+const SORT_OPTIONS = [
+  { value: 'newest', label: 'Newest' },
+  { value: 'oldest', label: 'Oldest' },
+  { value: 'budget_desc', label: 'Budget: high to low' },
+  { value: 'budget_asc', label: 'Budget: low to high' },
+] as const
+
+export default async function JobsPage({
+  searchParams,
+}: {
+  searchParams: {
+    q?: string
+    category?: string
+    mode?: string
+    sort?: string
+    page?: string
+    city?: string
+    job_type?: string
+  }
+}) {
+  const filters = parseJobFilters(searchParams)
+  const [{ items, total, page, hasMore }, categories] = await Promise.all([
+    getJobs(filters),
+    getCategories(),
+  ])
+
+  const buildHref = (p: number) => `/jobs?${toSearchParams({ ...filters, page: p })}`
+  const searchCategories = categories.map(({ slug, name }) => ({ slug, name }))
 
   return (
-    <div>
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Your posted jobs</h1>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Manage your jobs and view proposals.</p>
+          <h1 className="font-display text-3xl tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+            Find work
+          </h1>
+          <p className="mt-2 font-typewriter text-gray-500 dark:text-gray-400">
+            {total === 0
+              ? 'Fresh opportunities from clients across the country.'
+              : `${total} open ${total === 1 ? 'role' : 'roles'} right now`}
+          </p>
         </div>
-        <LinkButton href="/dashboard/jobs/new" className="self-start">
-          Post a new job <Icon name="sparkles" size={16} />
-        </LinkButton>
+        <SortSelect options={SORT_OPTIONS as unknown as { value: string; label: string }[]} />
       </div>
 
-      <div className="space-y-4">
-        {jobs.length === 0 ? (
-          <div className="glass-strong rounded-2xl p-12 text-center shadow-glass">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-white/5">
-              <Icon name="briefcase" size={24} />
+      <Suspense
+        fallback={<div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />}
+      >
+        <SearchBar categories={searchCategories} basePath="/jobs" />
+      </Suspense>
+
+      <div className="mt-6">
+        <ActiveFilters />
+      </div>
+
+      <div className="mt-8 grid gap-8 md:grid-cols-[240px_1fr]">
+        <JobFilters categories={searchCategories} />
+
+        <div>
+          {items.length === 0 ? (
+            <div className="glass-strong rounded-3xl p-16 text-center shadow-glass">
+              <p className="font-display text-lg text-gray-900 dark:text-white">
+                No jobs match these filters
+              </p>
+              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                Try widening your search or clearing filters.
+              </p>
+              <Link
+                href="/jobs"
+                className="mt-6 inline-block font-typewriter text-sm font-medium text-brand hover:underline"
+              >
+                Clear all filters
+              </Link>
             </div>
-            <p className="text-gray-500 dark:text-gray-400">You haven&apos;t posted any jobs yet.</p>
-            <LinkButton href="/dashboard/jobs/new" variant="secondary" className="mt-6">
-              Post your first job
-            </LinkButton>
-          </div>
-        ) : (
-          jobs.map((job) => (
-            <div key={job.id} className="glass-strong flex flex-col gap-4 rounded-2xl p-6 shadow-glass transition-all hover:-translate-y-0.5 hover:border-brand/30 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{job.title}</h3>
-                  <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${
-                    job.status === 'approved' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                    job.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
-                    'bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-400'
-                  }`}>
-                    {job.status}
-                  </span>
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                  <span>{job.category_name}</span>
-                  <span>{formatBudget(job.budget_min, job.budget_max, job.currency, job.budget_type)}</span>
-                  <span>Posted {timeAgo(job.created_at)}</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <LinkButton href={`/dashboard/jobs/${job.id}`} variant="secondary" size="sm">
-                  Manage & View Proposals
-                </LinkButton>
-              </div>
-            </div>
-          ))
-        )}
+          ) : (
+            <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {items.map((j) => (
+                <li key={j.id}>
+                  <JobCard j={j} />
+                </li>
+              ))}
+            </ul>
+          )}
+          <Pagination page={page} hasMore={hasMore} buildHref={buildHref} />
+        </div>
       </div>
     </div>
   )
