@@ -285,7 +285,7 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
 
           <div className="mt-8">
             <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
-              Portfolio — proof of work
+              Portfolio: proof of work
             </h2>
             {portfolioItems.length === 0 ? (
               <p className="font-typewriter text-sm text-gray-500">

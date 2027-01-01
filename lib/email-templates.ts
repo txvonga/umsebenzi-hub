@@ -103,7 +103,7 @@ export function proposalStatusEmail({
     `${paragraph(`Hi ${escapeHtml(recipientName)},`)}
      ${paragraph(
        accepted
-         ? `Good news — your proposal for <strong>${escapeHtml(jobTitle)}</strong> has been accepted. Reach out to the client to get started.`
+         ? `Good news: your proposal for <strong>${escapeHtml(jobTitle)}</strong> has been accepted. Reach out to the client to get started.`
          : `Your proposal for <strong>${escapeHtml(jobTitle)}</strong> has been shortlisted. The client is reviewing proposals now.`
      )}
      ${cta(link, accepted ? 'Open dashboard' : 'View proposal')}`

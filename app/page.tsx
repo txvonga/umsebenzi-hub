@@ -64,7 +64,7 @@ export default async function HomePage() {
               <FadeIn delay={0.12}>
                 <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0">
                   Umsebenzi Hub connects employers, clients and partners nationwide with freelancers
-                  and certified skilled professionals — for projects, expertise, consulting and
+                  and certified skilled professionals for projects, expertise, consulting and
                   remote assistance. Work remotely through WhatsApp or in-app chat, or arrange to
                   meet in person. No fees to get hired.
                 </p>
@@ -121,7 +121,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
               Whether you need a certified professional for a project, expert consulting, or remote
-              assistance from a skilled person — connect nationwide and arrange to work remotely or
+              assistance from a skilled person, connect nationwide and arrange to work remotely or
               meet in person.
             </p>
           </div>
@@ -132,7 +132,7 @@ export default async function HomePage() {
             {
               photo: <RemoteGlobePhoto className="mb-4" />,
               title: 'Projects, expertise & consulting',
-              desc: 'Find freelancers and certified skilled professionals for short projects, ongoing expertise, consulting or specialist tasks — across all areas of Zimbabwe.',
+              desc: 'Find freelancers and certified skilled professionals for short projects, ongoing expertise, consulting or specialist tasks across all areas of Zimbabwe.',
             },
             {
               photo: <WhatsAppChatPhoto className="mb-4" />,
@@ -294,7 +294,7 @@ export default async function HomePage() {
                 Latest jobs
               </h2>
               <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                Fresh opportunities from clients across the country — open to everyone.
+                Fresh opportunities from clients across the country, open to everyone.
               </p>
             </div>
             <LinkButton href="/jobs" variant="ghost" size="sm" className="text-brand">
@@ -440,7 +440,7 @@ export default async function HomePage() {
               <p className="mt-3 font-typewriter text-base text-gray-600 dark:text-gray-400">
                 And never accept payment you cannot confirm. Beware of fake cheques, training or
                 registration fees, and any request for crypto or gift cards. All work is agreed
-                directly — remotely or in person.
+                directly, remotely or in person.
               </p>
             </div>
 
@@ -492,7 +492,7 @@ export default async function HomePage() {
                   Ready to offer your skills?
                 </h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-white/90">
-                  Create your freelancer profile in minutes — projects, consulting or remote
+                  Create your freelancer profile in minutes: projects, consulting or remote
                   assistance. It&apos;s free to get hired.
                 </p>
                 <LinkButton
@@ -514,8 +514,8 @@ export default async function HomePage() {
                   Need to hire or get remote assistance?
                 </h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-gray-600 dark:text-gray-400">
-                  Post a project, find a certified professional, or arrange remote assistance —
-                  and meet in person if needed.
+                  Post a project, find a certified professional, or arrange remote assistance, and
+                  meet in person if needed.
                 </p>
                 <LinkButton
                   href="/signup?role=client"

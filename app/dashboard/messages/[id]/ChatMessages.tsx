@@ -17,7 +17,7 @@ export function ChatMessages({
   const [isNearBottom, setIsNearBottom] = useState(true)
   const [hasUnseen, setHasUnseen] = useState(false)
 
-  // Poll for new messages — paused while the tab is hidden (saves battery)
+  // Poll for new messages, paused while the tab is hidden (saves battery)
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | null = null
 

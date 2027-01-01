@@ -26,7 +26,7 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
   const conditions: any[] = [sql`f.status = 'approved'`]
   if (f.q) conditions.push(sql`(p.full_name ILIKE ${'%' + f.q + '%'} OR f.headline ILIKE ${'%' + f.q + '%'})`)
   if (f.category) conditions.push(sql`c.slug = ${f.category}`)
-  if (f.city) conditions.push(sql`p.city = ${f.city}`)
+  if (f.city) conditions.push(sql`LOWER(COALESCE(f.city, p.city)) = LOWER(${f.city})`)
   if (f.availability) conditions.push(sql`f.availability = ${f.availability}::availability`)
   if (f.skills.length) {
     conditions.push(sql`f.id IN (
@@ -48,7 +48,8 @@ export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Pr
     sql`
       SELECT
         f.id, f.slug, f.headline, f.hourly_rate, f.currency, f.availability,
-        p.full_name, p.city, p.avatar_url, p.is_verified, p.whatsapp_number,
+        p.full_name, COALESCE(f.city, p.city) AS city, p.avatar_url, p.is_verified,
+        p.whatsapp_number,
         c.name AS category_name,
         COALESCE(AVG(r.rating), 0)::float AS rating,
         COUNT(r.id)::int AS reviews_count,

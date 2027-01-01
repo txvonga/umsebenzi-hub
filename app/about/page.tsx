@@ -7,7 +7,7 @@ import { HoverCard } from '@/components/motion/HoverCard'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'About — Umsebenzi Hub',
+  title: 'About | Umsebenzi Hub',
   description:
     'Umsebenzi Hub connects employers, clients and partners across Zimbabwe with freelancers and certified skilled professionals for projects, expertise, consulting and remote assistance.',
 }
@@ -16,7 +16,7 @@ const FOR_WHOM = [
   {
     icon: 'search' as const,
     title: 'Employers, clients & partners',
-    body: 'Find freelancers and certified skilled professionals for a project, specialist expertise, consulting or ongoing support — wherever you are in Zimbabwe.',
+    body: 'Find freelancers and certified skilled professionals for a project, specialist expertise, consulting or ongoing support, wherever you are in Zimbabwe.',
   },
   {
     icon: 'check-badge' as const,
@@ -33,7 +33,7 @@ const FOR_WHOM = [
 const FEATURES = [
   {
     title: 'Projects & deliverables',
-    body: 'Post a defined project or find a freelancer to deliver specific work — fixed scope or ongoing.',
+    body: 'Post a defined project or find a freelancer to deliver specific work: fixed scope or ongoing.',
   },
   {
     title: 'Expertise & consulting',
@@ -79,7 +79,7 @@ export default function AboutPage() {
           <FadeIn delay={0.12}>
             <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg">
               Umsebenzi Hub is a Zimbabwean marketplace connecting employers, clients and partners
-              with freelancers and certified skilled professionals — for projects, expertise,
+              with freelancers and certified skilled professionals for projects, expertise,
               consulting services and remote assistance, nationwide.
             </p>
           </FadeIn>
@@ -112,7 +112,7 @@ export default function AboutPage() {
             <p>
               Umsebenzi Hub is mainly for connecting an employer, partner or client with a
               freelancer or skilled person with the required certification for a project, expertise
-              or consulting service — and for anyone who needs to get assisted remotely by skilled
+              or consulting service, and for anyone who needs to get assisted remotely by skilled
               people. Clients, partners and freelancers can work remotely or arrange to meet to
               work on projects and client work together.
             </p>
@@ -207,7 +207,7 @@ export default function AboutPage() {
                 <p className="mt-3 max-w-2xl font-typewriter text-base text-gray-600 dark:text-gray-400">
                   And never accept payment you cannot confirm. Beware of fake cheques, training or
                   registration fees, and any request for crypto or gift cards. All work is agreed
-                  directly between the client and the freelancer — remotely or in person.
+                  directly between the client and the freelancer, remotely or in person.
                 </p>
               </div>
             </div>
@@ -225,7 +225,7 @@ export default function AboutPage() {
                   Ready to offer your skills?
                 </h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-white/90">
-                  Create your freelancer profile in minutes — projects, consulting or remote
+                  Create your freelancer profile in minutes: projects, consulting or remote
                   assistance. It&apos;s free to get hired.
                 </p>
                 <LinkButton
@@ -246,8 +246,8 @@ export default function AboutPage() {
                   Need to hire or get remote assistance?
                 </h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-gray-600 dark:text-gray-400">
-                  Post a project, find a certified professional, or arrange remote assistance —
-                  and meet in person if needed.
+                  Post a project, find a certified professional, or arrange remote assistance, and
+                  meet in person if needed.
                 </p>
                 <LinkButton
                   href="/signup?role=client"

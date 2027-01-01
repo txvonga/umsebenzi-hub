@@ -11,12 +11,12 @@ export type SendEmailArgs = {
 }
 
 /**
- * Sends an email via Resend. Never throws — a failed email must not break
+ * Sends an email via Resend. Never throws. A failed email must not break
  * the server action that triggered it. Logs the failure for Vercel logs.
  */
 export async function sendEmail({ to, subject, html }: SendEmailArgs): Promise<boolean> {
   if (!resend) {
-    console.warn('[email] RESEND_API_KEY not set — skipping email to', to)
+    console.warn('[email] RESEND_API_KEY not set, skipping email to', to)
     return false
   }
   try {

@@ -3,7 +3,7 @@ export const site = {
   shortName: 'Umsebenzi',
   tagline: 'Basa. Umsebenzi. Work.',
   description:
-    'Umsebenzi Hub connects skilled Zimbabweans with clients who need reliable work done. Find work, hire talent, and build trust from Harare to Victoria Falls.',
+    'Umsebenzi Hub connects employers, clients and partners across Zimbabwe with freelancers and certified skilled professionals for projects, expertise, consulting and remote assistance.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   supportEmail: 'hello@umsebenzi.co.zw',
 } as const

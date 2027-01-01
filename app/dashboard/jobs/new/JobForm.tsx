@@ -167,7 +167,7 @@ export function JobForm({ categories }: { categories: any[] }) {
       <div className="border-t border-black/10 pt-6 dark:border-white/10">
         <h3 className="font-display text-lg text-gray-900 dark:text-white">Payment terms</h3>
         <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-          Be clear about how you will pay — hourly, daily, monthly, or a fixed project budget.
+          Be clear about how you will pay: hourly, daily, monthly, or a fixed project budget.
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-4">

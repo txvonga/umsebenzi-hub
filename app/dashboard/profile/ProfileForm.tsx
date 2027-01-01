@@ -57,7 +57,7 @@ export function ProfileForm({
     const monthly = parseFloat((formData.get('monthly_rate') as string) || '0')
     const projectFrom = parseFloat((formData.get('project_from') as string) || '0')
     if (!hourly && !monthly && !projectFrom) {
-      toast('Please add at least one rate — hourly, monthly, or project-from.', 'error')
+      toast('Please add at least one rate: hourly, monthly, or project-from.', 'error')
       return
     }
 
@@ -130,7 +130,7 @@ export function ProfileForm({
             className="glass-input mt-2 w-full rounded-xl p-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
           />
           <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            Describe the kind of work you take on — projects, expertise, consulting, or remote help.
+            Describe the kind of work you take on: projects, expertise, consulting, or remote help.
           </p>
         </div>
       </div>
@@ -166,7 +166,7 @@ export function ProfileForm({
             className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
           />
           <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            Optional — helps clients find talent nearby when meeting in person.
+            Optional. Helps clients find talent nearby when meeting in person.
           </p>
         </div>
       </div>
@@ -240,7 +240,7 @@ export function ProfileForm({
               ? 'Clients will expect to meet you in person.'
               : workMode === 'hybrid'
               ? 'You can work remotely and meet in person when needed.'
-              : 'You work remotely — no travel required.'}
+              : 'You work remotely. No travel required.'}
           </p>
         </div>
 

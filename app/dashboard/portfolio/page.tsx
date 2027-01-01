@@ -25,7 +25,7 @@ export default async function PortfolioPage() {
       <div className="mb-8">
         <h1 className="font-display text-3xl text-gray-900 dark:text-white">Portfolio</h1>
         <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-          Proof of projects you have done before. Show clients real work you have delivered —
+          Proof of projects you have done before. Show clients real work you have delivered:
           screenshots, photos, links.
         </p>
       </div>

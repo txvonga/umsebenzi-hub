@@ -30,7 +30,7 @@ export function HeroRemoteWorkPhoto({ className, priority }: PhotoProps) {
   )
 }
 
-/** Card 1: Remote-first opportunities — video call with distributed team */
+/** Card 1: Remote-first opportunities (video call with distributed team) */
 export function RemoteGlobePhoto({ className }: PhotoProps) {
   return (
     <div className={clsx(frame, 'aspect-[16/10]', className)}>
@@ -60,7 +60,7 @@ export function WhatsAppChatPhoto({ className }: PhotoProps) {
   )
 }
 
-/** Card 3: Flexible payments — ZimSwitch Online + card */
+/** Card 3: Flexible payments (ZimSwitch Online + card) */
 export function FlexiblePayPhoto({ className }: PhotoProps) {
   return (
     <div className={clsx(frame, 'aspect-[16/10] bg-white dark:bg-white', className)}>
@@ -75,7 +75,7 @@ export function FlexiblePayPhoto({ className }: PhotoProps) {
   )
 }
 
-/** Workflow: Freelancers — young professional working from a cafe */
+/** Freelancer workflow: young professional working from a cafe */
 export function FreelancerWorkflowPhoto({ className }: PhotoProps) {
   return (
     <div className={clsx(frame, 'aspect-[16/9]', className)}>
@@ -90,7 +90,7 @@ export function FreelancerWorkflowPhoto({ className }: PhotoProps) {
   )
 }
 
-/** Workflow: Clients — agreeing a project across a desk */
+/** Client workflow: agreeing a project across a desk */
 export function ClientWorkflowPhoto({ className }: PhotoProps) {
   return (
     <div className={clsx(frame, 'aspect-[16/9]', className)}>
