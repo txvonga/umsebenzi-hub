@@ -1,26 +1,20 @@
-import { clsx } from 'clsx'
+import clsx from 'clsx'
 import type { ComponentPropsWithoutRef } from 'react'
 
-type Tone = 'green' | 'neutral' | 'dark'
-const tones: Record<Tone, string> = {
-  green: 'bg-brand-light text-brand-dark',
-  neutral: 'bg-surface text-muted',
-  dark: 'bg-ink text-white',
-}
+type BadgeProps = ComponentPropsWithoutRef<'span'>
 
-export function Badge({
-  tone = 'green',
-  className,
-  ...props
-}: ComponentPropsWithoutRef<'span'> & { tone?: Tone }) {
+export function Badge({ className, ...props }: BadgeProps) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium',
-        tones[tone],
-        className,
+        'inline-flex items-center gap-1.5 border-2 border-black/15 bg-white/70 px-3 py-1',
+        'font-typewriter text-[11px] uppercase tracking-[0.12em] font-bold text-black/80',
+        'dark:border-white/15 dark:bg-white/[0.06] dark:text-white',
+        className
       )}
       {...props}
     />
   )
 }
+
+export default Badge

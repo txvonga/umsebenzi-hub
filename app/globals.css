@@ -4,69 +4,150 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    --brand: #e53e3e;
   }
-  .dark {
-    color-scheme: dark;
-  }
+
   html {
-    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+
   body {
-    @apply bg-[#FAFAF9] text-gray-900 min-h-screen antialiased transition-colors duration-300;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    /* subtle paper grain + brand wash */
+    background-color: #faf8f5;
     background-image:
-      radial-gradient(60rem 40rem at 15% -10%, rgba(229, 62, 62, 0.06), transparent 60%),
-      radial-gradient(50rem 35rem at 95% 0%, rgba(59, 130, 246, 0.05), transparent 55%);
+      radial-gradient(
+        60rem 40rem at 15% -10%,
+        rgba(229, 62, 62, 0.07),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 35rem at 95% 0%,
+        rgba(59, 130, 246, 0.05),
+        transparent 55%
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
     background-attachment: fixed;
   }
+
   .dark body {
-    @apply bg-[#08080A] text-white;
+    background-color: #0a0a0a;
     background-image:
-      radial-gradient(60rem 40rem at 10% -10%, rgba(229, 62, 62, 0.10), transparent 60%),
-      radial-gradient(50rem 35rem at 95% 0%, rgba(168, 85, 247, 0.06), transparent 55%);
+      radial-gradient(
+        60rem 40rem at 15% -10%,
+        rgba(229, 62, 62, 0.12),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 35rem at 95% 0%,
+        rgba(59, 130, 246, 0.08),
+        transparent 55%
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   }
+
+  h1,
+  h2,
+  h3,
+  .heading {
+    font-family: var(--font-typewriter-display), 'Courier New', monospace;
+    letter-spacing: -0.01em;
+  }
+
   ::selection {
-    background: rgba(229, 62, 62, 0.25);
+    background: rgba(229, 62, 62, 0.2);
     color: inherit;
   }
 }
 
-@layer utilities {
-  .bg-glow-gradient {
-    background-image: radial-gradient(
-      circle at 50% 0%,
-      rgba(229, 62, 62, 0.08) 0%,
-      rgba(59, 130, 246, 0.05) 40%,
-      transparent 70%
-    );
-  }
-  .dark .bg-glow-gradient {
-    background-image: radial-gradient(
-      circle at 50% 0%,
-      rgba(229, 62, 62, 0.14) 0%,
-      rgba(168, 85, 247, 0.05) 40%,
-      transparent 70%
-    );
+@layer components {
+  .paper-card {
+    @apply relative border-2 border-black/10 bg-white/70 backdrop-blur-sm
+           transition-all duration-200 ease-snap
+           dark:border-white/10 dark:bg-white/[0.03];
   }
 
-  .glass {
-    @apply border border-white/60 bg-white/70 backdrop-blur-xl dark:border-white/[0.08] dark:bg-white/[0.03];
+  .paper-card:hover {
+    @apply border-black/20 shadow-[4px_4px_0_0_rgba(0,0,0,0.08)]
+           dark:border-white/20 dark:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)];
   }
-  .glass-strong {
-    @apply border border-white/70 bg-white/85 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#101012]/80;
+
+  .label-tag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 font-typewriter
+           text-[11px] uppercase tracking-[0.12em]
+           border border-black/20 bg-white/50
+           dark:border-white/20 dark:bg-white/5;
   }
-  .glass-input {
-    @apply border border-gray-200/80 bg-white/70 backdrop-blur-md focus:border-brand focus:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:focus:bg-white/[0.06];
+
+  .divider-typewriter {
+    @apply h-px w-full bg-black/10 dark:bg-white/10;
   }
-  .shadow-glass {
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.6) inset,
-      0 10px 30px -12px rgba(15, 15, 20, 0.08);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .dark .shadow-glass {
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.04) inset,
-      0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   LEGACY GLASS OVERRIDES
+   These sit outside @layer so they win via source order against
+   the original `.glass`, `.glass-strong`, `.shadow-glass`, and
+   `.bg-glow-gradient` rules defined elsewhere in the codebase
+   (e.g. in tailwind.config.ts plugins or another stylesheet).
+   They reshape those classes into the typewriter / stamp look
+   without requiring changes to every component.
+   ────────────────────────────────────────────────────────────── */
+
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .glass-strong {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.shadow-glass {
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.06);
+}
+
+.dark .shadow-glass {
+  box-shadow: 4px 4px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.bg-glow-gradient {
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(229, 62, 62, 0.1), transparent 60%),
+    radial-gradient(50rem 35rem at 95% 0%, rgba(59, 130, 246, 0.06), transparent 55%);
+}
+
+.dark .bg-glow-gradient {
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(229, 62, 62, 0.18), transparent 60%),
+    radial-gradient(50rem 35rem at 95% 0%, rgba(59, 130, 246, 0.1), transparent 55%);
 }
