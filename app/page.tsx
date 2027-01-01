@@ -10,13 +10,13 @@ import { Badge } from '@/components/ui/Badge'
 import { FadeIn } from '@/components/motion/FadeIn'
 import { HoverCard } from '@/components/motion/HoverCard'
 import {
-  HeroRemoteWorkArt,
-  RemoteGlobeArt,
-  WhatsAppChatArt,
-  FlexiblePayArt,
-  FreelancerWorkflowArt,
-  ClientWorkflowArt,
-} from '@/components/illustrations/RemoteWorkArt'
+  HeroRemoteWorkPhoto,
+  RemoteGlobePhoto,
+  WhatsAppChatPhoto,
+  FlexiblePayPhoto,
+  FreelancerWorkflowPhoto,
+  ClientWorkflowPhoto,
+} from '@/components/illustrations/RemoteWorkPhotos'
 import { getCategories } from '@/lib/data/categories'
 import { site } from '@/lib/site'
 import { getFreelancers } from '@/lib/data/freelancers'
@@ -38,7 +38,7 @@ export default async function HomePage() {
       {/* ───────────────── HERO ───────────────── */}
       <section className="relative overflow-hidden border-b-2 border-black/10 bg-glow-gradient transition-colors duration-300 dark:border-white/10">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             {/* Left: copy */}
             <div className="text-center lg:text-left">
               <FadeIn>
@@ -81,9 +81,9 @@ export default async function HomePage() {
               </FadeIn>
             </div>
 
-            {/* Right: remote work illustration */}
+            {/* Right: real photo */}
             <FadeIn delay={0.14} className="mx-auto w-full max-w-md lg:max-w-none">
-              <HeroRemoteWorkArt />
+              <HeroRemoteWorkPhoto priority />
             </FadeIn>
           </div>
 
@@ -139,17 +139,17 @@ export default async function HomePage() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             {
-              art: <RemoteGlobeArt className="mb-4" />,
+              photo: <RemoteGlobePhoto className="mb-4" />,
               title: 'Remote-first opportunities',
               desc: 'Filter for remote roles or list your availability so clients across Zimbabwe and abroad can find you.',
             },
             {
-              art: <WhatsAppChatArt className="mb-4" />,
+              photo: <WhatsAppChatPhoto className="mb-4" />,
               title: 'In-app chat & WhatsApp',
               desc: 'Message inside the dashboard or switch to direct WhatsApp contact once you are ready to agree on the job.',
             },
             {
-              art: <FlexiblePayArt className="mb-4" />,
+              photo: <FlexiblePayPhoto className="mb-4" />,
               title: 'Agree in USD or ZiG',
               desc: 'Set your own hourly or fixed rates in USD or ZiG. No middleman holding your money.',
             },
@@ -157,9 +157,7 @@ export default async function HomePage() {
             <FadeIn key={item.title} delay={i * 0.08} className="h-full">
               <HoverCard className="h-full">
                 <div className="glass-strong flex h-full flex-col rounded-2xl p-6 shadow-glass">
-                  <div className="overflow-hidden rounded-xl border border-black/10 dark:border-white/10">
-                    {item.art}
-                  </div>
+                  {item.photo}
                   <h3 className="mt-4 font-display text-lg text-gray-900 dark:text-white">
                     {item.title}
                   </h3>
@@ -326,7 +324,7 @@ export default async function HomePage() {
             {[
               {
                 title: 'For freelancers',
-                art: <FreelancerWorkflowArt className="mb-6" />,
+                photo: <FreelancerWorkflowPhoto className="mb-6" />,
                 items: [
                   ['Create your profile', 'Add your skills, portfolio and rate in USD or ZiG.'],
                   ['Get verified & approved', 'Our team reviews your profile before anything goes live.'],
@@ -335,18 +333,18 @@ export default async function HomePage() {
               },
               {
                 title: 'For clients',
-                art: <ClientWorkflowArt className="mb-6" />,
+                photo: <ClientWorkflowPhoto className="mb-6" />,
                 items: [
                   ['Post a job or search talent', 'Tell us what you need, fixed or hourly, in USD or ZiG.'],
                   ['Review proposals or profiles', 'Shortlist, invite, and message directly on WhatsApp.'],
                   ['Get the work done', 'Deliverables in hand. No middleman, no surprises.'],
                 ],
               },
-            ].map(({ title, art, items }, idx) => (
+            ].map(({ title, photo, items }, idx) => (
               <FadeIn key={title} delay={idx * 0.08} className="h-full">
                 <HoverCard className="h-full">
                   <div className="glass-strong h-full rounded-2xl p-8 shadow-glass">
-                    {art}
+                    {photo}
                     <h3 className="font-display text-lg text-gray-900 dark:text-white">
                       {title}
                     </h3>
