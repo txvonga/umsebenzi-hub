@@ -57,9 +57,10 @@ export default async function HomePage() {
 
               <FadeIn delay={0.12}>
                 <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0">
-                  Umsebenzi Hub connects skilled Zimbabweans nationwide — across all areas of
-                  Zimbabwe — with clients who need reliable work done. Hire remotely through
-                  WhatsApp in minutes. No fees to get hired.
+                  Umsebenzi Hub connects employers, clients and partners nationwide with freelancers
+                  and certified skilled professionals — for projects, expertise, consulting and
+                  remote assistance. Work remotely through WhatsApp or in-app chat, or arrange to
+                  meet in person. No fees to get hired.
                 </p>
               </FadeIn>
 
@@ -67,15 +68,15 @@ export default async function HomePage() {
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-typewriter text-xs text-gray-500 dark:text-gray-400 lg:justify-start">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    Remote & on-site roles
+                    Projects & consulting
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-brand" />
-                    Nationwide coverage
+                    Remote assistance
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-blue-500" />
-                    USD & ZiG rates
+                    Remote or meet in person
                   </span>
                 </div>
               </FadeIn>
@@ -121,7 +122,7 @@ export default async function HomePage() {
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
-              Built for remote work
+              Built for projects, consulting & remote assistance
             </span>
             <h2
               id="remote-heading"
@@ -130,8 +131,9 @@ export default async function HomePage() {
               Work from anywhere in Zimbabwe
             </h2>
             <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-              Whether you are in Harare, Bulawayo, Mutare, Gweru, or a rural town — connect
-              directly with clients locally and globally.
+              Whether you need a certified professional for a project, expert consulting, or remote
+              assistance from a skilled person — connect nationwide and arrange to work remotely or
+              meet in person.
             </p>
           </div>
         </FadeIn>
@@ -140,18 +142,18 @@ export default async function HomePage() {
           {[
             {
               photo: <RemoteGlobePhoto className="mb-4" />,
-              title: 'Remote-first opportunities',
-              desc: 'Filter for remote roles or list your availability so clients across Zimbabwe and abroad can find you.',
+              title: 'Projects, expertise & consulting',
+              desc: 'Find freelancers and certified skilled professionals for short projects, ongoing expertise, consulting or specialist tasks — across all areas of Zimbabwe.',
             },
             {
               photo: <WhatsAppChatPhoto className="mb-4" />,
-              title: 'In-app chat & WhatsApp',
-              desc: 'Message inside the dashboard or switch to direct WhatsApp contact once you are ready to agree on the job.',
+              title: 'Remote assistance & direct chat',
+              desc: 'Need help remotely? Message in-app or on WhatsApp and get assisted by skilled people wherever you are, with no middleman.',
             },
             {
               photo: <FlexiblePayPhoto className="mb-4" />,
-              title: 'Agree in USD or ZiG',
-              desc: 'Set your own hourly or fixed rates in USD or ZiG. No middleman holding your money.',
+              title: 'Remote or meet in person',
+              desc: 'Clients and freelancers can arrange to meet to work on projects and client work, or work remotely. Agree rates in USD or ZiG directly.',
             },
           ].map((item, i) => (
             <FadeIn key={item.title} delay={i * 0.08} className="h-full">
@@ -315,7 +317,7 @@ export default async function HomePage() {
                 How Umsebenzi Hub works
               </h2>
               <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                Simple for both sides. No fuss, no fees to get hired.
+                Simple for both sides. Remote or in person. No fuss, no fees to get hired.
               </p>
             </div>
           </FadeIn>
@@ -326,18 +328,36 @@ export default async function HomePage() {
                 title: 'For freelancers',
                 photo: <FreelancerWorkflowPhoto className="mb-6" />,
                 items: [
-                  ['Create your profile', 'Add your skills, portfolio and rate in USD or ZiG.'],
-                  ['Get verified & approved', 'Our team reviews your profile before anything goes live.'],
-                  ['Get hired on WhatsApp', 'Clients contact you directly. Reply quickly, win the work.'],
+                  [
+                    'Create your profile',
+                    'Add your skills, certifications, portfolio and rate in USD or ZiG.',
+                  ],
+                  [
+                    'Get verified & approved',
+                    'Our team reviews your profile, certifications and portfolio before anything goes live.',
+                  ],
+                  [
+                    'Get hired remotely or in person',
+                    'Clients contact you directly. Assist remotely, consult, or arrange to meet and work on their project.',
+                  ],
                 ],
               },
               {
                 title: 'For clients',
                 photo: <ClientWorkflowPhoto className="mb-6" />,
                 items: [
-                  ['Post a job or search talent', 'Tell us what you need, fixed or hourly, in USD or ZiG.'],
-                  ['Review proposals or profiles', 'Shortlist, invite, and message directly on WhatsApp.'],
-                  ['Get the work done', 'Deliverables in hand. No middleman, no surprises.'],
+                  [
+                    'Post a project or search talent',
+                    'Tell us what you need: a project, expertise, consulting or remote assistance, fixed or hourly, in USD or ZiG.',
+                  ],
+                  [
+                    'Review proposals or profiles',
+                    'Shortlist certified freelancers, invite, and message directly in-app or on WhatsApp.',
+                  ],
+                  [
+                    'Get the work done',
+                    'Work remotely or arrange to meet in person. Deliverables in hand. No middleman, no surprises.',
+                  ],
                 ],
               },
             ].map(({ title, photo, items }, idx) => (
@@ -397,7 +417,8 @@ export default async function HomePage() {
               </h2>
               <p className="mt-3 font-typewriter text-base text-gray-600 dark:text-gray-400">
                 And never accept payment you cannot confirm. Beware of fake cheques, training or
-                registration fees, and any request for crypto or gift cards.
+                registration fees, and any request for crypto or gift cards. All work is agreed
+                directly — remotely or in person.
               </p>
             </div>
 
@@ -406,7 +427,7 @@ export default async function HomePage() {
                 [
                   'check-badge',
                   'Verified profiles',
-                  'Our team manually checks IDs and portfolio links before a Verified badge is shown.',
+                  'Our team manually checks IDs, certifications and portfolio links before a Verified badge is shown.',
                 ],
                 [
                   'alert',
@@ -415,8 +436,8 @@ export default async function HomePage() {
                 ],
                 [
                   'lock',
-                  'WhatsApp-first',
-                  'No payments or card details are ever collected by us. All work is agreed directly.',
+                  'WhatsApp-first & in-app chat',
+                  'No payments or card details are ever collected by us. All work is agreed directly between client and freelancer.',
                 ],
               ].map(([icon, title, desc], i) => (
                 <FadeIn key={title} delay={i * 0.06} className="h-full">
@@ -446,10 +467,11 @@ export default async function HomePage() {
               <div className="relative h-full overflow-hidden rounded-3xl border-2 border-[#9B2C2C]/70 bg-brand p-8 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_0_#9B2C2C,0_20px_40px_-20px_rgba(229,62,62,0.5)] sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
                 <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
-                  Ready to find work?
+                  Ready to offer your skills?
                 </h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-white/90">
-                  Create your freelancer profile in minutes. It&apos;s free to get hired.
+                  Create your freelancer profile in minutes — projects, consulting or remote
+                  assistance. It&apos;s free to get hired.
                 </p>
                 <LinkButton
                   href="/signup?role=freelancer"
@@ -467,10 +489,11 @@ export default async function HomePage() {
               <div className="glass-strong relative h-full overflow-hidden rounded-3xl border-2 border-black/10 p-8 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/5 blur-2xl dark:bg-brand/10" />
                 <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
-                  Need to hire?
+                  Need to hire or get remote assistance?
                 </h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-gray-600 dark:text-gray-400">
-                  Post a job or browse vetted freelancers and contact them directly on WhatsApp.
+                  Post a project, find a certified professional, or arrange remote assistance —
+                  and meet in person if needed.
                 </p>
                 <LinkButton
                   href="/signup?role=client"
