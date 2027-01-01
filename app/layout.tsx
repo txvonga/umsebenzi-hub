@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import { Inter, Special_Elite, Courier_Prime } from 'next/font/google'
 import './globals.css'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/Footer'
 import { PageTransition } from '@/components/motion/PageTransition'
+import { ThemeProvider } from '@/components/ThemeProvider'
+import { Toaster } from '@/components/ui/Toaster'
+import { site } from '@/lib/site'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -26,9 +29,8 @@ const courierPrime = Courier_Prime({
 })
 
 export const metadata: Metadata = {
-  title: 'Umsebenzi Hub — Zimbabwe Freelancers & Jobs',
-  description:
-    'Find trusted freelancers and real jobs across Zimbabwe. Built for local talent, powered by the community.',
+  title: `${site.name} — ${site.tagline}`,
+  description: site.description,
 }
 
 export default function RootLayout({
@@ -39,14 +41,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${specialElite.variable} ${courierPrime.variable}`}
     >
       <body className="min-h-screen bg-white text-black font-typewriter antialiased dark:bg-neutral-950 dark:text-white">
-        <Navbar />
-        <PageTransition>
-          <main className="pt-20">{children}</main>
-        </PageTransition>
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Navbar />
+          <PageTransition>
+            <main>{children}</main>
+          </PageTransition>
+          <Footer />
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   )
