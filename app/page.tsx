@@ -9,6 +9,14 @@ import { LinkButton } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { FadeIn } from '@/components/motion/FadeIn'
 import { HoverCard } from '@/components/motion/HoverCard'
+import {
+  HeroRemoteWorkArt,
+  RemoteGlobeArt,
+  WhatsAppChatArt,
+  FlexiblePayArt,
+  FreelancerWorkflowArt,
+  ClientWorkflowArt,
+} from '@/components/illustrations/RemoteWorkArt'
 import { getCategories } from '@/lib/data/categories'
 import { site } from '@/lib/site'
 import { getFreelancers } from '@/lib/data/freelancers'
@@ -29,32 +37,58 @@ export default async function HomePage() {
     <>
       {/* ───────────────── HERO ───────────────── */}
       <section className="relative overflow-hidden border-b-2 border-black/10 bg-glow-gradient transition-colors duration-300 dark:border-white/10">
-        <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 sm:pt-28 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <FadeIn>
-              <Badge className="mx-auto border-2 border-black/20 bg-white/70 font-typewriter text-[11px] uppercase tracking-[0.12em] text-black/80 shadow-[3px_3px_0_0_rgba(0,0,0,0.1)] backdrop-blur-xl dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.1)]">
-                <Icon name="sparkles" size={12} className="text-brand" />
-                {site.tagline}
-              </Badge>
-            </FadeIn>
+        <div className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+            {/* Left: copy */}
+            <div className="text-center lg:text-left">
+              <FadeIn>
+                <Badge className="mx-auto border-2 border-black/20 bg-white/70 font-typewriter text-[11px] uppercase tracking-[0.12em] text-black/80 shadow-[3px_3px_0_0_rgba(0,0,0,0.1)] backdrop-blur-xl dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.1)] lg:mx-0">
+                  <Icon name="sparkles" size={12} className="text-brand" />
+                  {site.tagline}
+                </Badge>
+              </FadeIn>
 
-            <FadeIn delay={0.06}>
-              <h1 className="mt-6 text-balance font-display text-4xl leading-[1.05] tracking-tight text-gray-900 dark:text-white sm:text-6xl lg:text-7xl">
-                Zimbabwean talent, <br className="hidden sm:block" />
-                <span className="text-brand">ready for work</span>.
-              </h1>
-            </FadeIn>
+              <FadeIn delay={0.06}>
+                <h1 className="mt-6 text-balance font-display text-4xl leading-[1.05] tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+                  Zimbabwean talent, <br className="hidden sm:block" />
+                  <span className="text-brand">ready for work</span>.
+                </h1>
+              </FadeIn>
 
-            <FadeIn delay={0.12}>
-              <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-lg text-gray-600 dark:text-gray-400 sm:text-xl">
-                Umsebenzi Hub connects skilled Zimbabweans nationwide — across all areas of Zimbabwe
-                — with clients who need reliable work done. Hire through WhatsApp in minutes. No
-                fees to get hired.
-              </p>
+              <FadeIn delay={0.12}>
+                <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0">
+                  Umsebenzi Hub connects skilled Zimbabweans nationwide — across all areas of
+                  Zimbabwe — with clients who need reliable work done. Hire remotely through
+                  WhatsApp in minutes. No fees to get hired.
+                </p>
+              </FadeIn>
+
+              <FadeIn delay={0.18}>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-typewriter text-xs text-gray-500 dark:text-gray-400 lg:justify-start">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    Remote & on-site roles
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-brand" />
+                    Nationwide coverage
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-blue-500" />
+                    USD & ZiG rates
+                  </span>
+                </div>
+              </FadeIn>
+            </div>
+
+            {/* Right: remote work illustration */}
+            <FadeIn delay={0.14} className="mx-auto w-full max-w-md lg:max-w-none">
+              <HeroRemoteWorkArt />
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.18} className="mx-auto mt-10 max-w-4xl">
+          {/* Search bar full-width below hero */}
+          <FadeIn delay={0.22} className="mx-auto mt-12 max-w-4xl">
             <Suspense
               fallback={
                 <div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />
@@ -79,10 +113,70 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ───────────────── REMOTE WORK VISUAL SHOWCASE ───────────────── */}
+      <section
+        aria-labelledby="remote-heading"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+      >
+        <FadeIn>
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
+              Built for remote work
+            </span>
+            <h2
+              id="remote-heading"
+              className="mt-4 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
+            >
+              Work from anywhere in Zimbabwe
+            </h2>
+            <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+              Whether you are in Harare, Bulawayo, Mutare, Gweru, or a rural town — connect
+              directly with clients locally and globally.
+            </p>
+          </div>
+        </FadeIn>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              art: <RemoteGlobeArt className="mb-4" />,
+              title: 'Remote-first opportunities',
+              desc: 'Filter for remote roles or list your availability so clients across Zimbabwe and abroad can find you.',
+            },
+            {
+              art: <WhatsAppChatArt className="mb-4" />,
+              title: 'In-app chat & WhatsApp',
+              desc: 'Message inside the dashboard or switch to direct WhatsApp contact once you are ready to agree on the job.',
+            },
+            {
+              art: <FlexiblePayArt className="mb-4" />,
+              title: 'Agree in USD or ZiG',
+              desc: 'Set your own hourly or fixed rates in USD or ZiG. No middleman holding your money.',
+            },
+          ].map((item, i) => (
+            <FadeIn key={item.title} delay={i * 0.08} className="h-full">
+              <HoverCard className="h-full">
+                <div className="glass-strong flex h-full flex-col rounded-2xl p-6 shadow-glass">
+                  <div className="overflow-hidden rounded-xl border border-black/10 dark:border-white/10">
+                    {item.art}
+                  </div>
+                  <h3 className="mt-4 font-display text-lg text-gray-900 dark:text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                    {item.desc}
+                  </p>
+                </div>
+              </HoverCard>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
       {/* ───────────────── CATEGORIES ───────────────── */}
       <section
         aria-labelledby="categories-heading"
-        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
       >
         <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -232,6 +326,7 @@ export default async function HomePage() {
             {[
               {
                 title: 'For freelancers',
+                art: <FreelancerWorkflowArt className="mb-6" />,
                 items: [
                   ['Create your profile', 'Add your skills, portfolio and rate in USD or ZiG.'],
                   ['Get verified & approved', 'Our team reviews your profile before anything goes live.'],
@@ -240,16 +335,18 @@ export default async function HomePage() {
               },
               {
                 title: 'For clients',
+                art: <ClientWorkflowArt className="mb-6" />,
                 items: [
                   ['Post a job or search talent', 'Tell us what you need, fixed or hourly, in USD or ZiG.'],
                   ['Review proposals or profiles', 'Shortlist, invite, and message directly on WhatsApp.'],
                   ['Get the work done', 'Deliverables in hand. No middleman, no surprises.'],
                 ],
               },
-            ].map(({ title, items }, idx) => (
+            ].map(({ title, art, items }, idx) => (
               <FadeIn key={title} delay={idx * 0.08} className="h-full">
                 <HoverCard className="h-full">
                   <div className="glass-strong h-full rounded-2xl p-8 shadow-glass">
+                    {art}
                     <h3 className="font-display text-lg text-gray-900 dark:text-white">
                       {title}
                     </h3>
