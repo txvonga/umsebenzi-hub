@@ -47,8 +47,9 @@ export default async function HomePage() {
 
             <FadeIn delay={0.12}>
               <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-lg text-gray-600 dark:text-gray-400 sm:text-xl">
-                Umsebenzi Hub connects skilled Zimbabweans from Harare to Victoria Falls with clients
-                who need reliable work done. Hire through WhatsApp in minutes. No fees to get hired.
+                Umsebenzi Hub connects skilled Zimbabweans nationwide — across all areas of Zimbabwe
+                — with clients who need reliable work done. Hire through WhatsApp in minutes. No
+                fees to get hired.
               </p>
             </FadeIn>
           </div>
