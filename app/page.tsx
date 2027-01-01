@@ -18,20 +18,26 @@ import {
   ClientWorkflowPhoto,
 } from '@/components/illustrations/RemoteWorkPhotos'
 import { getCategories } from '@/lib/data/categories'
+import { getViewer } from '@/lib/access'
 import { site } from '@/lib/site'
 import { getFreelancers } from '@/lib/data/freelancers'
 import { getJobs } from '@/lib/data/jobs'
 
 export default async function HomePage() {
-  const [freelancersPage, jobsPage, categories] = await Promise.all([
-    getFreelancers({ sort: 'newest' }),
+  const viewer = await getViewer()
+  const isClient = viewer?.role === 'client' || viewer?.role === 'admin'
+
+  const [jobsPage, categories, freelancersPage] = await Promise.all([
     getJobs({ sort: 'newest' }),
     getCategories(),
+    isClient ? getFreelancers({ sort: 'newest' }) : Promise.resolve({ items: [] }),
   ])
 
   const featuredFreelancers = freelancersPage.items.slice(0, 6)
   const latestJobs = jobsPage.items.slice(0, 4)
   const searchCategories = categories.map(({ slug, name }) => ({ slug, name }))
+
+  const searchBase = isClient ? '/freelancers' : '/jobs'
 
   return (
     <>
@@ -95,15 +101,15 @@ export default async function HomePage() {
                 <div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />
               }
             >
-              <SearchBar categories={searchCategories} />
+              <SearchBar categories={searchCategories} basePath={searchBase} />
             </Suspense>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-              <span>Popular:</span>
+              <span>{isClient ? 'Popular:' : 'Popular work:'}</span>
               {['Web developer', 'Logo design', 'Virtual assistant', 'Copywriting'].map((k) => (
                 <Link
                   key={k}
-                  href={`/freelancers?q=${encodeURIComponent(k)}`}
+                  href={`${searchBase}?q=${encodeURIComponent(k)}`}
                   className="rounded-md border border-black/10 bg-white/60 px-3 py-1.5 font-typewriter text-xs text-neutral-600 transition-all duration-150 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:text-brand hover:shadow-[0_2px_8px_-2px_rgba(229,62,62,0.2)] dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300 dark:hover:border-brand/50 dark:hover:text-white"
                 >
                   {k}
@@ -173,91 +179,124 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────── CATEGORIES ───────────────── */}
-      <section
-        aria-labelledby="categories-heading"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
-      >
-        <FadeIn>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2
-                id="categories-heading"
-                className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-              >
-                Browse by category
-              </h2>
-              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                Find the right skill for the job in one tap.
-              </p>
+      {/* ───────────────── CATEGORIES (clients only) ───────────────── */}
+      {isClient && (
+        <section
+          aria-labelledby="categories-heading"
+          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+        >
+          <FadeIn>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2
+                  id="categories-heading"
+                  className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
+                >
+                  Browse by category
+                </h2>
+                <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                  Find the right skill for the job in one tap.
+                </p>
+              </div>
+              <LinkButton href="/freelancers" variant="ghost" size="sm" className="text-brand">
+                View all <Icon name="arrow-right" size={16} />
+              </LinkButton>
             </div>
-            <LinkButton href="/freelancers" variant="ghost" size="sm" className="text-brand">
-              View all <Icon name="arrow-right" size={16} />
-            </LinkButton>
-          </div>
-        </FadeIn>
+          </FadeIn>
 
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c, i) => (
-            <li key={c.slug} className="h-full">
-              <FadeIn delay={i * 0.04} className="h-full">
-                <HoverCard className="h-full">
-                  <CategoryCard c={c} />
-                </HoverCard>
-              </FadeIn>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((c, i) => (
+              <li key={c.slug} className="h-full">
+                <FadeIn delay={i * 0.04} className="h-full">
+                  <HoverCard className="h-full">
+                    <CategoryCard c={c} />
+                  </HoverCard>
+                </FadeIn>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-      {/* ───────────────── FEATURED FREELANCERS ───────────────── */}
+      {/* ───────────────── FEATURED FREELANCERS (clients only) ───────────────── */}
       <section
         aria-labelledby="featured-heading"
         className="border-y-2 border-black/10 bg-gray-50/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.01]"
       >
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <FadeIn>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
+          {isClient ? (
+            <>
+              <FadeIn>
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <h2
+                      id="featured-heading"
+                      className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
+                    >
+                      Featured freelancers
+                    </h2>
+                    <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                      Verified, ready-to-work talent from across Zimbabwe.
+                    </p>
+                  </div>
+                  <LinkButton href="/freelancers" variant="ghost" size="sm" className="text-brand">
+                    See all talent <Icon name="arrow-right" size={16} />
+                  </LinkButton>
+                </div>
+              </FadeIn>
+
+              {featuredFreelancers.length === 0 ? (
+                <FadeIn>
+                  <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
+                    <p className="font-typewriter text-gray-500 dark:text-gray-400">
+                      No freelancers available yet. Check back soon!
+                    </p>
+                  </div>
+                </FadeIn>
+              ) : (
+                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {featuredFreelancers.map((f, i) => (
+                    <FadeIn key={f.id} delay={i * 0.05} className="h-full">
+                      <HoverCard className="h-full">
+                        <FreelancerCard f={f} />
+                      </HoverCard>
+                    </FadeIn>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <FadeIn>
+              <div className="glass-strong relative mx-auto max-w-3xl overflow-hidden rounded-3xl border-2 border-brand/30 p-8 text-center shadow-glass sm:p-12">
+                <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
+                  For employers & clients
+                </span>
                 <h2
                   id="featured-heading"
-                  className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
+                  className="mt-4 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
                 >
-                  Featured freelancers
+                  Looking to hire? Browse verified talent
                 </h2>
-                <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                  Verified, ready-to-work talent from across Zimbabwe.
+                <p className="mx-auto mt-3 max-w-lg font-typewriter text-sm text-gray-600 dark:text-gray-400">
+                  Freelancer profiles are visible to employers and clients. Create a client account
+                  to search our directory of certified professionals, review portfolios, and reach
+                  out directly.
                 </p>
-              </div>
-              <LinkButton href="/freelancers" variant="ghost" size="sm" className="text-brand">
-                See all talent <Icon name="arrow-right" size={16} />
-              </LinkButton>
-            </div>
-          </FadeIn>
-
-          {featuredFreelancers.length === 0 ? (
-            <FadeIn>
-              <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
-                <p className="font-typewriter text-gray-500 dark:text-gray-400">
-                  No freelancers available yet. Check back soon!
-                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <LinkButton href="/signup?role=client" variant="primary" size="lg">
+                    Sign up as a client <Icon name="arrow-right" size={16} />
+                  </LinkButton>
+                  <LinkButton href="/login" variant="ghost" size="lg">
+                    Log in
+                  </LinkButton>
+                </div>
               </div>
             </FadeIn>
-          ) : (
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredFreelancers.map((f, i) => (
-                <FadeIn key={f.id} delay={i * 0.05} className="h-full">
-                  <HoverCard className="h-full">
-                    <FreelancerCard f={f} />
-                  </HoverCard>
-                </FadeIn>
-              ))}
-            </div>
           )}
         </div>
       </section>
 
-      {/* ───────────────── LATEST JOBS ───────────────── */}
+      {/* ───────────────── LATEST JOBS (public) ───────────────── */}
       <section
         aria-labelledby="jobs-heading"
         className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
@@ -272,7 +311,7 @@ export default async function HomePage() {
                 Latest jobs
               </h2>
               <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                Fresh opportunities from clients across the country.
+                Fresh opportunities from clients across the country — open to everyone.
               </p>
             </div>
             <LinkButton href="/jobs" variant="ghost" size="sm" className="text-brand">

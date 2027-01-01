@@ -8,11 +8,11 @@ import { LinkButton, Button } from './ui/Button'
 import { ThemeToggle } from './ThemeToggle'
 import { useSession, signOut } from '@/lib/auth-client'
 
-const NAV_LINKS = [
-  { href: '/freelancers', label: 'Find talent' },
-  { href: '/jobs', label: 'Find work' },
-  { href: '/about', label: 'About' },
-  { href: '/faq', label: 'FAQ' },
+const ALL_LINKS = [
+  { href: '/freelancers', label: 'Find talent', clientOnly: true },
+  { href: '/jobs', label: 'Find work', clientOnly: false },
+  { href: '/about', label: 'About', clientOnly: false },
+  { href: '/faq', label: 'FAQ', clientOnly: false },
 ]
 
 export function Navbar() {
@@ -20,6 +20,11 @@ export function Navbar() {
   const { data: session, isPending } = useSession()
   const [isAdmin, setIsAdmin] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
+
+  const role = (session?.user as { role?: string } | undefined)?.role
+  const isClient = role === 'client' || role === 'admin' || isAdmin
+
+  const navLinks = ALL_LINKS.filter((l) => !l.clientOnly || isClient)
 
   useEffect(() => {
     if (session?.user?.id) {
@@ -52,7 +57,7 @@ export function Navbar() {
         <Logo />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((l) => (
+          {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -131,7 +136,7 @@ export function Navbar() {
           className="border-t border-gray-200/60 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#08080A]/95 md:hidden"
         >
           <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
-            {NAV_LINKS.map((l) => (
+            {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
@@ -145,11 +150,7 @@ export function Navbar() {
               {session ? (
                 <>
                   {isAdmin && (
-                    <LinkButton
-                      href="/admin"
-                      variant="secondary"
-                      onClick={() => setOpen(false)}
-                    >
+                    <LinkButton href="/admin" variant="secondary" onClick={() => setOpen(false)}>
                       Admin Dashboard
                     </LinkButton>
                   )}
