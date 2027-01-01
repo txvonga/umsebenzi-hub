@@ -6,7 +6,22 @@ import { useState } from 'react'
 import { Icon } from './icons'
 import { Button } from './ui/Button'
 
-const ZIM_CITIES = ['Harare', 'Bulawayo', 'Mutare', 'Gweru', 'Masvingo', 'Victoria Falls', 'Chinhoyi', 'Kwekwe']
+const ZIM_CITIES = [
+  'Harare',
+  'Bulawayo',
+  'Mutare',
+  'Gweru',
+  'Masvingo',
+  'Victoria Falls',
+  'Chinhoyi',
+  'Kwekwe',
+]
+
+const WORK_MODES = [
+  { value: 'remote', label: 'Remote' },
+  { value: 'hybrid', label: 'Hybrid' },
+  { value: 'on_site', label: 'On-site' },
+] as const
 
 export function FreelancerFilters({
   categories,
@@ -83,6 +98,39 @@ export function FreelancerFilters({
 
       <fieldset>
         <legend className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          Work mode
+        </legend>
+        <div className="mt-3 space-y-1">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]">
+            <input
+              type="radio"
+              name="work_mode"
+              checked={!sp.get('work_mode')}
+              onChange={() => commit({ work_mode: null })}
+              className="h-3.5 w-3.5 accent-brand"
+            />
+            Any
+          </label>
+          {WORK_MODES.map((m) => (
+            <label
+              key={m.value}
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
+            >
+              <input
+                type="radio"
+                name="work_mode"
+                checked={sp.get('work_mode') === m.value}
+                onChange={() => commit({ work_mode: m.value })}
+                className="h-3.5 w-3.5 accent-brand"
+              />
+              {m.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
           Availability
         </legend>
         <div className="mt-3 space-y-1">
@@ -132,7 +180,10 @@ export function FreelancerFilters({
 
       {open && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+          />
           <div className="glass-strong absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto rounded-r-3xl p-6">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-base font-bold text-gray-900 dark:text-white">Filters</h2>

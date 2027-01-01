@@ -19,15 +19,21 @@ const ORDER_BY = {
   price_desc: sql`f.hourly_rate DESC NULLS LAST`,
 } as const
 
-export async function getFreelancers(input: Partial<FreelancerFilters> = {}): Promise<FreelancerPage> {
+export async function getFreelancers(
+  input: Partial<FreelancerFilters> = {}
+): Promise<FreelancerPage> {
   const f: FreelancerFilters = { skills: [], sort: 'recommended', page: 1, ...input }
   const offset = (f.page - 1) * PAGE_SIZE
 
   const conditions: any[] = [sql`f.status = 'approved'`]
-  if (f.q) conditions.push(sql`(p.full_name ILIKE ${'%' + f.q + '%'} OR f.headline ILIKE ${'%' + f.q + '%'})`)
+  if (f.q)
+    conditions.push(
+      sql`(p.full_name ILIKE ${'%' + f.q + '%'} OR f.headline ILIKE ${'%' + f.q + '%'})`
+    )
   if (f.category) conditions.push(sql`c.slug = ${f.category}`)
   if (f.city) conditions.push(sql`LOWER(COALESCE(f.city, p.city)) = LOWER(${f.city})`)
   if (f.availability) conditions.push(sql`f.availability = ${f.availability}::availability`)
+  if (f.work_mode) conditions.push(sql`f.work_mode = ${f.work_mode}::work_mode`)
   if (f.skills.length) {
     conditions.push(sql`f.id IN (
       SELECT fs2.freelancer_id FROM freelancer_skills fs2

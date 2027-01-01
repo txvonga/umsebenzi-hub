@@ -10,8 +10,10 @@ const LABELS: Record<string, string> = {
   skills: 'Skills',
   city: 'City',
   availability: 'Availability',
-  mode: 'Work type',
+  mode: 'Work mode',
+  work_mode: 'Work mode',
   job_type: 'Job type',
+  budget_type: 'Payment',
 }
 
 const IGNORE = new Set(['page', 'sort'])

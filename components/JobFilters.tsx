@@ -20,7 +20,23 @@ const WORK_MODES = [
   { value: 'on_site', label: 'On-site' },
 ] as const
 
-const ZIM_CITIES = ['Harare', 'Bulawayo', 'Mutare', 'Gweru', 'Masvingo', 'Victoria Falls', 'Chinhoyi', 'Kwekwe']
+const BUDGET_TYPES = [
+  { value: 'fixed', label: 'Fixed project' },
+  { value: 'hourly', label: 'Hourly' },
+  { value: 'daily', label: 'Daily' },
+  { value: 'monthly', label: 'Monthly' },
+] as const
+
+const ZIM_CITIES = [
+  'Harare',
+  'Bulawayo',
+  'Mutare',
+  'Gweru',
+  'Masvingo',
+  'Victoria Falls',
+  'Chinhoyi',
+  'Kwekwe',
+]
 
 export function JobFilters({ categories }: { categories: { slug: string; name: string }[] }) {
   const router = useRouter()
@@ -121,6 +137,29 @@ export function JobFilters({ categories }: { categories: { slug: string; name: s
 
       <fieldset>
         <legend className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          Payment type
+        </legend>
+        <div className="mt-3 space-y-1">
+          {BUDGET_TYPES.map((b) => (
+            <label
+              key={b.value}
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
+            >
+              <input
+                type="radio"
+                name="budget_type"
+                checked={sp.get('budget_type') === b.value}
+                onChange={() => commit({ budget_type: b.value })}
+                className="h-3.5 w-3.5 accent-brand"
+              />
+              {b.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
           City
         </legend>
         <select
@@ -165,7 +204,10 @@ export function JobFilters({ categories }: { categories: { slug: string; name: s
 
       {open && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+          />
           <div className="glass-strong absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto rounded-r-3xl p-6">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-base font-bold text-gray-900 dark:text-white">Filters</h2>
