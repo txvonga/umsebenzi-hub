@@ -10,8 +10,22 @@ import { FeatureButton } from '@/components/FeatureButton'
 import { ViewTracker } from '@/components/ViewTracker'
 import { formatRate } from '@/lib/format'
 import { site } from '@/lib/site'
+import { getViewer, requireClientAccess } from '@/lib/access'
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string }
+}): Promise<Metadata> {
+  const viewer = await getViewer()
+  const isClient = viewer?.role === 'client' || viewer?.role === 'admin'
+  if (!isClient) {
+    return {
+      title: 'Find Talent | Umsebenzi Hub',
+      robots: { index: false, follow: false },
+    }
+  }
+
   const freelancers = await sql`
     SELECT p.full_name, f.headline FROM freelancer_profiles f
     JOIN profiles p ON f.user_id = p.id
@@ -32,9 +46,25 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
+function parseCerts(raw: unknown): { name: string; issuer?: string; year?: string; url?: string }[] {
+  if (Array.isArray(raw)) return raw as any[]
+  if (typeof raw === 'string') {
+    try {
+      const parsed = JSON.parse(raw)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  }
+  return []
+}
+
 export default async function FreelancerProfilePage({ params }: { params: { slug: string } }) {
+  await requireClientAccess(`/freelancers/${params.slug}`)
+
   const freelancers = await sql`
-    SELECT f.*, p.id as user_id, p.full_name, p.city, p.avatar_url, p.whatsapp_number, u.email, c.name as category_name,
+    SELECT f.*, p.id as user_id, p.full_name, COALESCE(f.city, p.city) AS city,
+           p.avatar_url, p.whatsapp_number, u.email, c.name as category_name,
            COALESCE(AVG(r.rating), 0)::float as rating, COUNT(r.id)::int as reviews_count
     FROM freelancer_profiles f
     JOIN profiles p ON f.user_id = p.id
@@ -68,6 +98,7 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
 
   const contextUrl = `${site.url}/freelancers/${freelancer.slug}`
   const skills = skillsData.map((s: any) => s.name)
+  const certs = parseCerts(freelancer.certifications)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -77,7 +108,7 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
     jobTitle: freelancer.headline,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: freelancer.city || 'Harare',
+      addressLocality: freelancer.city || 'Zimbabwe',
       addressCountry: 'ZW',
     },
     knowsAbout: skills,
@@ -96,14 +127,32 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
               <Avatar name={freelancer.full_name} src={freelancer.avatar_url} size={96} />
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{freelancer.full_name}</h1>
-                  <span className="text-brand" title="Verified profile"><Icon name="check-badge" size={24} /></span>
+                  <h1 className="font-display text-3xl text-gray-900 dark:text-white">
+                    {freelancer.full_name}
+                  </h1>
+                  <span className="text-brand" title="Verified profile">
+                    <Icon name="check-badge" size={24} />
+                  </span>
                 </div>
-                <p className="mt-1 text-lg text-gray-600 dark:text-gray-400">{freelancer.headline}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-                  <span className="flex items-center gap-1"><Icon name="map-pin" size={14} /> {freelancer.city || 'Zimbabwe'}</span>
-                  <span className="flex items-center gap-1"><Icon name="briefcase" size={14} /> {freelancer.category_name}</span>
-                  <span className="flex items-center gap-1"><Icon name="globe" size={14} /> {freelancer.languages || 'English'}</span>
+                <p className="mt-1 font-typewriter text-lg text-gray-600 dark:text-gray-400">
+                  {freelancer.headline}
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-3 font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                  <span className="flex items-center gap-1">
+                    <Icon name="map-pin" size={14} /> {freelancer.city || 'Zimbabwe'}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Icon name="briefcase" size={14} /> {freelancer.category_name}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Icon name="globe" size={14} /> {freelancer.languages || 'English'}
+                  </span>
+                  {freelancer.work_mode && (
+                    <span className="flex items-center gap-1">
+                      <Icon name="globe" size={14} />{' '}
+                      {String(freelancer.work_mode).replace('_', ' ')}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -114,23 +163,55 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
           </div>
 
           <div className="mt-8 flex flex-wrap gap-6 border-y border-gray-200/60 py-6 dark:border-white/10">
-            <div className="flex-1 min-w-[120px]">
-              <p className="text-sm text-gray-500 dark:text-gray-400">Hourly Rate</p>
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{formatRate(freelancer.hourly_rate, freelancer.currency)}</p>
+            <div className="min-w-[140px] flex-1">
+              <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                Hourly rate
+              </p>
+              <p className="font-display text-xl text-gray-900 dark:text-white">
+                {freelancer.hourly_rate
+                  ? formatRate(freelancer.hourly_rate, freelancer.currency)
+                  : 'Ask'}
+              </p>
             </div>
-            <div className="flex-1 min-w-[120px]">
-              <p className="text-sm text-gray-500 dark:text-gray-400">Rating</p>
-              <p className="flex items-center gap-1 text-xl font-bold text-gray-900 dark:text-white">
+            {freelancer.monthly_rate && (
+              <div className="min-w-[140px] flex-1">
+                <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                  Monthly
+                </p>
+                <p className="font-display text-xl text-gray-900 dark:text-white">
+                  {formatRate(freelancer.monthly_rate, freelancer.currency)}
+                </p>
+              </div>
+            )}
+            {freelancer.project_from && (
+              <div className="min-w-[140px] flex-1">
+                <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                  Projects from
+                </p>
+                <p className="font-display text-xl text-gray-900 dark:text-white">
+                  {formatRate(freelancer.project_from, freelancer.currency)}
+                </p>
+              </div>
+            )}
+            <div className="min-w-[140px] flex-1">
+              <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                Rating
+              </p>
+              <p className="flex items-center gap-1 font-display text-xl text-gray-900 dark:text-white">
                 <Icon name="star" size={18} className="text-brand" />
                 {freelancer.reviews_count > 0 ? Number(freelancer.rating).toFixed(1) : 'New'}
                 <span className="text-sm font-normal text-gray-400">({freelancer.reviews_count})</span>
               </p>
             </div>
-            <div className="flex-1 min-w-[120px]">
-              <p className="text-sm text-gray-500 dark:text-gray-400">Availability</p>
-              <p className="text-xl font-bold capitalize text-brand">{freelancer.availability}</p>
+            <div className="min-w-[140px] flex-1">
+              <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                Availability
+              </p>
+              <p className="font-display text-xl capitalize text-brand">
+                {freelancer.availability}
+              </p>
             </div>
-            <div className="flex-1 min-w-[200px] flex items-center sm:justify-end">
+            <div className="flex min-w-[200px] flex-1 items-center sm:justify-end">
               <ContactOptions
                 targetId={freelancer.user_id}
                 targetName={freelancer.full_name}
@@ -143,34 +224,111 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
           </div>
 
           <div className="mt-8">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">About</h2>
-            <p className="mt-3 whitespace-pre-wrap text-gray-600 dark:text-gray-300">{freelancer.bio || 'This freelancer has not added a bio yet.'}</p>
+            <h2 className="font-display text-xl text-gray-900 dark:text-white">About</h2>
+            <p className="mt-3 whitespace-pre-wrap font-typewriter text-gray-600 dark:text-gray-300">
+              {freelancer.bio || 'This freelancer has not added a bio yet.'}
+            </p>
           </div>
 
+          {freelancer.offerings && (
+            <div className="mt-8">
+              <h2 className="font-display text-xl text-gray-900 dark:text-white">What they offer</h2>
+              <p className="mt-3 whitespace-pre-wrap font-typewriter text-gray-600 dark:text-gray-300">
+                {freelancer.offerings}
+              </p>
+            </div>
+          )}
+
           <div className="mt-8">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Skills & Expertise</h2>
+            <h2 className="font-display text-xl text-gray-900 dark:text-white">Skills & expertise</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {skills.length > 0 ? (
                 skills.map((s) => <SkillTag key={s}>{s}</SkillTag>)
               ) : (
-                <p className="text-sm text-gray-500">No skills listed yet.</p>
+                <p className="font-typewriter text-sm text-gray-500">No skills listed yet.</p>
               )}
             </div>
           </div>
 
+          {certs.length > 0 && (
+            <div className="mt-8">
+              <h2 className="font-display text-xl text-gray-900 dark:text-white">Certifications</h2>
+              <ul className="mt-3 space-y-2">
+                {certs.map((cert, i) => (
+                  <li
+                    key={i}
+                    className="glass flex items-center justify-between gap-3 rounded-xl p-3"
+                  >
+                    <div>
+                      <p className="font-display text-sm text-gray-900 dark:text-white">
+                        {cert.name}
+                      </p>
+                      <p className="font-typewriter text-xs text-gray-500 dark:text-gray-400">
+                        {[cert.issuer, cert.year].filter(Boolean).join(' · ')}
+                      </p>
+                    </div>
+                    {cert.url && (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 font-typewriter text-xs font-medium text-brand hover:underline"
+                      >
+                        Verify →
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="mt-8">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Portfolio</h2>
+            <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
+              Portfolio — proof of work
+            </h2>
             {portfolioItems.length === 0 ? (
-              <p className="text-sm text-gray-500">No portfolio items added yet.</p>
+              <p className="font-typewriter text-sm text-gray-500">
+                No portfolio items added yet.
+              </p>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {portfolioItems.map((item: any) => (
-                  <div key={item.id} className="group relative overflow-hidden rounded-xl border border-gray-200/60 bg-gray-50/50 dark:border-white/10 dark:bg-white/5 aspect-video">
+                  <div
+                    key={item.id}
+                    className="group relative aspect-video overflow-hidden rounded-xl border border-gray-200/60 bg-gray-50/50 dark:border-white/10 dark:bg-white/5"
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.image_url} alt={item.title} className="h-full w-full object-cover transition group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 transition group-hover:opacity-100 flex flex-col justify-end p-4">
-                      <p className="font-semibold text-white">{item.title}</p>
-                      <p className="text-xs text-white/80 line-clamp-1">{item.description}</p>
+                    <img
+                      src={item.image_url}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/60 to-transparent p-4 opacity-0 transition group-hover:opacity-100">
+                      <p className="font-display text-sm font-semibold text-white">
+                        {item.title}
+                      </p>
+                      {item.role && (
+                        <p className="font-typewriter text-[11px] uppercase tracking-[0.08em] text-white/70">
+                          {item.role}
+                          {item.client_name ? ` · ${item.client_name}` : ''}
+                        </p>
+                      )}
+                      {item.description && (
+                        <p className="mt-1 line-clamp-2 font-typewriter text-xs text-white/80">
+                          {item.description}
+                        </p>
+                      )}
+                      {item.link && (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 font-typewriter text-[11px] font-bold uppercase tracking-[0.08em] text-white underline"
+                        >
+                          View project →
+                        </a>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -179,28 +337,40 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
           </div>
 
           <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Reviews ({freelancer.reviews_count})</h2>
+            <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
+              Reviews ({freelancer.reviews_count})
+            </h2>
             {reviews.length === 0 ? (
-              <p className="text-sm text-gray-500">No reviews yet.</p>
+              <p className="font-typewriter text-sm text-gray-500">No reviews yet.</p>
             ) : (
               <div className="space-y-4">
                 {reviews.map((r: any) => (
                   <div key={r.id} className="rounded-2xl bg-gray-50/50 p-5 dark:bg-white/5">
                     <div className="flex items-center justify-between">
-                      <p className="font-medium text-gray-900 dark:text-white">{r.client_name}</p>
+                      <p className="font-display font-medium text-gray-900 dark:text-white">
+                        {r.client_name}
+                      </p>
                       <div className="flex text-brand">
                         {[1, 2, 3, 4, 5].map((star) => (
-                          <span key={star} className={star <= r.rating ? 'text-brand' : 'text-gray-300 dark:text-gray-600'}>★</span>
+                          <span
+                            key={star}
+                            className={
+                              star <= r.rating ? 'text-brand' : 'text-gray-300 dark:text-gray-600'
+                            }
+                          >
+                            ★
+                          </span>
                         ))}
                       </div>
                     </div>
-                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{r.comment}</p>
+                    <p className="mt-2 font-typewriter text-sm text-gray-600 dark:text-gray-300">
+                      {r.comment}
+                    </p>
                   </div>
                 ))}
               </div>
             )}
           </div>
-
         </div>
       </div>
     </>

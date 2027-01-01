@@ -9,6 +9,7 @@ import { SortSelect } from '@/components/SortSelect'
 import { ActiveFilters } from '@/components/ActiveFilters'
 import { FreelancerFilters } from '@/components/FreelancerFilters'
 import { Pagination } from '@/components/Pagination'
+import { requireClientAccess } from '@/lib/access'
 
 export const metadata = { title: 'Find Talent | Umsebenzi Hub' }
 
@@ -33,6 +34,8 @@ export default async function FreelancersPage({
     skills?: string
   }
 }) {
+  await requireClientAccess('/freelancers')
+
   const filters = parseFreelancerFilters(searchParams)
   const [{ items, total, page, hasMore }, categories] = await Promise.all([
     getFreelancers(filters),
@@ -46,10 +49,10 @@ export default async function FreelancersPage({
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+          <h1 className="font-display text-3xl tracking-tight text-gray-900 dark:text-white sm:text-4xl">
             Find talent
           </h1>
-          <p className="mt-2 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 font-typewriter text-gray-500 dark:text-gray-400">
             {total === 0
               ? 'Browse vetted freelancers across Zimbabwe.'
               : `${total} ${total === 1 ? 'freelancer' : 'freelancers'} ready to work`}
@@ -74,13 +77,16 @@ export default async function FreelancersPage({
         <div>
           {items.length === 0 ? (
             <div className="glass-strong rounded-3xl p-16 text-center shadow-glass">
-              <p className="text-lg font-medium text-gray-900 dark:text-white">
+              <p className="font-display text-lg text-gray-900 dark:text-white">
                 No freelancers match these filters
               </p>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
                 Try widening your search or clearing filters.
               </p>
-              <Link href="/freelancers" className="mt-6 inline-block text-sm font-medium text-brand hover:underline">
+              <Link
+                href="/freelancers"
+                className="mt-6 inline-block font-typewriter text-sm font-medium text-brand hover:underline"
+              >
                 Clear all filters
               </Link>
             </div>

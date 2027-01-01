@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         '/api/',
         '/login',
         '/signup',
+        '/freelancers',
       ],
     },
     sitemap: `${site.url}/sitemap.xml`,

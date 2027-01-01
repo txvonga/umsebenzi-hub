@@ -9,9 +9,14 @@ import { FeatureButton } from '@/components/FeatureButton'
 import { LinkButton } from '@/components/ui/Button'
 import { formatBudget, timeAgo } from '@/lib/format'
 import { site } from '@/lib/site'
+import { getViewer } from '@/lib/access'
 import Link from 'next/link'
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string }
+}): Promise<Metadata> {
   const jobs = await sql`
     SELECT title, description_short FROM jobs WHERE slug = ${params.slug} AND status = 'approved'
   `
@@ -30,9 +35,26 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
+function paymentTypeLabel(t?: string | null) {
+  switch (t) {
+    case 'hourly':
+      return 'per hour'
+    case 'daily':
+      return 'per day'
+    case 'monthly':
+      return 'per month'
+    default:
+      return 'fixed project'
+  }
+}
+
 export default async function JobDetailPage({ params }: { params: { slug: string } }) {
+  const viewer = await getViewer()
+  const isFreelancer = viewer?.role === 'freelancer'
+
   const jobs = await sql`
-    SELECT j.*, p.full_name as client_name, p.whatsapp_number, u.email as client_email, c.name as category_name
+    SELECT j.*, p.full_name as client_name, p.whatsapp_number, u.email as client_email,
+           c.name as category_name
     FROM jobs j
     JOIN profiles p ON j.client_id = p.id
     JOIN "user" u ON p.id = u.id
@@ -44,6 +66,7 @@ export default async function JobDetailPage({ params }: { params: { slug: string
   if (!job) notFound()
 
   const contextUrl = `${site.url}/jobs/${job.slug}`
+  const isOwnJob = viewer?.userId === job.client_id
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -51,7 +74,12 @@ export default async function JobDetailPage({ params }: { params: { slug: string
     title: job.title,
     description: job.description,
     datePosted: new Date(job.created_at).toISOString(),
-    employmentType: job.job_type === 'full_time' ? 'FULL_TIME' : job.job_type === 'part_time' ? 'PART_TIME' : 'CONTRACTOR',
+    employmentType:
+      job.job_type === 'full_time'
+        ? 'FULL_TIME'
+        : job.job_type === 'part_time'
+        ? 'PART_TIME'
+        : 'CONTRACTOR',
     hiringOrganization: {
       '@type': 'Organization',
       name: job.client_name,
@@ -60,7 +88,7 @@ export default async function JobDetailPage({ params }: { params: { slug: string
       '@type': 'Place',
       address: {
         '@type': 'PostalAddress',
-        addressLocality: job.city || 'Harare',
+        addressLocality: job.city || 'Zimbabwe',
         addressCountry: 'ZW',
       },
     },
@@ -71,68 +99,198 @@ export default async function JobDetailPage({ params }: { params: { slug: string
         '@type': 'QuantitativeValue',
         minValue: job.budget_min,
         maxValue: job.budget_max,
-        unitText: job.budget_type === 'hourly' ? 'HOUR' : 'MONTH',
+        unitText:
+          job.budget_type === 'hourly'
+            ? 'HOUR'
+            : job.budget_type === 'daily'
+            ? 'DAY'
+            : job.budget_type === 'monthly'
+            ? 'MONTH'
+            : 'YEAR',
       },
     },
   }
+
+  const hasTermsBlock =
+    job.rate_negotiable ||
+    job.payment_terms ||
+    job.duration ||
+    job.certification_required ||
+    job.proposal_deadline
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="glass-strong rounded-3xl p-8 shadow-glass">
-          
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-2">
-                <Badge tone="neutral" className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300">{job.category_name}</Badge>
-                <span className="text-sm text-gray-500 dark:text-gray-400">Posted {timeAgo(job.created_at)}</span>
+              <div className="mb-2 flex items-center gap-3">
+                <Badge tone="neutral" className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300">
+                  {job.category_name}
+                </Badge>
+                <span className="font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                  Posted {timeAgo(job.created_at)}
+                </span>
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{job.title}</h1>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+              <h1 className="font-display text-3xl text-gray-900 dark:text-white">
+                {job.title}
+              </h1>
+              <div className="mt-3 flex flex-wrap items-center gap-4 font-typewriter text-sm text-gray-600 dark:text-gray-400">
                 <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white">
                   <Icon name="briefcase" size={16} />
                   <Link href={`/clients/${job.client_id}`} className="hover:text-brand hover:underline">
                     {job.client_name}
                   </Link>
                 </span>
-                <span className="flex items-center gap-1.5"><Icon name="globe" size={16} /> {job.work_mode.replace('_', '-')}</span>
-                <span className="flex items-center gap-1.5"><Icon name="map-pin" size={16} /> {job.city || 'Remote / Anywhere'}</span>
+                <span className="flex items-center gap-1.5">
+                  <Icon name="globe" size={16} /> {String(job.work_mode).replace('_', '-')}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Icon name="map-pin" size={16} /> {job.city || 'Remote / Anywhere'}
+                </span>
               </div>
             </div>
-            
+
             <div className="flex flex-col items-end gap-3">
               <FeatureButton type="job" />
               <ReportButton targetType="job" targetId={job.id} />
-              <div className="rounded-2xl bg-gray-50/80 p-4 border border-gray-100/50 dark:bg-white/5 dark:border-white/10 shrink-0">
-                <p className="text-sm text-gray-500 dark:text-gray-400">Budget</p>
-                <p className="text-2xl font-bold text-brand">{formatBudget(job.budget_min, job.budget_max, job.currency, job.budget_type)}</p>
+              <div className="shrink-0 rounded-2xl border border-gray-100/50 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/5">
+                <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                  Budget
+                </p>
+                <p className="font-display text-2xl text-brand">
+                  {formatBudget(job.budget_min, job.budget_max, job.currency, job.budget_type)}
+                </p>
+                <p className="mt-1 font-typewriter text-[11px] uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                  {paymentTypeLabel(job.budget_type)}
+                  {job.rate_negotiable ? ' · negotiable' : ''}
+                </p>
               </div>
             </div>
           </div>
 
           <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Job Description</h2>
-            <p className="whitespace-pre-wrap text-gray-600 dark:text-gray-300">{job.description}</p>
+            <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
+              Job description
+            </h2>
+            <p className="whitespace-pre-wrap font-typewriter text-gray-600 dark:text-gray-300">
+              {job.description}
+            </p>
           </div>
+
+          {hasTermsBlock && (
+            <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
+              <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
+                Payment terms & requirements
+              </h2>
+              <dl className="grid gap-4 sm:grid-cols-2">
+                {job.payment_terms && (
+                  <div className="glass rounded-2xl p-4">
+                    <dt className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                      Payment schedule
+                    </dt>
+                    <dd className="mt-1 whitespace-pre-wrap font-display text-sm text-gray-900 dark:text-white">
+                      {job.payment_terms}
+                    </dd>
+                  </div>
+                )}
+                {job.duration && (
+                  <div className="glass rounded-2xl p-4">
+                    <dt className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                      Duration
+                    </dt>
+                    <dd className="mt-1 font-display text-sm text-gray-900 dark:text-white">
+                      {job.duration}
+                    </dd>
+                  </div>
+                )}
+                {job.certification_required && (
+                  <div className="glass rounded-2xl p-4">
+                    <dt className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                      Certification required
+                    </dt>
+                    <dd className="mt-1 font-display text-sm text-gray-900 dark:text-white">
+                      {job.certification_required}
+                    </dd>
+                  </div>
+                )}
+                {job.proposal_deadline && (
+                  <div className="glass rounded-2xl p-4">
+                    <dt className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                      Proposals close
+                    </dt>
+                    <dd className="mt-1 font-display text-sm text-gray-900 dark:text-white">
+                      {new Date(job.proposal_deadline).toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </dd>
+                  </div>
+                )}
+                {job.rate_negotiable && (
+                  <div className="glass rounded-2xl p-4">
+                    <dt className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+                      Negotiable
+                    </dt>
+                    <dd className="mt-1 font-display text-sm text-gray-900 dark:text-white">
+                      Rate open to discussion
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          )}
 
           <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Required Skills</h2>
+            <h2 className="mb-3 font-display text-xl text-gray-900 dark:text-white">
+              Required skills
+            </h2>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-lg bg-gray-100/80 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">Communication</span>
-              <span className="rounded-lg bg-gray-100/80 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">{job.category_name}</span>
+              <span className="rounded-lg bg-gray-100/80 px-3 py-1 font-typewriter text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">
+                Communication
+              </span>
+              <span className="rounded-lg bg-gray-100/80 px-3 py-1 font-typewriter text-sm font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300">
+                {job.category_name}
+              </span>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between bg-brand/5 p-6 rounded-2xl border border-brand/20">
+          <div className="mt-10 flex flex-col gap-6 rounded-2xl border border-brand/20 bg-brand/5 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-bold text-gray-900 dark:text-white">Interested in this job?</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Contact the client directly.</p>
+              <h3 className="font-display font-bold text-gray-900 dark:text-white">
+                Interested in this job?
+              </h3>
+              <p className="font-typewriter text-sm text-gray-500 dark:text-gray-400">
+                {isFreelancer
+                  ? 'Apply with a short proposal. The client gets an email right away.'
+                  : viewer
+                  ? isOwnJob
+                    ? 'This is your job. Review proposals in your dashboard.'
+                    : 'Contact the client directly or post your own job.'
+                  : 'Log in with a freelancer account to apply.'}
+              </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary">
-                Apply Now
-              </LinkButton>
+              {isFreelancer && (
+                <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary">
+                  Apply now
+                </LinkButton>
+              )}
+              {!viewer && (
+                <LinkButton
+                  href={`/login?next=${encodeURIComponent(`/jobs/${job.slug}/apply`)}`}
+                  variant="secondary"
+                >
+                  Log in to apply
+                </LinkButton>
+              )}
+              {viewer && isOwnJob && (
+                <LinkButton href={`/dashboard/jobs/${job.id}`} variant="secondary">
+                  View proposals
+                </LinkButton>
+              )}
               <ContactOptions
                 targetId={job.client_id}
                 targetName={job.client_name}
@@ -143,7 +301,6 @@ export default async function JobDetailPage({ params }: { params: { slug: string
               />
             </div>
           </div>
-
         </div>
       </div>
     </>
