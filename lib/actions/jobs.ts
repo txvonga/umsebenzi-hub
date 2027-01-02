@@ -41,6 +41,26 @@ export async function createJob(formData: FormData) {
   if (!budget_min || !budget_max) throw new Error('Please enter a valid budget range.')
   if (budget_max < budget_min) throw new Error('Maximum budget must be greater than minimum.')
 
+  // Parse required documents (jsonb array of { label, required })
+  const requiredDocsRaw = (formData.get('required_documents') as string) || ''
+  let required_documents: { label: string; required: boolean }[] = []
+  if (requiredDocsRaw) {
+    try {
+      const parsed = JSON.parse(requiredDocsRaw)
+      if (Array.isArray(parsed)) {
+        required_documents = parsed
+          .filter((x) => x && typeof x.label === 'string' && x.label.trim())
+          .map((x) => ({
+            label: String(x.label).trim().slice(0, 120),
+            required: !!x.required,
+          }))
+          .slice(0, 10)
+      }
+    } catch {
+      required_documents = []
+    }
+  }
+
   const baseSlug = slugify(title)
   const uniqueSlug = `${baseSlug}-${Math.floor(Math.random() * 1000)}`
 
@@ -48,12 +68,14 @@ export async function createJob(formData: FormData) {
     INSERT INTO jobs (
       client_id, title, slug, description, category_id, job_type, work_mode,
       budget_type, budget_min, budget_max, currency, city, status,
-      rate_negotiable, payment_terms, duration, certification_required, proposal_deadline
+      rate_negotiable, payment_terms, duration, certification_required, proposal_deadline,
+      required_documents
     ) VALUES (
       ${session.user.id}, ${title}, ${uniqueSlug}, ${description}, ${category_id},
       ${job_type}::job_type, ${work_mode}::work_mode, ${budget_type}::budget_type,
       ${budget_min}, ${budget_max}, ${currency}::currency_type, ${city}, 'pending',
-      ${rate_negotiable}, ${payment_terms}, ${duration}, ${certification_required}, ${proposal_deadline}
+      ${rate_negotiable}, ${payment_terms}, ${duration}, ${certification_required}, ${proposal_deadline},
+      ${JSON.stringify(required_documents)}::jsonb
     )
   `
 

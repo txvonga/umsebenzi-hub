@@ -49,6 +49,21 @@ function paymentTypeLabel(t?: string | null) {
   }
 }
 
+function parseRequiredDocs(raw: unknown): { label: string; required: boolean }[] {
+  let arr: unknown = raw
+  if (typeof raw === 'string') {
+    try {
+      arr = JSON.parse(raw)
+    } catch {
+      arr = []
+    }
+  }
+  if (!Array.isArray(arr)) return []
+  return arr
+    .filter((x: any) => x && typeof x.label === 'string' && x.label.trim())
+    .map((x: any) => ({ label: x.label, required: !!x.required }))
+}
+
 export default async function JobDetailPage({ params }: { params: { slug: string } }) {
   const viewer = await getViewer()
   const isFreelancer = viewer?.role === 'freelancer'
@@ -68,6 +83,7 @@ export default async function JobDetailPage({ params }: { params: { slug: string
 
   const contextUrl = `${site.url}/jobs/${job.slug}`
   const isOwnJob = viewer?.userId === job.client_id
+  const requiredDocs = parseRequiredDocs(job.required_documents)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -188,6 +204,38 @@ export default async function JobDetailPage({ params }: { params: { slug: string
             </p>
           </div>
 
+          {requiredDocs.length > 0 && (
+            <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
+              <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
+                Documents required to be awarded this gig
+              </h2>
+              <ul className="space-y-2">
+                {requiredDocs.map((d, i) => (
+                  <li
+                    key={i}
+                    className="glass flex items-center justify-between gap-3 rounded-xl p-3"
+                  >
+                    <span className="font-typewriter text-sm text-gray-800 dark:text-gray-200">
+                      {d.label}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-1 font-typewriter text-[11px] font-bold uppercase tracking-[0.08em] ${
+                        d.required
+                          ? 'bg-brand/10 text-brand dark:bg-brand/20'
+                          : 'bg-gray-100 text-gray-500 dark:bg-white/10 dark:text-gray-400'
+                      }`}
+                    >
+                      {d.required ? 'Required' : 'Optional'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 font-typewriter text-xs text-gray-500 dark:text-gray-400">
+                Freelancers attach these from their document library when they apply.
+              </p>
+            </div>
+          )}
+
           {hasTermsBlock && (
             <div className="mt-8 border-t border-gray-200/60 pt-8 dark:border-white/10">
               <h2 className="mb-4 font-display text-xl text-gray-900 dark:text-white">
@@ -283,7 +331,11 @@ export default async function JobDetailPage({ params }: { params: { slug: string
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               {isFreelancer && (
-                <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary" className="w-full sm:w-auto">
+                <LinkButton
+                  href={`/jobs/${job.slug}/apply`}
+                  variant="secondary"
+                  className="w-full sm:w-auto"
+                >
                   Apply now
                 </LinkButton>
               )}
@@ -297,7 +349,11 @@ export default async function JobDetailPage({ params }: { params: { slug: string
                 </LinkButton>
               )}
               {viewer && isOwnJob && (
-                <LinkButton href={`/dashboard/jobs/${job.id}`} variant="secondary" className="w-full sm:w-auto">
+                <LinkButton
+                  href={`/dashboard/jobs/${job.id}`}
+                  variant="secondary"
+                  className="w-full sm:w-auto"
+                >
                   View proposals
                 </LinkButton>
               )}

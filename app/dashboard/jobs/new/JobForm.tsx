@@ -5,10 +5,23 @@ import { useRouter } from 'next/navigation'
 import { createJob } from '@/lib/actions/jobs'
 import { Button } from '@/components/ui/Button'
 import { useToast } from '@/components/ui/Toaster'
+import { Icon } from '@/components/icons'
 
 type BudgetType = 'fixed' | 'hourly' | 'daily' | 'monthly'
+type RequiredDoc = { label: string; required: boolean }
 
-const BUDGET_LABELS: Record<BudgetType, { min: string; max: string; hint: string; placeholderMin: string; placeholderMax: string }> = {
+const DOC_SUGGESTIONS = ['CV / Resume', 'Certificate', 'ID / Licence', 'Portfolio samples']
+
+const BUDGET_LABELS: Record<
+  BudgetType,
+  {
+    min: string
+    max: string
+    hint: string
+    placeholderMin: string
+    placeholderMax: string
+  }
+> = {
   fixed: {
     min: 'Minimum total budget',
     max: 'Maximum total budget',
@@ -43,9 +56,26 @@ export function JobForm({ categories }: { categories: any[] }) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [budgetType, setBudgetType] = useState<BudgetType>('fixed')
+  const [requiredDocs, setRequiredDocs] = useState<RequiredDoc[]>([])
   const { toast } = useToast()
 
   const labels = BUDGET_LABELS[budgetType]
+
+  function addDocRow() {
+    setRequiredDocs((prev) => [...prev, { label: '', required: true }])
+  }
+  function addSuggestion(label: string) {
+    setRequiredDocs((prev) => {
+      if (prev.some((d) => d.label.toLowerCase() === label.toLowerCase())) return prev
+      return [...prev, { label, required: true }]
+    })
+  }
+  function updateDoc(i: number, patch: Partial<RequiredDoc>) {
+    setRequiredDocs((prev) => prev.map((d, idx) => (idx === i ? { ...d, ...patch } : d)))
+  }
+  function removeDoc(i: number) {
+    setRequiredDocs((prev) => prev.filter((_, idx) => idx !== i))
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -56,6 +86,12 @@ export function JobForm({ categories }: { categories: any[] }) {
       toast('Maximum budget must be greater than the minimum.', 'error')
       return
     }
+
+    const cleanedDocs = requiredDocs
+      .map((d) => ({ label: d.label.trim(), required: d.required }))
+      .filter((d) => d.label)
+      .slice(0, 10)
+    formData.set('required_documents', JSON.stringify(cleanedDocs))
 
     setLoading(true)
     try {
@@ -110,9 +146,13 @@ export function JobForm({ categories }: { categories: any[] }) {
             required
             className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
           >
-            <option value="" disabled>Select a category</option>
+            <option value="" disabled>
+              Select a category
+            </option>
             {categories.map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
             ))}
           </select>
         </div>
@@ -291,7 +331,7 @@ export function JobForm({ categories }: { categories: any[] }) {
             className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
           />
           <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            Leave blank if no specific certification is needed.
+            A short note shown on the job. For files you need, use the section below.
           </p>
         </div>
 
@@ -305,6 +345,84 @@ export function JobForm({ categories }: { categories: any[] }) {
             className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
           />
         </div>
+      </div>
+
+      {/* ── Required documents ── */}
+      <div className="border-t border-black/10 pt-6 dark:border-white/10">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="font-display text-lg text-gray-900 dark:text-white">
+              Documents needed to award this gig
+            </h3>
+            <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
+              Freelancers attach these from their document library when they apply. They will see
+              which ones you require. Optional to add any.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={addDocRow}
+            className="shrink-0"
+          >
+            + Add
+          </Button>
+        </div>
+
+        {requiredDocs.length === 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="font-typewriter text-xs text-gray-500 dark:text-gray-400">
+              Quick add:
+            </span>
+            {DOC_SUGGESTIONS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => addSuggestion(s)}
+                className="rounded-md border border-black/10 bg-white/60 px-2.5 py-1 font-typewriter text-xs text-gray-700 transition hover:border-brand/40 hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300"
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {requiredDocs.length > 0 && (
+          <div className="mt-4 space-y-3">
+            {requiredDocs.map((d, i) => (
+              <div
+                key={i}
+                className="glass grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-[1fr_auto_auto]"
+              >
+                <input
+                  type="text"
+                  value={d.label}
+                  onChange={(e) => updateDoc(i, { label: e.target.value })}
+                  placeholder="e.g. Electrician certificate, CV, Class 4 licence"
+                  className="glass-input h-11 rounded-lg px-3 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+                />
+                <label className="inline-flex cursor-pointer items-center gap-2 font-typewriter text-sm text-gray-700 dark:text-gray-300">
+                  <input
+                    type="checkbox"
+                    checked={d.required}
+                    onChange={(e) => updateDoc(i, { required: e.target.checked })}
+                    className="h-4 w-4 accent-brand"
+                  />
+                  Must provide
+                </label>
+                <button
+                  type="button"
+                  onClick={() => removeDoc(i)}
+                  aria-label="Remove document requirement"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-red-500 transition-colors hover:bg-red-50 dark:hover:bg-red-500/10"
+                >
+                  <Icon name="x" size={16} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="flex justify-end border-t border-black/10 pt-6 dark:border-white/10">

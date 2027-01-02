@@ -1,14 +1,25 @@
 import { sql } from '@/lib/db'
 import { notFound } from 'next/navigation'
 import { ApplyForm } from './ApplyForm'
-import { Icon } from '@/components/icons'
 import { requireFreelancerAccount } from '@/lib/access'
 
+function parseJsonArray(raw: unknown): any[] {
+  let arr: unknown = raw
+  if (typeof raw === 'string') {
+    try {
+      arr = JSON.parse(raw)
+    } catch {
+      arr = []
+    }
+  }
+  return Array.isArray(arr) ? arr : []
+}
+
 export default async function ApplyPage({ params }: { params: { slug: string } }) {
-  await requireFreelancerAccount(`/jobs/${params.slug}/apply`)
+  const viewer = await requireFreelancerAccount(`/jobs/${params.slug}/apply`)
 
   const jobs = await sql`
-    SELECT j.id, j.title, p.full_name as client_name
+    SELECT j.id, j.title, j.required_documents, p.full_name as client_name
     FROM jobs j
     JOIN profiles p ON j.client_id = p.id
     WHERE j.slug = ${params.slug} AND j.status = 'approved'
@@ -17,17 +28,37 @@ export default async function ApplyPage({ params }: { params: { slug: string } }
   const job = jobs[0]
   if (!job) notFound()
 
-  return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="glass-strong mb-8 rounded-3xl p-8 shadow-glass">
-        <p className="mb-2 font-typewriter text-sm font-medium text-brand">Applying for</p>
-        <h1 className="font-display text-3xl text-gray-900 dark:text-white">{job.title}</h1>
-        <p className="mt-3 flex items-center gap-2 font-typewriter text-gray-500 dark:text-gray-400">
-          <Icon name="briefcase" size={16} /> {job.client_name}
-        </p>
-      </div>
+  const fProfiles = await sql`SELECT id FROM freelancer_profiles WHERE user_id = ${viewer.userId}`
 
-      <ApplyForm jobId={job.id} />
+  const myDocuments =
+    fProfiles.length > 0
+      ? await sql`
+          SELECT id, title, doc_type, file_url, file_name
+          FROM freelancer_documents
+          WHERE freelancer_id = ${fProfiles[0].id}
+          ORDER BY created_at DESC
+        `
+      : []
+
+  const requiredDocuments = parseJsonArray(job.required_documents)
+    .filter((x: any) => x && typeof x.label === 'string' && x.label.trim())
+    .map((x: any) => ({ label: x.label, required: !!x.required }))
+
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <ApplyForm
+        jobId={job.id}
+        jobTitle={job.title}
+        clientName={job.client_name}
+        requiredDocuments={requiredDocuments}
+        myDocuments={myDocuments.map((d: any) => ({
+          id: d.id,
+          title: d.title,
+          doc_type: d.doc_type,
+          file_url: d.file_url,
+          file_name: d.file_name,
+        }))}
+      />
     </div>
   )
 }

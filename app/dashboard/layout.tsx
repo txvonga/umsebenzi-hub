@@ -38,6 +38,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       : [
           { href: '/dashboard/proposals', label: 'Proposals', icon: 'book-open' as IconName, badge: 0 },
           { href: '/dashboard/portfolio', label: 'Portfolio', icon: 'palette' as IconName, badge: 0 },
+          { href: '/dashboard/documents', label: 'Documents', icon: 'check-badge' as IconName, badge: 0 },
         ]),
     { href: '/dashboard/profile', label: 'Profile settings', icon: 'user-check', badge: 0 },
   ]
@@ -45,14 +46,12 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
-        {/* Sidebar (lg+) / horizontal nav (below lg) */}
         <aside className="w-full shrink-0 lg:w-64">
           <div className="glass-strong rounded-3xl p-2 shadow-glass lg:sticky lg:top-24 lg:p-4">
             <DashboardNav links={links} />
           </div>
         </aside>
 
-        {/* Main content */}
         <main className="min-w-0 flex-1 pb-8 lg:pb-24">{children}</main>
       </div>
     </div>
