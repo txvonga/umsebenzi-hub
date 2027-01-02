@@ -5,6 +5,7 @@
 @layer base {
   :root {
     --brand: #e53e3e;
+    --font-aptos: 'Aptos', 'Aptos Display', 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
   }
 
   html {
@@ -14,8 +15,8 @@
   }
 
   body {
+    font-family: var(--font-aptos);
     font-feature-settings: 'kern' 1, 'liga' 1;
-    /* subtle paper grain + brand wash */
     background-color: #faf8f5;
     background-image:
       radial-gradient(
@@ -52,7 +53,7 @@
   h2,
   h3,
   .heading {
-    font-family: var(--font-typewriter-display), 'Courier New', monospace;
+    font-family: var(--font-aptos);
     letter-spacing: -0.01em;
   }
 
@@ -75,7 +76,7 @@
   }
 
   .label-tag {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 font-typewriter
+    @apply inline-flex items-center gap-1 px-2 py-0.5 font-sans
            text-[11px] uppercase tracking-[0.12em]
            border border-black/20 bg-white/50
            dark:border-white/20 dark:bg-white/5;
@@ -98,16 +99,7 @@
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   LEGACY GLASS OVERRIDES
-   These sit outside @layer so they win via source order against
-   the original `.glass`, `.glass-strong`, `.shadow-glass`, and
-   `.bg-glow-gradient` rules defined elsewhere in the codebase
-   (e.g. in tailwind.config.ts plugins or another stylesheet).
-   They reshape those classes into the typewriter / stamp look
-   without requiring changes to every component.
-   ────────────────────────────────────────────────────────────── */
-
+/* Legacy glass overrides */
 .glass {
   background: rgba(255, 255, 255, 0.55);
   border: 2px solid rgba(0, 0, 0, 0.1);

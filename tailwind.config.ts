@@ -1,5 +1,15 @@
 import type { Config } from 'tailwindcss'
 
+const APTOS_STACK = [
+  'Aptos',
+  'Aptos Display',
+  '"Segoe UI"',
+  'Inter',
+  'system-ui',
+  '-apple-system',
+  'sans-serif',
+]
+
 const config: Config = {
   darkMode: 'class',
   content: [
@@ -28,19 +38,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        typewriter: [
-          'var(--font-typewriter-body)',
-          'Courier New',
-          'Courier',
-          'monospace',
-        ],
-        display: [
-          'var(--font-typewriter-display)',
-          'Courier New',
-          'Courier',
-          'monospace',
-        ],
+        sans: APTOS_STACK,
+        typewriter: APTOS_STACK,
+        display: APTOS_STACK,
       },
       boxShadow: {
         stamp: '4px 4px 0 0 #000',
