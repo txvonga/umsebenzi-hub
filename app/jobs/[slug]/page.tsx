@@ -69,7 +69,7 @@ export default async function JobDetailPage({ params }: { params: { slug: string
   const isFreelancer = viewer?.role === 'freelancer'
 
   const jobs = await sql`
-    SELECT j.*, p.full_name as client_name, p.whatsapp_number, u.email as client_email,
+    SELECT j.*, p.full_name as client_name, u.email as client_email,
            c.name as category_name
     FROM jobs j
     JOIN profiles p ON j.client_id = p.id
@@ -361,7 +361,6 @@ export default async function JobDetailPage({ params }: { params: { slug: string
                 <ContactOptions
                   targetId={job.client_id}
                   targetName={job.client_name}
-                  phone={job.whatsapp_number}
                   email={job.client_email}
                   contextTitle={job.title}
                   contextUrl={contextUrl}

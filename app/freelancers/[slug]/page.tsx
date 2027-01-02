@@ -50,7 +50,7 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
 
   const freelancers = await sql`
     SELECT f.*, p.id as user_id, p.full_name, COALESCE(f.city, p.city) AS city,
-           p.avatar_url, p.whatsapp_number, u.email, c.name as category_name,
+           p.avatar_url, u.email, c.name as category_name,
            COALESCE(AVG(r.rating), 0)::float as rating, COUNT(r.id)::int as reviews_count
     FROM freelancer_profiles f
     JOIN profiles p ON f.user_id = p.id
@@ -212,7 +212,6 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
               <ContactOptions
                 targetId={freelancer.user_id}
                 targetName={freelancer.full_name}
-                phone={freelancer.whatsapp_number}
                 email={freelancer.email}
                 contextTitle={freelancer.headline}
                 contextUrl={contextUrl}

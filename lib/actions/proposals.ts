@@ -6,6 +6,7 @@ import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { sendEmail } from '@/lib/email'
 import { newProposalEmail, proposalStatusEmail } from '@/lib/email-templates'
+import { createNotification } from '@/lib/actions/notifications'
 import { site } from '@/lib/site'
 
 export async function submitProposal(formData: FormData) {
@@ -21,7 +22,6 @@ export async function submitProposal(formData: FormData) {
     throw new Error('Cover letter must be at least 50 characters.')
   }
 
-  // Parse attached documents snapshot (jsonb array)
   const attachedRaw = (formData.get('attached_documents') as string) || ''
   let attached_documents: any[] = []
   if (attachedRaw) {
@@ -53,13 +53,10 @@ export async function submitProposal(formData: FormData) {
       )
     `
   } catch (error: any) {
-    if (error.code === '23505') {
-      throw new Error('You have already applied to this job.')
-    }
+    if (error.code === '23505') throw new Error('You have already applied to this job.')
     throw new Error('Failed to submit proposal.')
   }
 
-  // Email the client about the new proposal (best-effort)
   try {
     const rows = await sql`
       SELECT
@@ -102,9 +99,6 @@ export async function updateProposalStatus(
   const session = await auth.api.getSession({ headers: headers() })
   if (!session) throw new Error('Unauthorized')
 
-  // Verify the user owns the job this proposal belongs to
-  // (also select job_id and title; the original query only selected p.id,
-  //  which made the revalidatePath below reference undefined)
   const proposals = await sql`
     SELECT p.id, p.job_id, p.freelancer_id, j.title AS job_title
     FROM proposals p
@@ -116,10 +110,34 @@ export async function updateProposalStatus(
 
   await sql`UPDATE proposals SET status = ${status}::proposal_status WHERE id = ${proposalId}`
 
+  const proposal = proposals[0]
+
+  // In-app notification (best-effort)
+  try {
+    const titles: Record<typeof status, string> = {
+      accepted: 'Your proposal was approved',
+      shortlisted: 'You were shortlisted',
+      declined: 'Proposal declined',
+    }
+    const bodies: Record<typeof status, string> = {
+      accepted: `The client approved your proposal for "${proposal.job_title}". Open the job to get in touch.`,
+      shortlisted: `The client shortlisted your proposal for "${proposal.job_title}".`,
+      declined: `The client declined your proposal for "${proposal.job_title}".`,
+    }
+    await createNotification({
+      userId: proposal.freelancer_id,
+      type: `proposal_${status}`,
+      title: titles[status],
+      body: bodies[status],
+      link: '/dashboard/proposals',
+    })
+  } catch (err) {
+    console.error('[updateProposalStatus] notification failed:', err)
+  }
+
   // Email the freelancer on shortlist / acceptance (best-effort)
   if (status === 'shortlisted' || status === 'accepted') {
     try {
-      const proposal = proposals[0]
       const rows = await sql`
         SELECT
           u.email AS freelancer_email,
@@ -151,5 +169,5 @@ export async function updateProposalStatus(
   }
 
   revalidatePath('/dashboard/jobs')
-  revalidatePath(`/dashboard/jobs/${proposals[0].job_id}`)
+  revalidatePath(`/dashboard/jobs/${proposal.job_id}`)
 }

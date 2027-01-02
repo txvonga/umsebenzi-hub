@@ -30,8 +30,6 @@ export async function updateFreelancerProfile(formData: FormData) {
   const projectFromRaw = formData.get('project_from') as string
   const currency = formData.get('currency') as string
   const availability = formData.get('availability') as string
-  const whatsapp_raw = formData.get('whatsapp_number') as string
-  const skills_raw = formData.get('skills') as string
   const avatar_url = formData.get('avatar_url') as string
   const experience_level = formData.get('experience_level') as string
   const languages = formData.get('languages') as string
@@ -46,13 +44,22 @@ export async function updateFreelancerProfile(formData: FormData) {
     throw new Error('Add at least one rate: hourly, monthly, or project-from.')
   }
 
-  const whatsapp_number = whatsapp_raw ? normaliseZimPhone(whatsapp_raw) : null
-
-  await sql`
-    UPDATE profiles
-    SET whatsapp_number = ${whatsapp_number}, avatar_url = ${avatar_url || null}
-    WHERE id = ${session.user.id}
-  `
+  // WhatsApp removed from the UI. Preserve existing number if field not sent.
+  if (formData.has('whatsapp_number')) {
+    const whatsapp_raw = (formData.get('whatsapp_number') as string) || ''
+    const whatsapp_number = whatsapp_raw ? normaliseZimPhone(whatsapp_raw) : null
+    await sql`
+      UPDATE profiles
+      SET whatsapp_number = ${whatsapp_number}, avatar_url = ${avatar_url || null}
+      WHERE id = ${session.user.id}
+    `
+  } else {
+    await sql`
+      UPDATE profiles
+      SET avatar_url = ${avatar_url || null}
+      WHERE id = ${session.user.id}
+    `
+  }
 
   let freelancerProfileId: string
   const existingProfile = await sql`SELECT id FROM freelancer_profiles WHERE user_id = ${session.user.id}`
@@ -96,6 +103,7 @@ export async function updateFreelancerProfile(formData: FormData) {
     freelancerProfileId = newProfile[0].id
   }
 
+  const skills_raw = (formData.get('skills') as string) || ''
   if (skills_raw) {
     await sql`DELETE FROM freelancer_skills WHERE freelancer_id = ${freelancerProfileId}`
     const skillNames = skills_raw.split(',').map((s) => s.trim()).filter(Boolean)

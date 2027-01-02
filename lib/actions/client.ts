@@ -17,22 +17,31 @@ export async function updateClientProfile(formData: FormData) {
   }
 
   const full_name = ((formData.get('full_name') as string) || '').trim()
-  const whatsapp_raw = (formData.get('whatsapp_number') as string) || ''
   const avatar_url = ((formData.get('avatar_url') as string) || '').trim() || null
   const city = ((formData.get('city') as string) || '').trim() || null
 
   if (!full_name) throw new Error('Full name is required.')
 
-  const whatsapp_number = whatsapp_raw ? normaliseZimPhone(whatsapp_raw) : null
-
-  await sql`
-    UPDATE profiles
-    SET full_name = ${full_name},
-        whatsapp_number = ${whatsapp_number},
-        avatar_url = ${avatar_url},
-        city = ${city}
-    WHERE id = ${session.user.id}
-  `
+  if (formData.has('whatsapp_number')) {
+    const whatsapp_raw = (formData.get('whatsapp_number') as string) || ''
+    const whatsapp_number = whatsapp_raw ? normaliseZimPhone(whatsapp_raw) : null
+    await sql`
+      UPDATE profiles
+      SET full_name = ${full_name},
+          whatsapp_number = ${whatsapp_number},
+          avatar_url = ${avatar_url},
+          city = ${city}
+      WHERE id = ${session.user.id}
+    `
+  } else {
+    await sql`
+      UPDATE profiles
+      SET full_name = ${full_name},
+          avatar_url = ${avatar_url},
+          city = ${city}
+      WHERE id = ${session.user.id}
+    `
+  }
 
   revalidatePath('/dashboard')
   revalidatePath('/dashboard/profile')

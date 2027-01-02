@@ -17,7 +17,15 @@ const FAQS = [
   },
   {
     q: 'How do I contact a freelancer or client?',
-    a: 'Use the in-app messaging system on the platform, or click the WhatsApp button on a job or profile page to open a pre-filled message on your phone.',
+    a: 'Use the in-app messaging on Umsebenzi Hub. Every conversation stays in the platform, so you can keep track of documents, terms, and messages in one place.',
+  },
+  {
+    q: 'How do I apply for a job?',
+    a: 'Open the job, click Apply now, write a short cover letter, attach any documents the client has asked for (your CV, certificates, licences) from your document library, and submit. Proposals are stored in your dashboard so you can track statuses.',
+  },
+  {
+    q: 'How do I approve or decline a proposal?',
+    a: 'Open the job from your dashboard. Each proposal has an Approve button and a Decline button. Approving notifies the freelancer by email and in-app. Ignoring a proposal means doing nothing — it stays pending until you decide.',
   },
   {
     q: 'How long does it take for my job or profile to go live?',

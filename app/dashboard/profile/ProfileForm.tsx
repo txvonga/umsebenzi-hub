@@ -10,13 +10,11 @@ import { useToast } from '@/components/ui/Toaster'
 export function ProfileForm({
   profile,
   categories,
-  whatsapp_number,
   existingSkills,
   avatar_url,
 }: {
   profile: any
   categories: any[]
-  whatsapp_number: string
   existingSkills: string[]
   avatar_url: string | null
 }) {
@@ -44,7 +42,7 @@ export function ProfileForm({
     setLoading(true)
     try {
       await updateFreelancerProfile(formData)
-      toast('Profile saved! It will be reviewed by an admin shortly.', 'success')
+      toast('Profile saved. It will be reviewed by an admin shortly.', 'success')
       router.refresh()
     } catch (err: any) {
       toast(err.message || 'Something went wrong', 'error')
@@ -58,27 +56,27 @@ export function ProfileForm({
       onSubmit={handleSubmit}
       className="glass-strong space-y-8 rounded-3xl p-6 shadow-glass sm:p-8"
     >
-      {/* ── Photo ── */}
+      {/* Photo */}
       <div>
         <label className="mb-2 block font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-          Profile Photo
+          Profile photo
         </label>
         <ImageUpload initialImage={newAvatarUrl} onUpload={setNewAvatarUrl} />
       </div>
 
-      {/* ── Basic info ── */}
+      {/* Basic info */}
       <div className="space-y-5 border-t border-black/10 pt-6 dark:border-white/10">
         <div>
           <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            Professional Headline
+            Professional headline
           </label>
           <input
             name="headline"
             type="text"
             required
             defaultValue={profile?.headline || ''}
-            placeholder="e.g. Certified electrician available for projects & consulting"
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            placeholder="e.g. Certified electrician available for projects and consulting"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           />
         </div>
 
@@ -92,7 +90,7 @@ export function ProfileForm({
             required
             defaultValue={profile?.bio || ''}
             placeholder="Tell clients about your experience, projects you have delivered, and how you can help them..."
-            className="glass-input mt-2 w-full rounded-xl p-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 w-full rounded-xl p-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           />
         </div>
 
@@ -104,8 +102,8 @@ export function ProfileForm({
             name="offerings"
             rows={3}
             defaultValue={profile?.offerings || ''}
-            placeholder="e.g. Project delivery, consulting, remote assistance, or in-person work. Mention what you specialise in."
-            className="glass-input mt-2 w-full rounded-xl p-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            placeholder="e.g. Project delivery, consulting, remote assistance, or in-person work."
+            className="glass-input mt-2 w-full rounded-xl p-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           />
           <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
             Describe the kind of work you take on: projects, expertise, consulting, or remote help.
@@ -113,43 +111,24 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Contact + location ── */}
-      <div className="grid grid-cols-1 gap-5 border-t border-black/10 pt-6 sm:grid-cols-2 dark:border-white/10">
-        <div>
-          <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            WhatsApp Number
-          </label>
-          <input
-            name="whatsapp_number"
-            type="tel"
-            required
-            defaultValue={whatsapp_number}
-            placeholder="e.g. 0771234567"
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-          />
-          <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            We will convert this to +263 format automatically.
-          </p>
-        </div>
-
-        <div>
-          <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            City
-          </label>
-          <input
-            name="city"
-            type="text"
-            defaultValue={profile?.city || ''}
-            placeholder="e.g. Harare, Bulawayo, Mutare"
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-          />
-          <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            Optional. Helps clients find talent nearby when meeting in person.
-          </p>
-        </div>
+      {/* Location */}
+      <div className="border-t border-black/10 pt-6 dark:border-white/10">
+        <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
+          City
+        </label>
+        <input
+          name="city"
+          type="text"
+          defaultValue={profile?.city || ''}
+          placeholder="e.g. Harare, Bulawayo, Mutare"
+          className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
+        />
+        <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
+          Optional. Helps clients find talent nearby when meeting in person.
+        </p>
       </div>
 
-      {/* ── Skills + category ── */}
+      {/* Skills + category */}
       <div className="grid grid-cols-1 gap-5 border-t border-black/10 pt-6 sm:grid-cols-2 dark:border-white/10">
         <div>
           <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -160,7 +139,7 @@ export function ProfileForm({
             type="text"
             defaultValue={existingSkills.join(', ')}
             placeholder="e.g. React, Next.js, Tailwind, Electrical Wiring"
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           />
         </div>
 
@@ -172,7 +151,7 @@ export function ProfileForm({
             name="category_id"
             required
             defaultValue={profile?.category_id || ''}
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           >
             <option value="" disabled>
               Select a category
@@ -186,7 +165,7 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Availability + work mode + experience ── */}
+      {/* Availability + work mode + experience */}
       <div className="grid grid-cols-1 gap-5 border-t border-black/10 pt-6 sm:grid-cols-3 dark:border-white/10">
         <div>
           <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -196,7 +175,7 @@ export function ProfileForm({
             name="availability"
             required
             defaultValue={profile?.availability || 'available'}
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           >
             <option value="available">Available for work</option>
             <option value="busy">Busy (but open to offers)</option>
@@ -206,12 +185,12 @@ export function ProfileForm({
 
         <div>
           <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            Work Mode
+            Work mode
           </label>
           <select
             value={workMode}
             onChange={(e) => setWorkMode(e.target.value)}
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           >
             <option value="remote">Remote</option>
             <option value="hybrid">Hybrid (remote + in-person)</option>
@@ -228,13 +207,13 @@ export function ProfileForm({
 
         <div>
           <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            Experience Level
+            Experience level
           </label>
           <select
             name="experience_level"
             required
             defaultValue={profile?.experience_level || 'intermediate'}
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           >
             <option value="entry">Entry Level</option>
             <option value="intermediate">Intermediate</option>
@@ -243,7 +222,7 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Rates ── */}
+      {/* Rates */}
       <div className="border-t border-black/10 pt-6 dark:border-white/10">
         <h3 className="font-display text-lg text-gray-900 dark:text-white">Your rates</h3>
         <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
@@ -254,7 +233,7 @@ export function ProfileForm({
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
           <div>
             <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-              Hourly Rate
+              Hourly rate
             </label>
             <input
               name="hourly_rate"
@@ -263,13 +242,13 @@ export function ProfileForm({
               step="0.01"
               defaultValue={profile?.hourly_rate ?? ''}
               placeholder="25"
-              className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+              className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
             />
           </div>
 
           <div>
             <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-              Monthly Rate
+              Monthly rate
             </label>
             <input
               name="monthly_rate"
@@ -278,7 +257,7 @@ export function ProfileForm({
               step="0.01"
               defaultValue={profile?.monthly_rate ?? ''}
               placeholder="e.g. 800"
-              className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+              className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
             />
           </div>
 
@@ -293,7 +272,7 @@ export function ProfileForm({
               step="0.01"
               defaultValue={profile?.project_from ?? ''}
               placeholder="e.g. 150"
-              className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+              className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
             />
           </div>
         </div>
@@ -306,7 +285,7 @@ export function ProfileForm({
             name="currency"
             required
             defaultValue={profile?.currency || 'USD'}
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
           >
             <option value="USD">USD ($)</option>
             <option value="ZiG">ZiG</option>
@@ -314,7 +293,7 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Certifications & documents ── */}
+      {/* Certifications and documents */}
       <div className="border-t border-black/10 pt-6 dark:border-white/10">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -338,10 +317,10 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Languages ── */}
+      {/* Languages */}
       <div className="border-t border-black/10 pt-6 dark:border-white/10">
         <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-          Languages Spoken
+          Languages spoken
         </label>
         <input
           name="languages"
@@ -349,13 +328,13 @@ export function ProfileForm({
           required
           defaultValue={profile?.languages || 'English'}
           placeholder="e.g. English, Shona, Ndebele"
-          className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+          className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
         />
       </div>
 
       <div className="flex justify-end border-t border-black/10 pt-6 dark:border-white/10">
         <Button type="submit" disabled={loading} size="lg">
-          {loading ? 'Saving...' : 'Save Profile'}
+          {loading ? 'Saving...' : 'Save profile'}
         </Button>
       </div>
     </form>

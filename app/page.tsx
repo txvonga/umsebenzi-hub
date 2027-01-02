@@ -41,11 +41,10 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ───────────────── HERO ───────────────── */}
+      {/* HERO */}
       <section className="relative overflow-hidden border-b-2 border-black/10 bg-glow-gradient transition-colors duration-300 dark:border-white/10">
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pt-24">
           <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:gap-12">
-            {/* Left: copy */}
             <div className="text-center md:text-left">
               <FadeIn>
                 <Badge className="mx-auto border-2 border-black/20 bg-white/70 font-typewriter text-[11px] uppercase tracking-[0.12em] text-black/80 shadow-[3px_3px_0_0_rgba(0,0,0,0.1)] backdrop-blur-xl dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.1)] md:mx-0">
@@ -64,25 +63,20 @@ export default async function HomePage() {
               <FadeIn delay={0.12}>
                 <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg md:mx-0">
                   Browse open jobs for free, or hire a certified freelancer for your project,
-                  consulting or remote assistance. Post work with clear payment terms, connect by
-                  WhatsApp or in-app chat, and meet in person when you need to. No fees to get
-                  hired.
+                  consulting or remote assistance. Post work with clear payment terms, chat in-app,
+                  and meet in person when you need to. No fees to get hired.
                 </p>
               </FadeIn>
             </div>
 
-            {/* Right: real photo */}
             <FadeIn delay={0.14} className="mx-auto w-full max-w-sm sm:max-w-md md:max-w-none">
               <HeroRemoteWorkPhoto priority />
             </FadeIn>
           </div>
 
-          {/* Search bar below hero */}
           <FadeIn delay={0.22} className="mx-auto mt-10 max-w-4xl sm:mt-12">
             <Suspense
-              fallback={
-                <div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />
-              }
+              fallback={<div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />}
             >
               <SearchBar categories={searchCategories} basePath={searchBase} />
             </Suspense>
@@ -103,20 +97,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────── REMOTE WORK VISUAL SHOWCASE ───────────────── */}
-      <section
-        aria-labelledby="remote-heading"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
-      >
+      {/* SHOWCASE */}
+      <section aria-labelledby="remote-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
               Projects, consulting and remote assistance
             </span>
-            <h2
-              id="remote-heading"
-              className="mt-4 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-            >
+            <h2 id="remote-heading" className="mt-4 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">
               Work from anywhere in Zimbabwe
             </h2>
             <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
@@ -136,8 +124,8 @@ export default async function HomePage() {
             },
             {
               photo: <WhatsAppChatPhoto className="mb-4" />,
-              title: 'Remote assistance and direct chat',
-              desc: 'Need help remotely? Message in-app or on WhatsApp and get assisted by skilled people wherever you are, with no middleman.',
+              title: 'In-app chat, straight to the point',
+              desc: 'Message inside Umsebenzi Hub and keep every conversation in one place. Share documents, agree on terms, and pick up where you left off.',
             },
             {
               photo: <MeetInPersonPhoto className="mb-4" />,
@@ -149,12 +137,8 @@ export default async function HomePage() {
               <HoverCard className="h-full">
                 <div className="glass-strong flex h-full flex-col rounded-2xl p-6 shadow-glass">
                   {item.photo}
-                  <h3 className="mt-4 font-display text-lg text-gray-900 dark:text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                    {item.desc}
-                  </p>
+                  <h3 className="mt-4 font-display text-lg text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">{item.desc}</p>
                 </div>
               </HoverCard>
             </FadeIn>
@@ -162,24 +146,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────── CATEGORIES (clients only) ───────────────── */}
+      {/* CATEGORIES (clients only) */}
       {isClient && (
-        <section
-          aria-labelledby="categories-heading"
-          className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
-        >
+        <section aria-labelledby="categories-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <FadeIn>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2
-                  id="categories-heading"
-                  className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-                >
-                  Browse by category
-                </h2>
-                <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                  Find the right skill for the job in one tap.
-                </p>
+                <h2 id="categories-heading" className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">Browse by category</h2>
+                <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">Find the right skill for the job in one tap.</p>
               </div>
               <LinkButton href="/freelancers" variant="ghost" size="sm" className="self-start text-brand sm:self-auto">
                 View all <Icon name="arrow-right" size={16} />
@@ -201,26 +175,16 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ───────────────── FEATURED FREELANCERS (clients only) ───────────────── */}
-      <section
-        aria-labelledby="featured-heading"
-        className="border-y-2 border-black/10 bg-gray-50/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.01]"
-      >
+      {/* FEATURED FREELANCERS (clients only) */}
+      <section aria-labelledby="featured-heading" className="border-y-2 border-black/10 bg-gray-50/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.01]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           {isClient ? (
             <>
               <FadeIn>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <h2
-                      id="featured-heading"
-                      className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-                    >
-                      Featured freelancers
-                    </h2>
-                    <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                      Verified, ready-to-work talent from across Zimbabwe.
-                    </p>
+                    <h2 id="featured-heading" className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">Featured freelancers</h2>
+                    <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">Verified, ready-to-work talent from across Zimbabwe.</p>
                   </div>
                   <LinkButton href="/freelancers" variant="ghost" size="sm" className="self-start text-brand sm:self-auto">
                     See all talent <Icon name="arrow-right" size={16} />
@@ -231,9 +195,7 @@ export default async function HomePage() {
               {featuredFreelancers.length === 0 ? (
                 <FadeIn>
                   <div className="glass-strong mt-8 rounded-2xl p-8 text-center sm:p-12">
-                    <p className="font-typewriter text-gray-500 dark:text-gray-400">
-                      No freelancers available yet. Check back soon.
-                    </p>
+                    <p className="font-typewriter text-gray-500 dark:text-gray-400">No freelancers available yet. Check back soon.</p>
                   </div>
                 </FadeIn>
               ) : (
@@ -254,10 +216,7 @@ export default async function HomePage() {
                 <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
                   For employers and clients
                 </span>
-                <h2
-                  id="featured-heading"
-                  className="mt-4 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-                >
+                <h2 id="featured-heading" className="mt-4 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">
                   Looking to hire? Browse verified talent
                 </h2>
                 <p className="mx-auto mt-3 max-w-lg font-typewriter text-sm text-gray-600 dark:text-gray-400">
@@ -269,9 +228,7 @@ export default async function HomePage() {
                   <LinkButton href="/signup?role=client" variant="primary" size="lg" className="w-full sm:w-auto">
                     Sign up as a client <Icon name="arrow-right" size={16} />
                   </LinkButton>
-                  <LinkButton href="/login" variant="ghost" size="lg" className="w-full sm:w-auto">
-                    Log in
-                  </LinkButton>
+                  <LinkButton href="/login" variant="ghost" size="lg" className="w-full sm:w-auto">Log in</LinkButton>
                 </div>
               </div>
             </FadeIn>
@@ -279,23 +236,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────── LATEST JOBS (public) ───────────────── */}
-      <section
-        aria-labelledby="jobs-heading"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
-      >
+      {/* LATEST JOBS (public) */}
+      <section aria-labelledby="jobs-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <FadeIn>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2
-                id="jobs-heading"
-                className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-              >
-                Latest jobs
-              </h2>
-              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                Fresh opportunities from clients across the country, open to everyone.
-              </p>
+              <h2 id="jobs-heading" className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">Latest jobs</h2>
+              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">Fresh opportunities from clients across the country, open to everyone.</p>
             </div>
             <LinkButton href="/jobs" variant="ghost" size="sm" className="self-start text-brand sm:self-auto">
               See all jobs <Icon name="arrow-right" size={16} />
@@ -306,9 +253,7 @@ export default async function HomePage() {
         {latestJobs.length === 0 ? (
           <FadeIn>
             <div className="glass-strong mt-8 rounded-2xl p-8 text-center sm:p-12">
-              <p className="font-typewriter text-gray-500 dark:text-gray-400">
-                No jobs available yet. Check back soon.
-              </p>
+              <p className="font-typewriter text-gray-500 dark:text-gray-400">No jobs available yet. Check back soon.</p>
             </div>
           </FadeIn>
         ) : (
@@ -324,23 +269,13 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* ───────────────── HOW IT WORKS ───────────────── */}
-      <section
-        aria-labelledby="how-heading"
-        className="border-y-2 border-black/10 bg-gray-100/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.015]"
-      >
+      {/* HOW IT WORKS */}
+      <section aria-labelledby="how-heading" className="border-y-2 border-black/10 bg-gray-100/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.015]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <FadeIn>
             <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="how-heading"
-                className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-              >
-                How Umsebenzi Hub works
-              </h2>
-              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                Simple for both sides. Remote or in person. No fuss, no fees to get hired.
-              </p>
+              <h2 id="how-heading" className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">How Umsebenzi Hub works</h2>
+              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">Simple for both sides. Remote or in person. No fuss, no fees to get hired.</p>
             </div>
           </FadeIn>
 
@@ -350,36 +285,18 @@ export default async function HomePage() {
                 title: 'For freelancers',
                 photo: <FreelancerWorkflowPhoto className="mb-6" />,
                 items: [
-                  [
-                    'Create your profile',
-                    'Add your skills, certifications, portfolio and rate in USD or ZiG.',
-                  ],
-                  [
-                    'Get verified and approved',
-                    'Our team reviews your profile, certifications and portfolio before anything goes live.',
-                  ],
-                  [
-                    'Get hired remotely or in person',
-                    'Clients contact you directly. Assist remotely, consult, or arrange to meet and work on their project.',
-                  ],
+                  ['Create your profile', 'Add your skills, portfolio, certifications and rate in USD or ZiG.'],
+                  ['Get verified and approved', 'Our team reviews your profile and documents before anything goes live.'],
+                  ['Get hired remotely or in person', 'Clients contact you directly in-app. Assist remotely, consult, or arrange to meet and work on their project.'],
                 ],
               },
               {
                 title: 'For clients',
                 photo: <ClientWorkflowPhoto className="mb-6" />,
                 items: [
-                  [
-                    'Post a project or search talent',
-                    'Tell us what you need: a project, expertise, consulting or remote assistance, fixed or hourly, in USD or ZiG.',
-                  ],
-                  [
-                    'Review proposals or profiles',
-                    'Shortlist certified freelancers, invite, and message directly in-app or on WhatsApp.',
-                  ],
-                  [
-                    'Get the work done',
-                    'Work remotely or arrange to meet in person. Deliverables in hand. No middleman, no surprises.',
-                  ],
+                  ['Post a project or search talent', 'Tell us what you need: a project, expertise, consulting or remote assistance, fixed or hourly, in USD or ZiG.'],
+                  ['Review proposals or profiles', 'Shortlist certified freelancers, invite, and message directly in-app.'],
+                  ['Get the work done', 'Work remotely or arrange to meet in person. Deliverables in hand. No middleman, no surprises.'],
                 ],
               },
             ].map(({ title, photo, items }, idx) => (
@@ -387,9 +304,7 @@ export default async function HomePage() {
                 <HoverCard className="h-full">
                   <div className="glass-strong h-full rounded-2xl p-6 shadow-glass sm:p-8">
                     {photo}
-                    <h3 className="font-display text-lg text-gray-900 dark:text-white">
-                      {title}
-                    </h3>
+                    <h3 className="font-display text-lg text-gray-900 dark:text-white">{title}</h3>
                     <ol className="mt-6 space-y-6">
                       {items.map(([t, d], i) => (
                         <li key={t} className="flex gap-4">
@@ -397,12 +312,8 @@ export default async function HomePage() {
                             {i + 1}
                           </span>
                           <div>
-                            <p className="font-display font-medium text-gray-900 dark:text-white">
-                              {t}
-                            </p>
-                            <p className="mt-1 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-                              {d}
-                            </p>
+                            <p className="font-display font-medium text-gray-900 dark:text-white">{t}</p>
+                            <p className="mt-1 font-typewriter text-sm text-gray-500 dark:text-gray-400">{d}</p>
                           </div>
                         </li>
                       ))}
@@ -415,28 +326,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────── TRUST / SAFETY ───────────────── */}
-      <section
-        aria-labelledby="trust-heading"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
-      >
+      {/* TRUST */}
+      <section aria-labelledby="trust-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <FadeIn>
           <div className="glass-strong relative overflow-hidden rounded-3xl border-2 border-brand/30 p-6 shadow-glass sm:p-12">
-            <div
-              aria-hidden
-              className="absolute -mr-32 -mt-32 right-0 top-0 h-72 w-72 rounded-full bg-brand/10 blur-3xl transition-colors duration-300 dark:bg-brand/20"
-            />
-
+            <div aria-hidden className="absolute -mr-32 -mt-32 right-0 top-0 h-72 w-72 rounded-full bg-brand/10 blur-3xl transition-colors duration-300 dark:bg-brand/20" />
             <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_3px_0_#9B2C2C,0_8px_16px_-6px_rgba(229,62,62,0.45)]">
                 <Icon name="shield" size={28} />
               </span>
-              <h2
-                id="trust-heading"
-                className="mt-6 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl"
-              >
-                Never pay a fee to get a job
-              </h2>
+              <h2 id="trust-heading" className="mt-6 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">Never pay a fee to get a job</h2>
               <p className="mt-3 font-typewriter text-base text-gray-600 dark:text-gray-400">
                 And never accept payment you cannot confirm. Beware of fake cheques, training or
                 registration fees, and any request for crypto or gift cards. All work is agreed
@@ -446,33 +345,17 @@ export default async function HomePage() {
 
             <div className="relative mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
               {[
-                [
-                  'check-badge',
-                  'Verified profiles',
-                  'Our team manually checks IDs, certifications and portfolio links before a Verified badge is shown.',
-                ],
-                [
-                  'alert',
-                  'Report a scam',
-                  'Any job or profile can be reported in one tap. Our safety team reviews every report.',
-                ],
-                [
-                  'lock',
-                  'WhatsApp-first and in-app chat',
-                  'No payments or card details are ever collected by us. All work is agreed directly between client and freelancer.',
-                ],
+                ['check-badge', 'Verified profiles', 'Our team manually checks IDs, certifications and portfolio links before a Verified badge is shown.'],
+                ['alert', 'Report a scam', 'Any job or profile can be reported in one tap. Our safety team reviews every report.'],
+                ['lock', 'In-app chat', 'No payments or card details are ever collected by us. All work is agreed directly between client and freelancer.'],
               ].map(([icon, title, desc], i) => (
                 <FadeIn key={title} delay={i * 0.06} className="h-full">
                   <div className="glass relative h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_10px_30px_-10px_rgba(229,62,62,0.25)] sm:p-6">
                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border-2 border-black/10 bg-white text-gray-700 dark:border-white/10 dark:bg-[#1A1A1A] dark:text-gray-300">
                       <Icon name={icon as any} size={22} strokeWidth={1.5} />
                     </span>
-                    <h3 className="mt-5 font-display text-base text-gray-900 dark:text-white">
-                      {title}
-                    </h3>
-                    <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                      {desc}
-                    </p>
+                    <h3 className="mt-5 font-display text-base text-gray-900 dark:text-white">{title}</h3>
+                    <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">{desc}</p>
                   </div>
                 </FadeIn>
               ))}
@@ -481,25 +364,18 @@ export default async function HomePage() {
         </FadeIn>
       </section>
 
-      {/* ───────────────── FINAL CTA ───────────────── */}
+      {/* FINAL CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">
           <FadeIn delay={0.05} className="h-full">
             <HoverCard className="h-full">
               <div className="relative h-full overflow-hidden rounded-3xl border-2 border-[#9B2C2C]/70 bg-brand p-6 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_0_#9B2C2C,0_20px_40px_-20px_rgba(229,62,62,0.5)] sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
-                  Ready to offer your skills?
-                </h3>
+                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">Ready to offer your skills?</h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-white/90">
-                  Create your freelancer profile in minutes: projects, consulting or remote
-                  assistance. It&apos;s free to get hired.
+                  Create your freelancer profile in minutes: projects, consulting or remote assistance. It&apos;s free to get hired.
                 </p>
-                <LinkButton
-                  href="/signup?role=freelancer"
-                  variant="dark"
-                  className="relative z-10 mt-8 w-full sm:w-auto"
-                >
+                <LinkButton href="/signup?role=freelancer" variant="dark" className="relative z-10 mt-8 w-full sm:w-auto">
                   Create your profile <Icon name="arrow-right" size={16} />
                 </LinkButton>
               </div>
@@ -510,18 +386,11 @@ export default async function HomePage() {
             <HoverCard className="h-full">
               <div className="glass-strong relative h-full overflow-hidden rounded-3xl border-2 border-black/10 p-6 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/5 blur-2xl dark:bg-brand/10" />
-                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
-                  Need to hire or get remote assistance?
-                </h3>
+                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">Need to hire or get remote assistance?</h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-gray-600 dark:text-gray-400">
-                  Post a project, find a certified professional, or arrange remote assistance, and
-                  meet in person if needed.
+                  Post a project, find a certified professional, or arrange remote assistance, and meet in person if needed.
                 </p>
-                <LinkButton
-                  href="/signup?role=client"
-                  variant="primary"
-                  className="relative z-10 mt-8 w-full sm:w-auto"
-                >
+                <LinkButton href="/signup?role=client" variant="primary" className="relative z-10 mt-8 w-full sm:w-auto">
                   Post a job <Icon name="arrow-right" size={16} />
                 </LinkButton>
               </div>

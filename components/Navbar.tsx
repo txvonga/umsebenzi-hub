@@ -20,6 +20,7 @@ export function Navbar() {
   const { data: session, isPending } = useSession()
   const [isAdmin, setIsAdmin] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
+  const [notifCount, setNotifCount] = useState(0)
 
   const role = (session?.user as { role?: string } | undefined)?.role
   const isClient = role === 'client' || role === 'admin' || isAdmin
@@ -28,26 +29,29 @@ export function Navbar() {
 
   useEffect(() => {
     if (session?.user?.id) {
-      // Check admin status
       fetch('/api/check-admin')
         .then((res) => res.json())
         .then((data) => setIsAdmin(data.isAdmin))
         .catch(() => setIsAdmin(false))
 
-      // Fetch unread count & poll every 30s
-      const fetchUnread = () => {
+      const fetchCounts = () => {
         fetch('/api/messages/unread')
           .then((res) => res.json())
           .then((data) => setUnreadCount(data.count))
           .catch(console.error)
+        fetch('/api/notifications/unread')
+          .then((res) => res.json())
+          .then((data) => setNotifCount(data.count))
+          .catch(console.error)
       }
 
-      fetchUnread()
-      const interval = setInterval(fetchUnread, 30000)
+      fetchCounts()
+      const interval = setInterval(fetchCounts, 30000)
       return () => clearInterval(interval)
     } else {
       setIsAdmin(false)
       setUnreadCount(0)
+      setNotifCount(0)
     }
   }, [session])
 
@@ -84,6 +88,19 @@ export function Navbar() {
                   Admin
                 </LinkButton>
               )}
+              <LinkButton
+                href="/dashboard/notifications"
+                variant="ghost"
+                size="sm"
+                className="relative"
+              >
+                <Icon name="alert" size={18} />
+                {notifCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[9px] font-bold text-white shadow-sm ring-2 ring-white dark:ring-[#08080A]">
+                    {notifCount > 9 ? '9+' : notifCount}
+                  </span>
+                )}
+              </LinkButton>
               <LinkButton href="/dashboard/messages" variant="ghost" size="sm" className="relative">
                 <Icon name="message-square" size={18} />
                 {unreadCount > 0 && (
@@ -123,6 +140,9 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100/50 dark:text-white dark:hover:bg-white/10"
           >
             <Icon name={open ? 'x' : 'menu'} size={22} />
@@ -133,7 +153,7 @@ export function Navbar() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-gray-200/60 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#08080A]/95 md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-gray-200/60 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#08080A]/95 md:hidden"
         >
           <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
             {navLinks.map((l) => (
@@ -154,6 +174,19 @@ export function Navbar() {
                       Admin Dashboard
                     </LinkButton>
                   )}
+                  <LinkButton
+                    href="/dashboard/notifications"
+                    variant="ghost"
+                    onClick={() => setOpen(false)}
+                    className="justify-between"
+                  >
+                    <span>Notifications</span>
+                    {notifCount > 0 && (
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white">
+                        {notifCount}
+                      </span>
+                    )}
+                  </LinkButton>
                   <LinkButton
                     href="/dashboard/messages"
                     variant="ghost"

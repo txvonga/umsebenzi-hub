@@ -31,36 +31,17 @@ const FOR_WHOM = [
 ]
 
 const FEATURES = [
-  {
-    title: 'Projects & deliverables',
-    body: 'Post a defined project or find a freelancer to deliver specific work: fixed scope or ongoing.',
-  },
-  {
-    title: 'Expertise & consulting',
-    body: 'Connect with skilled professionals for advice, consulting, specialist input or short-term expertise.',
-  },
-  {
-    title: 'Certified & verified skills',
-    body: 'Profiles are reviewed before going live, including IDs, certifications and portfolio links where provided.',
-  },
-  {
-    title: 'Remote assistance',
-    body: 'Need help from a distance? Message in-app or on WhatsApp and get assisted remotely by skilled people.',
-  },
-  {
-    title: 'Meet in person if needed',
-    body: 'Clients and freelancers can arrange to meet to work on projects or client work when that suits both sides.',
-  },
-  {
-    title: 'Direct contact, no middleman',
-    body: 'Agree terms directly in USD or ZiG. We never charge anyone a fee to get hired.',
-  },
+  { title: 'Projects & deliverables', body: 'Post a defined project or find a freelancer to deliver specific work: fixed scope or ongoing.' },
+  { title: 'Expertise & consulting', body: 'Connect with skilled professionals for advice, consulting, specialist input or short-term expertise.' },
+  { title: 'Certified & verified skills', body: 'Profiles are reviewed before going live, including IDs, certifications and portfolio links where provided.' },
+  { title: 'Remote assistance', body: 'Need help from a distance? Message in-app and get assisted remotely by skilled people.' },
+  { title: 'Meet in person if needed', body: 'Clients and freelancers can arrange to meet to work on projects or client work when that suits both sides.' },
+  { title: 'Direct contact, no middleman', body: 'Agree terms directly in USD or ZiG. We never charge anyone a fee to get hired.' },
 ]
 
 export default function AboutPage() {
   return (
     <>
-      {/* ───────────────── HERO ───────────────── */}
       <section className="relative overflow-hidden border-b-2 border-black/10 bg-glow-gradient transition-colors duration-300 dark:border-white/10">
         <div className="mx-auto max-w-4xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:px-8">
           <FadeIn>
@@ -97,7 +78,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ───────────────── MISSION ───────────────── */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <FadeIn>
           <h2 className="font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">
@@ -118,14 +98,13 @@ export default function AboutPage() {
             </p>
             <p>
               We believe in simple language, fair dealing and honest work. Every profile and job is
-              reviewed before it goes live. Every contact happens on WhatsApp or via our platform.
+              reviewed before it goes live. Every conversation happens in-app on our platform.
               And we will never charge anyone a fee to get hired.
             </p>
           </div>
         </FadeIn>
       </section>
 
-      {/* ───────────────── WHO IT IS FOR ───────────────── */}
       <section className="border-y-2 border-black/10 bg-gray-50/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.01]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
@@ -147,12 +126,8 @@ export default function AboutPage() {
                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border-2 border-black/10 bg-white text-brand dark:border-white/10 dark:bg-[#1A1A1A]">
                       <Icon name={item.icon} size={22} strokeWidth={1.5} />
                     </span>
-                    <h3 className="mt-4 font-display text-lg text-gray-900 dark:text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                      {item.body}
-                    </p>
+                    <h3 className="mt-4 font-display text-lg text-gray-900 dark:text-white">{item.title}</h3>
+                    <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">{item.body}</p>
                   </div>
                 </HoverCard>
               </FadeIn>
@@ -161,7 +136,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ───────────────── FEATURES ───────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
@@ -179,12 +153,8 @@ export default function AboutPage() {
             <FadeIn key={f.title} delay={i * 0.04} className="h-full">
               <HoverCard className="h-full">
                 <div className="glass flex h-full flex-col rounded-2xl p-5">
-                  <h3 className="font-display text-base text-gray-900 dark:text-white">
-                    {f.title}
-                  </h3>
-                  <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                    {f.body}
-                  </p>
+                  <h3 className="font-display text-base text-gray-900 dark:text-white">{f.title}</h3>
+                  <p className="mt-2 font-typewriter text-sm leading-relaxed text-gray-500 dark:text-gray-400">{f.body}</p>
                 </div>
               </HoverCard>
             </FadeIn>
@@ -192,7 +162,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ───────────────── TRUST ───────────────── */}
       <section className="border-y-2 border-black/10 bg-gray-100/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.015]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
@@ -201,9 +170,7 @@ export default function AboutPage() {
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_3px_0_#9B2C2C,0_8px_16px_-6px_rgba(229,62,62,0.45)]">
                   <Icon name="shield" size={28} />
                 </span>
-                <h2 className="mt-6 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">
-                  Never pay a fee to get a job
-                </h2>
+                <h2 className="mt-6 font-display text-2xl text-gray-900 dark:text-white sm:text-3xl">Never pay a fee to get a job</h2>
                 <p className="mt-3 max-w-2xl font-typewriter text-base text-gray-600 dark:text-gray-400">
                   And never accept payment you cannot confirm. Beware of fake cheques, training or
                   registration fees, and any request for crypto or gift cards. All work is agreed
@@ -215,24 +182,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ───────────────── CTA ───────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">
           <FadeIn delay={0.05} className="h-full">
             <HoverCard className="h-full">
               <div className="relative h-full overflow-hidden rounded-3xl border-2 border-[#9B2C2C]/70 bg-brand p-8 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_0_#9B2C2C,0_20px_40px_-20px_rgba(229,62,62,0.5)] sm:p-10">
-                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
-                  Ready to offer your skills?
-                </h3>
+                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">Ready to offer your skills?</h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-white/90">
-                  Create your freelancer profile in minutes: projects, consulting or remote
-                  assistance. It&apos;s free to get hired.
+                  Create your freelancer profile in minutes: projects, consulting or remote assistance. It&apos;s free to get hired.
                 </p>
-                <LinkButton
-                  href="/signup?role=freelancer"
-                  variant="dark"
-                  className="relative z-10 mt-8"
-                >
+                <LinkButton href="/signup?role=freelancer" variant="dark" className="relative z-10 mt-8">
                   Create your profile <Icon name="arrow-right" size={16} />
                 </LinkButton>
               </div>
@@ -242,18 +201,11 @@ export default function AboutPage() {
           <FadeIn delay={0.1} className="h-full">
             <HoverCard className="h-full">
               <div className="glass-strong relative h-full overflow-hidden rounded-3xl border-2 border-black/10 p-8 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
-                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
-                  Need to hire or get remote assistance?
-                </h3>
+                <h3 className="relative z-10 font-display text-2xl sm:text-3xl">Need to hire or get remote assistance?</h3>
                 <p className="relative z-10 mt-3 max-w-sm font-typewriter text-sm text-gray-600 dark:text-gray-400">
-                  Post a project, find a certified professional, or arrange remote assistance, and
-                  meet in person if needed.
+                  Post a project, find a certified professional, or arrange remote assistance, and meet in person if needed.
                 </p>
-                <LinkButton
-                  href="/signup?role=client"
-                  variant="primary"
-                  className="relative z-10 mt-8"
-                >
+                <LinkButton href="/signup?role=client" variant="primary" className="relative z-10 mt-8">
                   Post a job <Icon name="arrow-right" size={16} />
                 </LinkButton>
               </div>

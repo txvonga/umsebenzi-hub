@@ -9,12 +9,10 @@ import { useToast } from '@/components/ui/Toaster'
 
 export function ClientProfileForm({
   full_name,
-  whatsapp_number,
   avatar_url,
   city,
 }: {
   full_name: string
-  whatsapp_number: string
   avatar_url: string | null
   city: string
 }) {
@@ -62,43 +60,24 @@ export function ClientProfileForm({
           required
           defaultValue={full_name}
           placeholder="e.g. Jane Moyo or Acme Ltd"
-          className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+          className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
         />
         <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
           Shown on your job posts and client profile page.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            WhatsApp number
-          </label>
-          <input
-            name="whatsapp_number"
-            type="tel"
-            required
-            defaultValue={whatsapp_number}
-            placeholder="e.g. 0771234567"
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-          />
-          <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            Shown on your job posts so freelancers can reach you directly.
-          </p>
-        </div>
-
-        <div>
-          <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
-            City
-          </label>
-          <input
-            name="city"
-            type="text"
-            defaultValue={city}
-            placeholder="e.g. Harare"
-            className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-          />
-        </div>
+      <div className="border-t border-black/10 pt-6 dark:border-white/10">
+        <label className="font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
+          City
+        </label>
+        <input
+          name="city"
+          type="text"
+          defaultValue={city}
+          placeholder="e.g. Harare"
+          className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
+        />
       </div>
 
       <div className="flex justify-end border-t border-black/10 pt-6 dark:border-white/10">

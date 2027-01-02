@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { useSession } from '@/lib/auth-client'
 import { Icon } from './icons'
 import { Button } from './ui/Button'
-import { whatsappHref } from '@/lib/phone'
 import { sendMessage } from '@/lib/actions/messages'
 import { useToast } from './ui/Toaster'
 import { useOverlayBackClose } from '@/lib/hooks/useOverlayBackClose'
@@ -13,14 +12,12 @@ import { useOverlayBackClose } from '@/lib/hooks/useOverlayBackClose'
 export function ContactOptions({
   targetId,
   targetName,
-  phone,
   email,
   contextTitle,
   contextUrl,
 }: {
   targetId: string
   targetName: string
-  phone: string | null
   email: string | null
   contextTitle: string
   contextUrl: string
@@ -34,8 +31,6 @@ export function ContactOptions({
   const [success, setSuccess] = useState(false)
 
   const requestClose = useOverlayBackClose(isOpen, () => setIsOpen(false))
-
-  const defaultMessage = `Hi ${targetName}, I found your listing "${contextTitle}" on Umsebenzi Hub (${contextUrl}). I'd like to discuss this with you.`
 
   const handleOpenMessage = () => {
     if (!session) {
@@ -71,33 +66,22 @@ export function ContactOptions({
   return (
     <>
       <div className="flex flex-wrap gap-2 sm:gap-3">
-        {phone && (
-          <a
-            href={whatsappHref(phone, defaultMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] sm:flex-none"
-          >
-            <Icon name="whatsapp" size={18} /> WhatsApp
-          </a>
-        )}
+        <button
+          type="button"
+          onClick={handleOpenMessage}
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 font-typewriter text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:bg-[#C53030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-none"
+        >
+          <Icon name="message-square" size={18} /> Message
+        </button>
 
         {email && (
           <a
-            href={`mailto:${email}?subject=Regarding: ${contextTitle}&body=${encodeURIComponent(defaultMessage)}`}
-            className="glass inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 transition hover:border-brand/40 sm:flex-none dark:text-white"
+            href={`mailto:${email}?subject=Regarding: ${contextTitle}`}
+            className="glass inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-typewriter text-sm font-bold uppercase tracking-[0.08em] text-gray-900 transition hover:border-brand/40 sm:flex-none dark:text-white"
           >
             <Icon name="mail" size={18} /> Email
           </a>
         )}
-
-        <button
-          type="button"
-          onClick={handleOpenMessage}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#C53030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-none"
-        >
-          <Icon name="message-square" size={18} /> Message
-        </button>
       </div>
 
       {isOpen && (
@@ -133,7 +117,7 @@ export function ContactOptions({
                     rows={5}
                     required
                     placeholder="Write your message here..."
-                    className="glass-input mt-1 w-full rounded-xl p-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
+                    className="glass-input mt-1 w-full rounded-xl p-4 font-typewriter text-base text-gray-900 focus:outline-none sm:text-sm dark:text-white"
                   />
                 </div>
                 <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">

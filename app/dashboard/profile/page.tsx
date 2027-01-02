@@ -10,14 +10,14 @@ export default async function EditProfilePage() {
   if (!session) redirect('/login')
 
   let baseProfile = (
-    await sql`SELECT role, full_name, whatsapp_number, avatar_url, city FROM profiles WHERE id = ${session.user.id}`
+    await sql`SELECT role, full_name, avatar_url, city FROM profiles WHERE id = ${session.user.id}`
   )[0]
 
   if (!baseProfile) {
     const userRole = (session.user as any).role || 'freelancer'
     await sql`INSERT INTO profiles (id, full_name, role) VALUES (${session.user.id}, ${session.user.name}, ${userRole})`
     baseProfile = (
-      await sql`SELECT role, full_name, whatsapp_number, avatar_url, city FROM profiles WHERE id = ${session.user.id}`
+      await sql`SELECT role, full_name, avatar_url, city FROM profiles WHERE id = ${session.user.id}`
     )[0]
   }
 
@@ -31,14 +31,13 @@ export default async function EditProfilePage() {
             Edit your profile
           </h1>
           <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-            This is how freelancers see you when they receive a message or open one of your job
+            This is how freelancers see you when you message them or they open one of your job
             posts.
           </p>
         </div>
 
         <ClientProfileForm
           full_name={baseProfile?.full_name || ''}
-          whatsapp_number={baseProfile?.whatsapp_number || ''}
           avatar_url={baseProfile?.avatar_url || null}
           city={baseProfile?.city || ''}
         />
@@ -76,7 +75,6 @@ export default async function EditProfilePage() {
       <ProfileForm
         profile={profile}
         categories={categories}
-        whatsapp_number={baseProfile?.whatsapp_number || ''}
         existingSkills={skills}
         avatar_url={baseProfile?.avatar_url || null}
       />
