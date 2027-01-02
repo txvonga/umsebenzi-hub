@@ -56,17 +56,17 @@ export default async function HomePage() {
 
               <FadeIn delay={0.06}>
                 <h1 className="mt-6 text-balance font-display text-4xl leading-[1.05] tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl xl:text-7xl">
-                  Zimbabwean talent, <br className="hidden sm:block" />
-                  <span className="text-brand">ready for work</span>.
+                  Skilled Zimbabweans, <br className="hidden sm:block" />
+                  <span className="text-brand">hired nationwide</span>.
                 </h1>
               </FadeIn>
 
               <FadeIn delay={0.12}>
                 <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0">
-                  Umsebenzi Hub connects employers, clients and partners nationwide with freelancers
-                  and certified skilled professionals for projects, expertise, consulting and
-                  remote assistance. Work remotely through WhatsApp or in-app chat, or arrange to
-                  meet in person. No fees to get hired.
+                  Browse open jobs for free, or hire a certified freelancer for your project,
+                  consulting or remote assistance. Post work with clear payment terms, connect by
+                  WhatsApp or in-app chat, and meet in person when you need to. No fees to get
+                  hired.
                 </p>
               </FadeIn>
             </div>
@@ -111,7 +111,7 @@ export default async function HomePage() {
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
-              Built for projects, consulting & remote assistance
+              Projects, consulting and remote assistance
             </span>
             <h2
               id="remote-heading"
@@ -121,8 +121,8 @@ export default async function HomePage() {
             </h2>
             <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
               Whether you need a certified professional for a project, expert consulting, or remote
-              assistance from a skilled person, connect nationwide and arrange to work remotely or
-              meet in person.
+              help from a skilled person, connect nationwide and arrange to work remotely or meet
+              in person.
             </p>
           </div>
         </FadeIn>
@@ -131,12 +131,12 @@ export default async function HomePage() {
           {[
             {
               photo: <RemoteGlobePhoto className="mb-4" />,
-              title: 'Projects, expertise & consulting',
+              title: 'Projects, expertise and consulting',
               desc: 'Find freelancers and certified skilled professionals for short projects, ongoing expertise, consulting or specialist tasks across all areas of Zimbabwe.',
             },
             {
               photo: <WhatsAppChatPhoto className="mb-4" />,
-              title: 'Remote assistance & direct chat',
+              title: 'Remote assistance and direct chat',
               desc: 'Need help remotely? Message in-app or on WhatsApp and get assisted by skilled people wherever you are, with no middleman.',
             },
             {
@@ -232,7 +232,7 @@ export default async function HomePage() {
                 <FadeIn>
                   <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
                     <p className="font-typewriter text-gray-500 dark:text-gray-400">
-                      No freelancers available yet. Check back soon!
+                      No freelancers available yet. Check back soon.
                     </p>
                   </div>
                 </FadeIn>
@@ -252,7 +252,7 @@ export default async function HomePage() {
             <FadeIn>
               <div className="glass-strong relative mx-auto max-w-3xl overflow-hidden rounded-3xl border-2 border-brand/30 p-8 text-center shadow-glass sm:p-12">
                 <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
-                  For employers & clients
+                  For employers and clients
                 </span>
                 <h2
                   id="featured-heading"
@@ -307,7 +307,7 @@ export default async function HomePage() {
           <FadeIn>
             <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
               <p className="font-typewriter text-gray-500 dark:text-gray-400">
-                No jobs available yet. Check back soon!
+                No jobs available yet. Check back soon.
               </p>
             </div>
           </FadeIn>
@@ -355,7 +355,7 @@ export default async function HomePage() {
                     'Add your skills, certifications, portfolio and rate in USD or ZiG.',
                   ],
                   [
-                    'Get verified & approved',
+                    'Get verified and approved',
                     'Our team reviews your profile, certifications and portfolio before anything goes live.',
                   ],
                   [
@@ -458,7 +458,7 @@ export default async function HomePage() {
                 ],
                 [
                   'lock',
-                  'WhatsApp-first & in-app chat',
+                  'WhatsApp-first and in-app chat',
                   'No payments or card details are ever collected by us. All work is agreed directly between client and freelancer.',
                 ],
               ].map(([icon, title, desc], i) => (
