@@ -36,6 +36,7 @@ export default async function ApplyPage({ params }: { params: { slug: string } }
           SELECT id, title, doc_type, file_url, file_name
           FROM freelancer_documents
           WHERE freelancer_id = ${fProfiles[0].id}
+            AND file_url IS NOT NULL
           ORDER BY created_at DESC
         `
       : []

@@ -68,8 +68,8 @@ export default async function EditProfilePage() {
       <div className="mb-8">
         <h1 className="font-display text-3xl text-gray-900 dark:text-white">Edit your profile</h1>
         <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-          This is how clients see you in the directory. Add your skills, certifications, offerings
-          and rates so the right clients can find you, nationwide.
+          This is how clients see you in the directory. Add your skills, offerings and rates, and
+          manage certifications and documents from the Documents page.
         </p>
       </div>
 

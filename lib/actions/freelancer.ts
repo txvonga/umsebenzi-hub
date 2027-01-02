@@ -37,7 +37,6 @@ export async function updateFreelancerProfile(formData: FormData) {
   const languages = formData.get('languages') as string
   const work_mode = (formData.get('work_mode') as string) || 'remote'
   const city = ((formData.get('city') as string) || '').trim() || null
-  const certificationsRaw = formData.get('certifications') as string
 
   const hourly_rate = hourlyRateRaw ? parseFloat(hourlyRateRaw) : null
   const monthly_rate = monthlyRateRaw ? parseFloat(monthlyRateRaw) : null
@@ -45,25 +44,6 @@ export async function updateFreelancerProfile(formData: FormData) {
 
   if (!hourly_rate && !monthly_rate && !project_from) {
     throw new Error('Add at least one rate: hourly, monthly, or project-from.')
-  }
-
-  let certifications: any[] = []
-  if (certificationsRaw) {
-    try {
-      const parsed = JSON.parse(certificationsRaw)
-      if (Array.isArray(parsed)) {
-        certifications = parsed
-          .filter((c) => c && typeof c.name === 'string' && c.name.trim())
-          .map((c) => ({
-            name: String(c.name).trim(),
-            issuer: (c.issuer ?? '').toString().trim(),
-            year: (c.year ?? '').toString().trim(),
-            url: (c.url ?? '').toString().trim(),
-          }))
-      }
-    } catch {
-      certifications = []
-    }
   }
 
   const whatsapp_number = whatsapp_raw ? normaliseZimPhone(whatsapp_raw) : null
@@ -93,8 +73,7 @@ export async function updateFreelancerProfile(formData: FormData) {
           experience_level = ${experience_level}::experience_level,
           languages = ${languages},
           work_mode = ${work_mode}::work_mode,
-          city = ${city},
-          certifications = ${JSON.stringify(certifications)}::jsonb
+          city = ${city}
       WHERE user_id = ${session.user.id}
     `
   } else {
@@ -105,13 +84,13 @@ export async function updateFreelancerProfile(formData: FormData) {
       INSERT INTO freelancer_profiles (
         user_id, slug, headline, bio, offerings, category_id,
         hourly_rate, monthly_rate, project_from, currency, availability, status,
-        experience_level, languages, work_mode, city, certifications
+        experience_level, languages, work_mode, city
       ) VALUES (
         ${session.user.id}, ${uniqueSlug}, ${headline}, ${bio}, ${offerings}, ${category_id},
         ${hourly_rate}, ${monthly_rate}, ${project_from}, ${currency}::currency_type,
         ${availability}::availability_status, 'pending',
         ${experience_level}::experience_level, ${languages},
-        ${work_mode}::work_mode, ${city}, ${JSON.stringify(certifications)}::jsonb
+        ${work_mode}::work_mode, ${city}
       ) RETURNING id
     `
     freelancerProfileId = newProfile[0].id

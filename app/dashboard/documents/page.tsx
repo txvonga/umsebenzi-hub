@@ -13,7 +13,8 @@ export default async function DocumentsPage() {
   const freelancerId = profiles[0].id
 
   const docs = await sql`
-    SELECT id, title, doc_type, file_url, file_name, file_format, created_at
+    SELECT id, title, doc_type, file_url, file_name, file_format,
+           issuer, year, verification_url, created_at
     FROM freelancer_documents
     WHERE freelancer_id = ${freelancerId}
     ORDER BY created_at DESC
@@ -24,8 +25,9 @@ export default async function DocumentsPage() {
       <div className="mb-8">
         <h1 className="font-display text-3xl text-gray-900 dark:text-white">Documents</h1>
         <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
-          Upload your CV, certificates, licences and ID once. Then attach them to any proposal
-          when you apply for a gig.
+          Upload your CV, certificates, licences and ID here. CVs, certificates and licences must
+          be PDF. Certificates and licences with a file also appear on your public profile, and you
+          can attach any document to a proposal when you apply for a gig.
         </p>
       </div>
 
@@ -37,6 +39,9 @@ export default async function DocumentsPage() {
           file_url: d.file_url,
           file_name: d.file_name,
           file_format: d.file_format,
+          issuer: d.issuer,
+          year: d.year,
+          verification_url: d.verification_url,
           created_at: new Date(d.created_at).toISOString(),
         }))}
       />

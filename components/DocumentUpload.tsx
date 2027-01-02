@@ -6,9 +6,13 @@ import { Icon } from './icons'
 export function DocumentUpload({
   onUpload,
   label = 'Upload document',
+  accept = '.pdf,.doc,.docx,.odt,image/*',
+  restrictPdf = false,
 }: {
   onUpload: (file: { url: string; name: string; format: string }) => void
   label?: string
+  accept?: string
+  restrictPdf?: boolean
 }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -17,6 +21,15 @@ export function DocumentUpload({
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
+
+    const ext = file.name.split('.').pop()?.toLowerCase() || ''
+    const isPdf = ext === 'pdf' || file.type === 'application/pdf'
+
+    if (restrictPdf && !isPdf) {
+      setError('CVs, certificates and licences must be uploaded as a PDF.')
+      e.target.value = ''
+      return
+    }
 
     if (file.size > 10 * 1024 * 1024) {
       setError('File is too large. Max 10MB.')
@@ -30,8 +43,6 @@ export function DocumentUpload({
     formData.append('file', file)
     formData.append('upload_preset', process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET!)
 
-    const ext = file.name.split('.').pop()?.toLowerCase() || ''
-
     try {
       const res = await fetch(
         `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/auto/upload`,
@@ -41,7 +52,11 @@ export function DocumentUpload({
 
       if (data.secure_url) {
         setPickedName(file.name)
-        onUpload({ url: data.secure_url, name: file.name, format: ext })
+        onUpload({
+          url: data.secure_url,
+          name: file.name,
+          format: ext || (isPdf ? 'pdf' : ''),
+        })
       } else {
         setError(
           data?.error?.message ||
@@ -62,14 +77,14 @@ export function DocumentUpload({
         {loading ? 'Uploading...' : pickedName || label}
         <input
           type="file"
-          accept=".pdf,.doc,.docx,.odt,image/*"
+          accept={accept}
           className="hidden"
           onChange={handleUpload}
           disabled={loading}
         />
       </label>
       <p className="mt-2 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-        PDF, DOC, DOCX or a photo of the document. Max 10MB.
+        {restrictPdf ? 'PDF only. Max 10MB.' : 'PDF, DOC, DOCX or an image. Max 10MB.'}
       </p>
       {error && <p className="mt-1 font-typewriter text-xs text-red-500">{error}</p>}
     </div>

@@ -45,19 +45,6 @@ export async function generateMetadata({
   }
 }
 
-function parseCerts(raw: unknown): { name: string; issuer?: string; year?: string; url?: string }[] {
-  if (Array.isArray(raw)) return raw as any[]
-  if (typeof raw === 'string') {
-    try {
-      const parsed = JSON.parse(raw)
-      return Array.isArray(parsed) ? parsed : []
-    } catch {
-      return []
-    }
-  }
-  return []
-}
-
 export default async function FreelancerProfilePage({ params }: { params: { slug: string } }) {
   await requireClientAccess(`/freelancers/${params.slug}`)
 
@@ -87,6 +74,14 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
     SELECT * FROM portfolio_items WHERE freelancer_id = ${freelancer.id} ORDER BY created_at DESC
   `
 
+  const certDocs = await sql`
+    SELECT id, title, issuer, year, verification_url, file_url, file_name
+    FROM freelancer_documents
+    WHERE freelancer_id = ${freelancer.id}
+      AND doc_type IN ('certificate', 'licence')
+    ORDER BY created_at DESC
+  `
+
   const reviews = await sql`
     SELECT r.*, p.full_name as client_name
     FROM reviews r
@@ -97,7 +92,6 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
 
   const contextUrl = `${site.url}/freelancers/${freelancer.slug}`
   const skills = skillsData.map((s: any) => s.name)
-  const certs = parseCerts(freelancer.certifications)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -257,35 +251,49 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
             </div>
           </div>
 
-          {certs.length > 0 && (
+          {certDocs.length > 0 && (
             <div className="mt-8">
               <h2 className="font-display text-xl text-gray-900 dark:text-white">
                 Certifications
               </h2>
               <ul className="mt-3 space-y-2">
-                {certs.map((cert, i) => (
+                {certDocs.map((cert: any) => (
                   <li
-                    key={i}
+                    key={cert.id}
                     className="glass flex flex-col gap-2 rounded-xl p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                   >
                     <div className="min-w-0">
                       <p className="font-display text-sm text-gray-900 dark:text-white">
-                        {cert.name}
+                        {cert.title}
                       </p>
-                      <p className="font-typewriter text-xs text-gray-500 dark:text-gray-400">
-                        {[cert.issuer, cert.year].filter(Boolean).join(' · ')}
-                      </p>
+                      {(cert.issuer || cert.year) && (
+                        <p className="font-typewriter text-xs text-gray-500 dark:text-gray-400">
+                          {[cert.issuer, cert.year].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
                     </div>
-                    {cert.url && (
-                      <a
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 font-typewriter text-xs font-medium text-brand hover:underline"
-                      >
-                        Verify →
-                      </a>
-                    )}
+                    <div className="flex shrink-0 flex-wrap items-center gap-3">
+                      {cert.file_url && (
+                        <a
+                          href={cert.file_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-typewriter text-xs font-medium text-brand hover:underline"
+                        >
+                          View certificate
+                        </a>
+                      )}
+                      {cert.verification_url && (
+                        <a
+                          href={cert.verification_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-typewriter text-xs font-medium text-brand hover:underline"
+                        >
+                          Verify →
+                        </a>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>

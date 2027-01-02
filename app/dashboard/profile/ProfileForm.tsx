@@ -3,17 +3,9 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { updateFreelancerProfile } from '@/lib/actions/freelancer'
-import { Button } from '@/components/ui/Button'
+import { Button, LinkButton } from '@/components/ui/Button'
 import { ImageUpload } from '@/components/ImageUpload'
 import { useToast } from '@/components/ui/Toaster'
-import { Icon } from '@/components/icons'
-
-type Certification = {
-  name: string
-  issuer: string
-  year: string
-  url: string
-}
 
 export function ProfileForm({
   profile,
@@ -32,22 +24,7 @@ export function ProfileForm({
   const [loading, setLoading] = useState(false)
   const [newAvatarUrl, setNewAvatarUrl] = useState(avatar_url || '')
   const { toast } = useToast()
-
-  const initialCerts: Certification[] = Array.isArray(profile?.certifications)
-    ? profile.certifications
-    : []
-  const [certs, setCerts] = useState<Certification[]>(initialCerts)
   const [workMode, setWorkMode] = useState<string>(profile?.work_mode || 'remote')
-
-  function addCert() {
-    setCerts((c) => [...c, { name: '', issuer: '', year: '', url: '' }])
-  }
-  function updateCert(i: number, patch: Partial<Certification>) {
-    setCerts((c) => c.map((item, idx) => (idx === i ? { ...item, ...patch } : item)))
-  }
-  function removeCert(i: number) {
-    setCerts((c) => c.filter((_, idx) => idx !== i))
-  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -61,8 +38,6 @@ export function ProfileForm({
       return
     }
 
-    const cleanedCerts = certs.filter((c) => c.name.trim())
-    formData.set('certifications', JSON.stringify(cleanedCerts))
     formData.set('avatar_url', newAvatarUrl)
     formData.set('work_mode', workMode)
 
@@ -79,7 +54,10 @@ export function ProfileForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-strong space-y-8 rounded-3xl p-6 shadow-glass sm:p-8">
+    <form
+      onSubmit={handleSubmit}
+      className="glass-strong space-y-8 rounded-3xl p-6 shadow-glass sm:p-8"
+    >
       {/* ── Photo ── */}
       <div>
         <label className="mb-2 block font-typewriter text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -196,9 +174,13 @@ export function ProfileForm({
             defaultValue={profile?.category_id || ''}
             className="glass-input mt-2 h-11 w-full rounded-xl px-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
           >
-            <option value="" disabled>Select a category</option>
+            <option value="" disabled>
+              Select a category
+            </option>
             {categories.map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
             ))}
           </select>
         </div>
@@ -332,77 +314,28 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* ── Certifications ── */}
+      {/* ── Certifications & documents ── */}
       <div className="border-t border-black/10 pt-6 dark:border-white/10">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-lg text-gray-900 dark:text-white">Certifications</h3>
-            <p className="mt-1 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-              Add certifications or licences clients can verify (optional).
+            <h3 className="font-display text-lg text-gray-900 dark:text-white">
+              Certifications and documents
+            </h3>
+            <p className="mt-1 max-w-xl font-typewriter text-xs text-gray-500 dark:text-gray-400">
+              Certifications, licences, CV and ID are managed from your document library. Upload
+              PDFs there once, then attach them to any proposal when you apply. Certificates and
+              licences with a file are shown on your public profile.
             </p>
           </div>
-          <Button
-            type="button"
+          <LinkButton
+            href="/dashboard/documents"
             variant="secondary"
             size="sm"
-            onClick={addCert}
             className="shrink-0"
           >
-            + Add
-          </Button>
+            Manage documents
+          </LinkButton>
         </div>
-
-        {certs.length === 0 ? (
-          <p className="mt-4 font-typewriter text-xs text-gray-500 dark:text-gray-400">
-            No certifications added yet.
-          </p>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {certs.map((c, i) => (
-              <div
-                key={i}
-                className="glass grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-[1.2fr_1fr_80px_1fr_auto]"
-              >
-                <input
-                  type="text"
-                  placeholder="Name (e.g. ZIMDEF)"
-                  value={c.name}
-                  onChange={(e) => updateCert(i, { name: e.target.value })}
-                  className="glass-input h-10 rounded-lg px-3 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-                />
-                <input
-                  type="text"
-                  placeholder="Issuer (e.g. Ministry of Labour)"
-                  value={c.issuer}
-                  onChange={(e) => updateCert(i, { issuer: e.target.value })}
-                  className="glass-input h-10 rounded-lg px-3 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-                />
-                <input
-                  type="text"
-                  placeholder="Year"
-                  value={c.year}
-                  onChange={(e) => updateCert(i, { year: e.target.value })}
-                  className="glass-input h-10 rounded-lg px-3 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-                />
-                <input
-                  type="url"
-                  placeholder="Verification link (optional)"
-                  value={c.url}
-                  onChange={(e) => updateCert(i, { url: e.target.value })}
-                  className="glass-input h-10 rounded-lg px-3 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
-                />
-                <button
-                  type="button"
-                  onClick={() => removeCert(i)}
-                  aria-label="Remove certification"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-red-500 transition-colors hover:bg-red-50 dark:hover:bg-red-500/10"
-                >
-                  <Icon name="x" size={16} />
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* ── Languages ── */}
