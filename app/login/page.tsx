@@ -25,7 +25,6 @@ function LoginForm() {
   const [loading, setLoading] = useState(false)
   const redirectedRef = useRef(false)
 
-  // If already signed in, skip the login form.
   useEffect(() => {
     if (!isPending && session && !redirectedRef.current) {
       redirectedRef.current = true
@@ -57,7 +56,7 @@ function LoginForm() {
     redirectUrl !== '/dashboard' ? `/signup?redirect=${encodeURIComponent(redirectUrl)}` : '/signup'
 
   return (
-    <div className="glass-strong w-full max-w-md space-y-8 rounded-3xl p-8 shadow-glass">
+    <div className="glass-strong w-full max-w-md space-y-8 rounded-3xl p-6 shadow-glass sm:p-8">
       <div className="text-center">
         <Logo className="mx-auto justify-center" />
         <h2 className="mt-6 font-display text-2xl text-gray-900 dark:text-white">
@@ -122,7 +121,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="flex min-h-[100dvh] items-center justify-center px-4 py-10 sm:py-12">
       <Suspense
         fallback={
           <div className="h-[400px] w-full max-w-md animate-pulse rounded-3xl bg-gray-200 dark:bg-white/10" />

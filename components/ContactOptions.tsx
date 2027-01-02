@@ -67,13 +67,13 @@ export function ContactOptions({
 
   return (
     <>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-2 sm:gap-3">
         {phone && (
           <a
             href={whatsappHref(phone, defaultMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] sm:flex-none"
           >
             <Icon name="whatsapp" size={18} /> WhatsApp
           </a>
@@ -82,7 +82,7 @@ export function ContactOptions({
         {email && (
           <a
             href={`mailto:${email}?subject=Regarding: ${contextTitle}&body=${encodeURIComponent(defaultMessage)}`}
-            className="glass inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 transition hover:border-brand/40 dark:text-white"
+            className="glass inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 transition hover:border-brand/40 sm:flex-none dark:text-white"
           >
             <Icon name="mail" size={18} /> Email
           </a>
@@ -91,7 +91,7 @@ export function ContactOptions({
         <button
           type="button"
           onClick={handleOpenMessage}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#C53030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#C53030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-none"
         >
           <Icon name="message-square" size={18} /> Message
         </button>
@@ -99,7 +99,7 @@ export function ContactOptions({
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="glass-strong w-full max-w-lg rounded-3xl p-6 shadow-xl">
+          <div className="glass-strong max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-3xl p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-display text-lg text-gray-900 dark:text-white">
                 Message {targetName}
@@ -108,7 +108,7 @@ export function ContactOptions({
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close message dialog"
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
                 <Icon name="x" size={20} />
               </button>
@@ -133,11 +133,11 @@ export function ContactOptions({
                     className="glass-input mt-1 w-full rounded-xl p-4 font-typewriter text-sm text-gray-900 focus:outline-none dark:text-white"
                   />
                 </div>
-                <div className="flex justify-end gap-2 pt-2">
-                  <Button type="button" variant="secondary" onClick={() => setIsOpen(false)}>
+                <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+                  <Button type="button" variant="secondary" onClick={() => setIsOpen(false)} className="w-full sm:w-auto">
                     Cancel
                   </Button>
-                  <Button type="submit" disabled={loading || !content.trim()}>
+                  <Button type="submit" disabled={loading || !content.trim()} className="w-full sm:w-auto">
                     {loading ? 'Sending...' : 'Send message'}
                   </Button>
                 </div>

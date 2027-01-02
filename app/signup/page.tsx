@@ -60,7 +60,7 @@ function SignupForm() {
     redirectUrl !== '/dashboard' ? `/login?redirect=${encodeURIComponent(redirectUrl)}` : '/login'
 
   return (
-    <div className="glass-strong w-full max-w-md space-y-8 rounded-3xl p-8 shadow-glass">
+    <div className="glass-strong w-full max-w-md space-y-8 rounded-3xl p-6 shadow-glass sm:p-8">
       <div className="text-center">
         <Logo className="mx-auto justify-center" />
         <h2 className="mt-6 font-display text-2xl text-gray-900 dark:text-white">
@@ -82,7 +82,7 @@ function SignupForm() {
           <button
             type="button"
             onClick={() => setRole('freelancer')}
-            className={`flex-1 rounded-lg py-2 font-typewriter text-sm font-medium transition ${
+            className={`flex-1 rounded-lg py-2.5 font-typewriter text-sm font-medium transition ${
               role === 'freelancer'
                 ? 'bg-white text-gray-900 shadow dark:bg-[#121212] dark:text-white'
                 : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'
@@ -93,7 +93,7 @@ function SignupForm() {
           <button
             type="button"
             onClick={() => setRole('client')}
-            className={`flex-1 rounded-lg py-2 font-typewriter text-sm font-medium transition ${
+            className={`flex-1 rounded-lg py-2.5 font-typewriter text-sm font-medium transition ${
               role === 'client'
                 ? 'bg-white text-gray-900 shadow dark:bg-[#121212] dark:text-white'
                 : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'
@@ -165,7 +165,7 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="flex min-h-[100dvh] items-center justify-center px-4 py-10 sm:py-12">
       <Suspense
         fallback={
           <div className="h-[500px] w-full max-w-md animate-pulse rounded-3xl bg-gray-200 dark:bg-white/10" />

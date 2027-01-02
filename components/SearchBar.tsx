@@ -39,7 +39,7 @@ export function SearchBar({
       role="search"
       className="glass-strong rounded-2xl p-2 shadow-glass sm:p-2.5"
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2 md:flex-row md:items-center">
         <label className="relative flex-1">
           <span className="sr-only">Skill or keyword</span>
           <Icon
@@ -60,9 +60,9 @@ export function SearchBar({
           />
         </label>
 
-        <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 sm:block" />
+        <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 md:block" />
 
-        <label className="relative sm:w-44">
+        <label className="relative md:w-44">
           <span className="sr-only">Category</span>
           <select
             value={category}
@@ -83,9 +83,9 @@ export function SearchBar({
           />
         </label>
 
-        <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 sm:block" />
+        <div className="hidden h-6 w-px bg-gray-200 dark:bg-white/10 md:block" />
 
-        <label className="relative sm:w-40">
+        <label className="relative md:w-40">
           <span className="sr-only">{isJobs ? 'Work mode' : 'Availability'}</span>
           <select
             value={third}
@@ -118,7 +118,7 @@ export function SearchBar({
           type="submit"
           variant="primary"
           size="md"
-          className="h-11 w-full px-6 text-xs shrink-0 sm:w-auto sm:min-w-[118px]"
+          className="h-11 w-full px-6 text-xs shrink-0 md:w-auto md:min-w-[118px]"
         >
           Search
         </Button>

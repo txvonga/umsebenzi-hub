@@ -30,6 +30,7 @@ export default async function JobsPage({
     page?: string
     city?: string
     job_type?: string
+    budget_type?: string
   }
 }) {
   const filters = parseJobFilters(searchParams)
@@ -42,13 +43,13 @@ export default async function JobsPage({
   const searchCategories = categories.map(({ slug, name }) => ({ slug, name }))
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+          <h1 className="font-display text-2xl tracking-tight text-gray-900 dark:text-white sm:text-3xl lg:text-4xl">
             Find work
           </h1>
-          <p className="mt-2 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 font-typewriter text-sm text-gray-500 sm:text-base dark:text-gray-400">
             {total === 0
               ? 'Fresh opportunities from clients across the country.'
               : `${total} open ${total === 1 ? 'role' : 'roles'} right now`}
@@ -67,26 +68,29 @@ export default async function JobsPage({
         <ActiveFilters />
       </div>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-[240px_1fr]">
+      <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-[240px_1fr] lg:gap-8">
         <JobFilters categories={searchCategories} />
 
-        <div>
+        <div className="min-w-0">
           {items.length === 0 ? (
-            <div className="glass-strong rounded-3xl p-16 text-center shadow-glass">
-              <p className="text-lg font-medium text-gray-900 dark:text-white">
+            <div className="glass-strong rounded-3xl p-8 text-center shadow-glass sm:p-16">
+              <p className="font-display text-lg text-gray-900 dark:text-white">
                 No jobs match these filters
               </p>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-2 font-typewriter text-sm text-gray-500 dark:text-gray-400">
                 Try widening your search or clearing filters.
               </p>
-              <Link href="/jobs" className="mt-6 inline-block text-sm font-medium text-brand hover:underline">
+              <Link
+                href="/jobs"
+                className="mt-6 inline-block font-typewriter text-sm font-medium text-brand hover:underline"
+              >
                 Clear all filters
               </Link>
             </div>
           ) : (
             <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {items.map((j) => (
-                <li key={j.id}>
+                <li key={j.id} className="h-full">
                   <JobCard j={j} />
                 </li>
               ))}

@@ -50,7 +50,7 @@ export function FreelancerFilters({
           Category
         </legend>
         <div className="mt-3 space-y-1">
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]">
             <input
               type="radio"
               name="category"
@@ -63,7 +63,7 @@ export function FreelancerFilters({
           {categories.map((c) => (
             <label
               key={c.slug}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
             >
               <input
                 type="radio"
@@ -85,7 +85,7 @@ export function FreelancerFilters({
         <select
           value={sp.get('city') ?? ''}
           onChange={(e) => commit({ city: e.target.value || null })}
-          className="glass-input mt-3 h-10 w-full rounded-lg px-3 text-sm text-gray-900 outline-none dark:text-white"
+          className="glass-input mt-3 h-11 w-full rounded-lg px-3 text-sm text-gray-900 outline-none dark:text-white"
         >
           <option value="">Any city</option>
           {ZIM_CITIES.map((c) => (
@@ -101,7 +101,7 @@ export function FreelancerFilters({
           Work mode
         </legend>
         <div className="mt-3 space-y-1">
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]">
             <input
               type="radio"
               name="work_mode"
@@ -114,7 +114,7 @@ export function FreelancerFilters({
           {WORK_MODES.map((m) => (
             <label
               key={m.value}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
             >
               <input
                 type="radio"
@@ -137,7 +137,7 @@ export function FreelancerFilters({
           {(['available', 'busy', 'unavailable'] as const).map((a) => (
             <label
               key={a}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm capitalize text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm capitalize text-gray-700 transition hover:bg-gray-100/60 dark:text-white/80 dark:hover:bg-white/[0.04]"
             >
               <input
                 type="radio"
@@ -159,12 +159,12 @@ export function FreelancerFilters({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="glass inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-medium text-gray-900 md:hidden dark:text-white"
+        className="glass inline-flex min-h-[44px] items-center gap-2 self-start rounded-xl px-4 text-sm font-medium text-gray-900 lg:hidden dark:text-white"
       >
         <Icon name="grid" size={16} /> Filters
       </button>
 
-      <aside className="glass-strong hidden rounded-2xl p-6 shadow-glass md:block">
+      <aside className="glass-strong hidden rounded-2xl p-6 shadow-glass lg:block">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Filters</h2>
           <button
@@ -179,19 +179,19 @@ export function FreelancerFilters({
       </aside>
 
       {open && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
-          <div className="glass-strong absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto rounded-r-3xl p-6">
+          <div className="glass-strong absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto overscroll-contain rounded-r-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-base font-bold text-gray-900 dark:text-white">Filters</h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10"
+                aria-label="Close filters"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10"
               >
                 <Icon name="x" size={18} />
               </button>

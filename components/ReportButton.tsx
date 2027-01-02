@@ -45,7 +45,7 @@ export function ReportButton({
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="glass-strong w-full max-w-md rounded-3xl p-6 shadow-xl">
+          <div className="glass-strong max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-display text-lg text-gray-900 dark:text-white">
                 Report {targetType}
@@ -54,7 +54,7 @@ export function ReportButton({
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close report dialog"
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
                 <Icon name="x" size={20} />
               </button>
@@ -94,11 +94,11 @@ export function ReportButton({
                 />
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-gray-200/60 pt-4 dark:border-white/10">
-                <Button type="button" variant="secondary" onClick={() => setIsOpen(false)}>
+              <div className="flex flex-col-reverse gap-2 border-t border-gray-200/60 pt-4 dark:border-white/10 sm:flex-row sm:justify-end">
+                <Button type="button" variant="secondary" onClick={() => setIsOpen(false)} className="w-full sm:w-auto">
                   Cancel
                 </Button>
-                <Button type="submit" disabled={loading}>
+                <Button type="submit" disabled={loading} className="w-full sm:w-auto">
                   {loading ? 'Submitting...' : 'Submit report'}
                 </Button>
               </div>

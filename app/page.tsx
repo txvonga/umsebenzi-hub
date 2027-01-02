@@ -43,26 +43,26 @@ export default async function HomePage() {
     <>
       {/* ───────────────── HERO ───────────────── */}
       <section className="relative overflow-hidden border-b-2 border-black/10 bg-glow-gradient transition-colors duration-300 dark:border-white/10">
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pt-24">
+          <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:gap-12">
             {/* Left: copy */}
-            <div className="text-center lg:text-left">
+            <div className="text-center md:text-left">
               <FadeIn>
-                <Badge className="mx-auto border-2 border-black/20 bg-white/70 font-typewriter text-[11px] uppercase tracking-[0.12em] text-black/80 shadow-[3px_3px_0_0_rgba(0,0,0,0.1)] backdrop-blur-xl dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.1)] lg:mx-0">
+                <Badge className="mx-auto border-2 border-black/20 bg-white/70 font-typewriter text-[11px] uppercase tracking-[0.12em] text-black/80 shadow-[3px_3px_0_0_rgba(0,0,0,0.1)] backdrop-blur-xl dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.1)] md:mx-0">
                   <Icon name="sparkles" size={12} className="text-brand" />
                   {site.tagline}
                 </Badge>
               </FadeIn>
 
               <FadeIn delay={0.06}>
-                <h1 className="mt-6 text-balance font-display text-4xl leading-[1.05] tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+                <h1 className="mt-6 text-balance font-display text-3xl leading-[1.08] tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl xl:text-7xl">
                   Skilled Zimbabweans, <br className="hidden sm:block" />
                   <span className="text-brand">hired nationwide</span>.
                 </h1>
               </FadeIn>
 
               <FadeIn delay={0.12}>
-                <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0">
+                <p className="mx-auto mt-6 max-w-2xl text-pretty font-typewriter text-base text-gray-600 dark:text-gray-400 sm:text-lg md:mx-0">
                   Browse open jobs for free, or hire a certified freelancer for your project,
                   consulting or remote assistance. Post work with clear payment terms, connect by
                   WhatsApp or in-app chat, and meet in person when you need to. No fees to get
@@ -72,13 +72,13 @@ export default async function HomePage() {
             </div>
 
             {/* Right: real photo */}
-            <FadeIn delay={0.14} className="mx-auto w-full max-w-md lg:max-w-none">
+            <FadeIn delay={0.14} className="mx-auto w-full max-w-sm sm:max-w-md md:max-w-none">
               <HeroRemoteWorkPhoto priority />
             </FadeIn>
           </div>
 
-          {/* Search bar full-width below hero */}
-          <FadeIn delay={0.22} className="mx-auto mt-12 max-w-4xl">
+          {/* Search bar below hero */}
+          <FadeIn delay={0.22} className="mx-auto mt-10 max-w-4xl sm:mt-12">
             <Suspense
               fallback={
                 <div className="glass-strong h-[68px] rounded-2xl shadow-glass" aria-hidden />
@@ -106,7 +106,7 @@ export default async function HomePage() {
       {/* ───────────────── REMOTE WORK VISUAL SHOWCASE ───────────────── */}
       <section
         aria-labelledby="remote-heading"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
       >
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
@@ -166,10 +166,10 @@ export default async function HomePage() {
       {isClient && (
         <section
           aria-labelledby="categories-heading"
-          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
         >
           <FadeIn>
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2
                   id="categories-heading"
@@ -181,7 +181,7 @@ export default async function HomePage() {
                   Find the right skill for the job in one tap.
                 </p>
               </div>
-              <LinkButton href="/freelancers" variant="ghost" size="sm" className="text-brand">
+              <LinkButton href="/freelancers" variant="ghost" size="sm" className="self-start text-brand sm:self-auto">
                 View all <Icon name="arrow-right" size={16} />
               </LinkButton>
             </div>
@@ -206,11 +206,11 @@ export default async function HomePage() {
         aria-labelledby="featured-heading"
         className="border-y-2 border-black/10 bg-gray-50/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.01]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           {isClient ? (
             <>
               <FadeIn>
-                <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <h2
                       id="featured-heading"
@@ -222,7 +222,7 @@ export default async function HomePage() {
                       Verified, ready-to-work talent from across Zimbabwe.
                     </p>
                   </div>
-                  <LinkButton href="/freelancers" variant="ghost" size="sm" className="text-brand">
+                  <LinkButton href="/freelancers" variant="ghost" size="sm" className="self-start text-brand sm:self-auto">
                     See all talent <Icon name="arrow-right" size={16} />
                   </LinkButton>
                 </div>
@@ -230,7 +230,7 @@ export default async function HomePage() {
 
               {featuredFreelancers.length === 0 ? (
                 <FadeIn>
-                  <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
+                  <div className="glass-strong mt-8 rounded-2xl p-8 text-center sm:p-12">
                     <p className="font-typewriter text-gray-500 dark:text-gray-400">
                       No freelancers available yet. Check back soon.
                     </p>
@@ -250,7 +250,7 @@ export default async function HomePage() {
             </>
           ) : (
             <FadeIn>
-              <div className="glass-strong relative mx-auto max-w-3xl overflow-hidden rounded-3xl border-2 border-brand/30 p-8 text-center shadow-glass sm:p-12">
+              <div className="glass-strong relative mx-auto max-w-3xl overflow-hidden rounded-3xl border-2 border-brand/30 p-6 text-center shadow-glass sm:p-12">
                 <span className="inline-block border-2 border-black/15 bg-white/70 px-3 py-1 font-typewriter text-[11px] uppercase tracking-[0.12em] text-brand dark:border-white/15 dark:bg-white/[0.05]">
                   For employers and clients
                 </span>
@@ -265,11 +265,11 @@ export default async function HomePage() {
                   to search our directory of certified professionals, review portfolios, and reach
                   out directly.
                 </p>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <LinkButton href="/signup?role=client" variant="primary" size="lg">
+                <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <LinkButton href="/signup?role=client" variant="primary" size="lg" className="w-full sm:w-auto">
                     Sign up as a client <Icon name="arrow-right" size={16} />
                   </LinkButton>
-                  <LinkButton href="/login" variant="ghost" size="lg">
+                  <LinkButton href="/login" variant="ghost" size="lg" className="w-full sm:w-auto">
                     Log in
                   </LinkButton>
                 </div>
@@ -282,10 +282,10 @@ export default async function HomePage() {
       {/* ───────────────── LATEST JOBS (public) ───────────────── */}
       <section
         aria-labelledby="jobs-heading"
-        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
         <FadeIn>
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2
                 id="jobs-heading"
@@ -297,7 +297,7 @@ export default async function HomePage() {
                 Fresh opportunities from clients across the country, open to everyone.
               </p>
             </div>
-            <LinkButton href="/jobs" variant="ghost" size="sm" className="text-brand">
+            <LinkButton href="/jobs" variant="ghost" size="sm" className="self-start text-brand sm:self-auto">
               See all jobs <Icon name="arrow-right" size={16} />
             </LinkButton>
           </div>
@@ -305,7 +305,7 @@ export default async function HomePage() {
 
         {latestJobs.length === 0 ? (
           <FadeIn>
-            <div className="glass-strong mt-8 rounded-2xl p-12 text-center">
+            <div className="glass-strong mt-8 rounded-2xl p-8 text-center sm:p-12">
               <p className="font-typewriter text-gray-500 dark:text-gray-400">
                 No jobs available yet. Check back soon.
               </p>
@@ -329,7 +329,7 @@ export default async function HomePage() {
         aria-labelledby="how-heading"
         className="border-y-2 border-black/10 bg-gray-100/60 backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.015]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <FadeIn>
             <div className="mx-auto max-w-2xl text-center">
               <h2
@@ -344,7 +344,7 @@ export default async function HomePage() {
             </div>
           </FadeIn>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 sm:mt-12 sm:gap-8 md:grid-cols-2">
             {[
               {
                 title: 'For freelancers',
@@ -385,7 +385,7 @@ export default async function HomePage() {
             ].map(({ title, photo, items }, idx) => (
               <FadeIn key={title} delay={idx * 0.08} className="h-full">
                 <HoverCard className="h-full">
-                  <div className="glass-strong h-full rounded-2xl p-8 shadow-glass">
+                  <div className="glass-strong h-full rounded-2xl p-6 shadow-glass sm:p-8">
                     {photo}
                     <h3 className="font-display text-lg text-gray-900 dark:text-white">
                       {title}
@@ -418,10 +418,10 @@ export default async function HomePage() {
       {/* ───────────────── TRUST / SAFETY ───────────────── */}
       <section
         aria-labelledby="trust-heading"
-        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
         <FadeIn>
-          <div className="glass-strong relative overflow-hidden rounded-3xl border-2 border-brand/30 p-8 shadow-glass sm:p-12">
+          <div className="glass-strong relative overflow-hidden rounded-3xl border-2 border-brand/30 p-6 shadow-glass sm:p-12">
             <div
               aria-hidden
               className="absolute -mr-32 -mt-32 right-0 top-0 h-72 w-72 rounded-full bg-brand/10 blur-3xl transition-colors duration-300 dark:bg-brand/20"
@@ -444,7 +444,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="relative mt-12 grid gap-6 sm:grid-cols-3">
+            <div className="relative mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
               {[
                 [
                   'check-badge',
@@ -463,7 +463,7 @@ export default async function HomePage() {
                 ],
               ].map(([icon, title, desc], i) => (
                 <FadeIn key={title} delay={i * 0.06} className="h-full">
-                  <div className="glass relative h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_10px_30px_-10px_rgba(229,62,62,0.25)]">
+                  <div className="glass relative h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_10px_30px_-10px_rgba(229,62,62,0.25)] sm:p-6">
                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border-2 border-black/10 bg-white text-gray-700 dark:border-white/10 dark:bg-[#1A1A1A] dark:text-gray-300">
                       <Icon name={icon as any} size={22} strokeWidth={1.5} />
                     </span>
@@ -482,11 +482,11 @@ export default async function HomePage() {
       </section>
 
       {/* ───────────────── FINAL CTA ───────────────── */}
-      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">
           <FadeIn delay={0.05} className="h-full">
             <HoverCard className="h-full">
-              <div className="relative h-full overflow-hidden rounded-3xl border-2 border-[#9B2C2C]/70 bg-brand p-8 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_0_#9B2C2C,0_20px_40px_-20px_rgba(229,62,62,0.5)] sm:p-10">
+              <div className="relative h-full overflow-hidden rounded-3xl border-2 border-[#9B2C2C]/70 bg-brand p-6 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_0_#9B2C2C,0_20px_40px_-20px_rgba(229,62,62,0.5)] sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
                 <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
                   Ready to offer your skills?
@@ -498,7 +498,7 @@ export default async function HomePage() {
                 <LinkButton
                   href="/signup?role=freelancer"
                   variant="dark"
-                  className="relative z-10 mt-8"
+                  className="relative z-10 mt-8 w-full sm:w-auto"
                 >
                   Create your profile <Icon name="arrow-right" size={16} />
                 </LinkButton>
@@ -508,7 +508,7 @@ export default async function HomePage() {
 
           <FadeIn delay={0.1} className="h-full">
             <HoverCard className="h-full">
-              <div className="glass-strong relative h-full overflow-hidden rounded-3xl border-2 border-black/10 p-8 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
+              <div className="glass-strong relative h-full overflow-hidden rounded-3xl border-2 border-black/10 p-6 text-gray-900 shadow-glass dark:border-white/10 dark:text-white sm:p-10">
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/5 blur-2xl dark:bg-brand/10" />
                 <h3 className="relative z-10 font-display text-2xl sm:text-3xl">
                   Need to hire or get remote assistance?
@@ -520,7 +520,7 @@ export default async function HomePage() {
                 <LinkButton
                   href="/signup?role=client"
                   variant="primary"
-                  className="relative z-10 mt-8"
+                  className="relative z-10 mt-8 w-full sm:w-auto"
                 >
                   Post a job <Icon name="arrow-right" size={16} />
                 </LinkButton>

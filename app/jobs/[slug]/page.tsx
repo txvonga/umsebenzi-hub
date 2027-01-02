@@ -126,11 +126,11 @@ export default async function JobDetailPage({ params }: { params: { slug: string
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="glass-strong rounded-3xl p-8 shadow-glass">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="glass-strong rounded-3xl p-5 shadow-glass sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <div className="mb-2 flex items-center gap-3">
+            <div className="min-w-0">
+              <div className="mb-2 flex flex-wrap items-center gap-3">
                 <Badge
                   tone="neutral"
                   className="bg-gray-100/80 text-gray-700 dark:bg-white/10 dark:text-gray-300"
@@ -141,10 +141,10 @@ export default async function JobDetailPage({ params }: { params: { slug: string
                   Posted {timeAgo(job.created_at)}
                 </span>
               </div>
-              <h1 className="font-display text-3xl text-gray-900 dark:text-white">
+              <h1 className="font-display text-2xl text-gray-900 sm:text-3xl dark:text-white">
                 {job.title}
               </h1>
-              <div className="mt-3 flex flex-wrap items-center gap-4 font-typewriter text-sm text-gray-600 dark:text-gray-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-typewriter text-sm text-gray-600 dark:text-gray-400">
                 <span className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white">
                   <Icon name="briefcase" size={16} />
                   <Link
@@ -163,10 +163,10 @@ export default async function JobDetailPage({ params }: { params: { slug: string
               </div>
             </div>
 
-            <div className="flex flex-col items-end gap-3">
+            <div className="flex flex-col items-start gap-3 sm:items-end">
               <FeatureButton type="job" />
               <ReportButton targetType="job" targetId={job.id} />
-              <div className="shrink-0 rounded-2xl border border-gray-100/50 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/5">
+              <div className="w-full shrink-0 rounded-2xl border border-gray-100/50 bg-gray-50/80 p-4 sm:w-auto dark:border-white/10 dark:bg-white/5">
                 <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
                   Budget
                 </p>
@@ -268,12 +268,12 @@ export default async function JobDetailPage({ params }: { params: { slug: string
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-6 rounded-2xl border border-brand/20 bg-brand/5 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-brand/20 bg-brand/5 p-5 sm:mt-10 sm:gap-6 sm:p-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h3 className="font-display font-bold text-gray-900 dark:text-white">
                 Interested in this job?
               </h3>
-              <p className="font-typewriter text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 font-typewriter text-sm text-gray-500 dark:text-gray-400">
                 {isFreelancer
                   ? 'Apply with a short proposal. The client gets an email right away.'
                   : viewer
@@ -283,9 +283,9 @@ export default async function JobDetailPage({ params }: { params: { slug: string
                   : 'Log in with a freelancer account to apply.'}
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               {isFreelancer && (
-                <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary">
+                <LinkButton href={`/jobs/${job.slug}/apply`} variant="secondary" className="w-full sm:w-auto">
                   Apply now
                 </LinkButton>
               )}
@@ -293,23 +293,26 @@ export default async function JobDetailPage({ params }: { params: { slug: string
                 <LinkButton
                   href={`/login?redirect=${encodeURIComponent(`/jobs/${job.slug}/apply`)}`}
                   variant="secondary"
+                  className="w-full sm:w-auto"
                 >
                   Log in to apply
                 </LinkButton>
               )}
               {viewer && isOwnJob && (
-                <LinkButton href={`/dashboard/jobs/${job.id}`} variant="secondary">
+                <LinkButton href={`/dashboard/jobs/${job.id}`} variant="secondary" className="w-full sm:w-auto">
                   View proposals
                 </LinkButton>
               )}
-              <ContactOptions
-                targetId={job.client_id}
-                targetName={job.client_name}
-                phone={job.whatsapp_number}
-                email={job.client_email}
-                contextTitle={job.title}
-                contextUrl={contextUrl}
-              />
+              <div className="w-full sm:w-auto">
+                <ContactOptions
+                  targetId={job.client_id}
+                  targetName={job.client_name}
+                  phone={job.whatsapp_number}
+                  email={job.client_email}
+                  contextTitle={job.title}
+                  contextUrl={contextUrl}
+                />
+              </div>
             </div>
           </div>
         </div>

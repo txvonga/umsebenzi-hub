@@ -21,7 +21,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
   const messages = await getMessages(params.id)
 
   return (
-    <div className="flex min-h-0 flex-col h-[calc(100vh-8rem)] supports-[height:100dvh]:h-[calc(100dvh-8rem)]">
+    <div className="flex min-h-0 flex-col h-[calc(100vh-16rem)] supports-[height:100dvh]:h-[calc(100dvh-16rem)] lg:h-[calc(100vh-8rem)] lg:supports-[height:100dvh]:h-[calc(100dvh-8rem)]">
       <div className="mb-3 flex shrink-0 items-center gap-3 sm:mb-4 sm:gap-4">
         <Link
           href="/dashboard/messages"

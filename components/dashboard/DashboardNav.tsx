@@ -8,7 +8,7 @@ export function DashboardNav({ links }: { links: any[] }) {
   const pathname = usePathname()
 
   return (
-    <nav className="flex flex-row gap-1 overflow-x-auto md:flex-col md:overflow-visible">
+    <nav className="flex flex-row gap-1 overflow-x-auto overscroll-x-contain lg:flex-col lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {links.map((link) => {
         const isActive =
           pathname === link.href ||
@@ -30,11 +30,11 @@ export function DashboardNav({ links }: { links: any[] }) {
                 size={18}
                 className={isActive ? 'text-brand' : 'text-gray-400'}
               />
-              {link.label}
+              <span className="whitespace-nowrap">{link.label}</span>
             </div>
             {link.badge > 0 && (
               <span
-                className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                   isActive
                     ? 'bg-brand text-white'
                     : 'bg-gray-200 text-gray-700 dark:bg-white/10 dark:text-gray-300'
