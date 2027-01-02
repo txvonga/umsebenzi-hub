@@ -13,7 +13,7 @@ import {
   HeroRemoteWorkPhoto,
   RemoteGlobePhoto,
   WhatsAppChatPhoto,
-  FlexiblePayPhoto,
+  MeetInPersonPhoto,
   FreelancerWorkflowPhoto,
   ClientWorkflowPhoto,
 } from '@/components/illustrations/RemoteWorkPhotos'
@@ -140,7 +140,7 @@ export default async function HomePage() {
               desc: 'Need help remotely? Message in-app or on WhatsApp and get assisted by skilled people wherever you are, with no middleman.',
             },
             {
-              photo: <FlexiblePayPhoto className="mb-4" />,
+              photo: <MeetInPersonPhoto className="mb-4" />,
               title: 'Remote or meet in person',
               desc: 'Clients and freelancers can arrange to meet to work on projects and client work, or work remotely. Agree rates in USD or ZiG directly.',
             },

@@ -5,7 +5,6 @@ import { Icon } from '@/components/icons'
 import { Badge } from '@/components/ui/Badge'
 import { ContactOptions } from '@/components/ContactOptions'
 import { ReportButton } from '@/components/ReportButton'
-import { FeatureButton } from '@/components/FeatureButton'
 import { LinkButton } from '@/components/ui/Button'
 import { formatBudget, timeAgo } from '@/lib/format'
 import { site } from '@/lib/site'
@@ -164,7 +163,6 @@ export default async function JobDetailPage({ params }: { params: { slug: string
             </div>
 
             <div className="flex flex-col items-start gap-3 sm:items-end">
-              <FeatureButton type="job" />
               <ReportButton targetType="job" targetId={job.id} />
               <div className="w-full shrink-0 rounded-2xl border border-gray-100/50 bg-gray-50/80 p-4 sm:w-auto dark:border-white/10 dark:bg-white/5">
                 <p className="font-typewriter text-xs uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">

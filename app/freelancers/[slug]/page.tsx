@@ -6,7 +6,6 @@ import { Icon } from '@/components/icons'
 import { SkillTag } from '@/components/ui/SkillTag'
 import { ContactOptions } from '@/components/ContactOptions'
 import { ReportButton } from '@/components/ReportButton'
-import { FeatureButton } from '@/components/FeatureButton'
 import { ViewTracker } from '@/components/ViewTracker'
 import { formatRate } from '@/lib/format'
 import { site } from '@/lib/site'
@@ -160,7 +159,6 @@ export default async function FreelancerProfilePage({ params }: { params: { slug
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <FeatureButton type="profile" />
               <ReportButton targetType="freelancer" targetId={freelancer.id} />
             </div>
           </div>

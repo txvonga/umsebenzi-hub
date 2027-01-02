@@ -60,16 +60,16 @@ export function WhatsAppChatPhoto({ className }: PhotoProps) {
   )
 }
 
-/** Card 3: Flexible payments (ZimSwitch Online + card) */
-export function FlexiblePayPhoto({ className }: PhotoProps) {
+/** Card 3: Meet in person (handshake) */
+export function MeetInPersonPhoto({ className }: PhotoProps) {
   return (
-    <div className={clsx(frame, 'aspect-[16/10] bg-white dark:bg-white', className)}>
+    <div className={clsx(frame, 'aspect-[16/10]', className)}>
       <Image
-        src={`${BASE}/payment.webp`}
-        alt="Laptop showing ZimSwitch Online next to a ZimSwitch bank card"
+        src={`${BASE}/clients.jpg`}
+        alt="Client and freelancer shaking hands across a desk"
         fill
         sizes="(max-width: 768px) 100vw, 33vw"
-        className="object-cover object-right"
+        className="object-cover object-center"
       />
     </div>
   )
