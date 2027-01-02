@@ -8,6 +8,7 @@ import { Button } from './ui/Button'
 import { whatsappHref } from '@/lib/phone'
 import { sendMessage } from '@/lib/actions/messages'
 import { useToast } from './ui/Toaster'
+import { useOverlayBackClose } from '@/lib/hooks/useOverlayBackClose'
 
 export function ContactOptions({
   targetId,
@@ -32,6 +33,8 @@ export function ContactOptions({
   const [content, setContent] = useState('')
   const [success, setSuccess] = useState(false)
 
+  const requestClose = useOverlayBackClose(isOpen, () => setIsOpen(false))
+
   const defaultMessage = `Hi ${targetName}, I found your listing "${contextTitle}" on Umsebenzi Hub (${contextUrl}). I'd like to discuss this with you.`
 
   const handleOpenMessage = () => {
@@ -53,7 +56,7 @@ export function ContactOptions({
       await sendMessage(targetId, content)
       setSuccess(true)
       setTimeout(() => {
-        setIsOpen(false)
+        requestClose()
         setSuccess(false)
         setContent('')
         router.push(`/dashboard/messages/${targetId}`)
@@ -106,7 +109,7 @@ export function ContactOptions({
               </h3>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={requestClose}
                 aria-label="Close message dialog"
                 className="flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
@@ -134,10 +137,19 @@ export function ContactOptions({
                   />
                 </div>
                 <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-                  <Button type="button" variant="secondary" onClick={() => setIsOpen(false)} className="w-full sm:w-auto">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={requestClose}
+                    className="w-full sm:w-auto"
+                  >
                     Cancel
                   </Button>
-                  <Button type="submit" disabled={loading || !content.trim()} className="w-full sm:w-auto">
+                  <Button
+                    type="submit"
+                    disabled={loading || !content.trim()}
+                    className="w-full sm:w-auto"
+                  >
                     {loading ? 'Sending...' : 'Send message'}
                   </Button>
                 </div>

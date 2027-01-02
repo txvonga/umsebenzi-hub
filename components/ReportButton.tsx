@@ -5,6 +5,7 @@ import { submitReport } from '@/lib/actions/safety'
 import { Button } from './ui/Button'
 import { Icon } from './icons'
 import { useToast } from './ui/Toaster'
+import { useOverlayBackClose } from '@/lib/hooks/useOverlayBackClose'
 
 export function ReportButton({
   targetType,
@@ -17,6 +18,8 @@ export function ReportButton({
   const [loading, setLoading] = useState(false)
   const { toast } = useToast()
 
+  const requestClose = useOverlayBackClose(isOpen, () => setIsOpen(false))
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
@@ -25,7 +28,7 @@ export function ReportButton({
     try {
       await submitReport(formData)
       toast('Thank you. Our admin team will review this shortly.', 'success')
-      setIsOpen(false)
+      requestClose()
     } catch (error) {
       toast('Failed to submit report.', 'error')
     } finally {
@@ -52,7 +55,7 @@ export function ReportButton({
               </h3>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={requestClose}
                 aria-label="Close report dialog"
                 className="flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
@@ -95,7 +98,12 @@ export function ReportButton({
               </div>
 
               <div className="flex flex-col-reverse gap-2 border-t border-gray-200/60 pt-4 dark:border-white/10 sm:flex-row sm:justify-end">
-                <Button type="button" variant="secondary" onClick={() => setIsOpen(false)} className="w-full sm:w-auto">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={requestClose}
+                  className="w-full sm:w-auto"
+                >
                   Cancel
                 </Button>
                 <Button type="submit" disabled={loading} className="w-full sm:w-auto">

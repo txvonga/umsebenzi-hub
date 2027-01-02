@@ -5,6 +5,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { Icon } from './icons'
 import { Button } from './ui/Button'
+import { useOverlayBackClose } from '@/lib/hooks/useOverlayBackClose'
 
 const JOB_TYPES = [
   { value: 'freelance_project', label: 'Project' },
@@ -43,6 +44,8 @@ export function JobFilters({ categories }: { categories: { slug: string; name: s
   const pathname = usePathname()
   const sp = useSearchParams()
   const [open, setOpen] = useState(false)
+
+  const requestClose = useOverlayBackClose(open, () => setOpen(false))
 
   function commit(patch: Record<string, string | null>) {
     const next = new URLSearchParams(sp.toString())
@@ -206,14 +209,14 @@ export function JobFilters({ categories }: { categories: { slug: string; name: s
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
+            onClick={requestClose}
           />
           <div className="glass-strong absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto overscroll-contain rounded-r-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-base font-bold text-gray-900 dark:text-white">Filters</h2>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={requestClose}
                 aria-label="Close filters"
                 className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10"
               >
@@ -222,7 +225,7 @@ export function JobFilters({ categories }: { categories: { slug: string; name: s
             </div>
             {body}
             <div className="mt-8">
-              <Button type="button" className="w-full" onClick={() => setOpen(false)}>
+              <Button type="button" className="w-full" onClick={requestClose}>
                 Show results
               </Button>
             </div>
